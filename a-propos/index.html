@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>À propos · CodeVert</title>
+<meta name="description" content="Ce qu&#x27;est CodeVert, d&#x27;où vient son contenu et ce qu&#x27;il ne remplace pas.">
+<meta name="theme-color" content="#127A47">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:title" content="À propos · CodeVert"><meta property="og:description" content="Ce qu&#x27;est CodeVert, d&#x27;où vient son contenu et ce qu&#x27;il ne remplace pas."><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+:root{
+  --paper:#F4F1E8; --card:#FFFDF7; --ink:#15201A; --muted:#56645B; --line:#DCD5C3;
+  --green:#127A47; --green-deep:#0B4A2C; --glow:#2FD27A; --amber:#F2B705; --red:#D3261E;
+  --asphalt:#262B28; --asphalt-2:#323833; --mark:#F7F5EE; --tint:#E4EFE5;
+  --shadow:0 1px 0 rgba(21,32,26,.04),0 12px 32px -18px rgba(21,32,26,.35);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101512; --card:#171E19; --ink:#EEF2EC; --muted:#A3B1A7; --line:#2A332D;
+  --green:#3DBB74; --green-deep:#9FE3B9; --tint:#1B2A20; --asphalt:#0B0E0C; --asphalt-2:#1A1F1C;
+  --shadow:0 12px 32px -18px rgba(0,0,0,.7); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101512; --card:#171E19; --ink:#EEF2EC; --muted:#A3B1A7; --line:#2A332D;
+  --green:#3DBB74; --green-deep:#9FE3B9; --tint:#1B2A20; --asphalt:#0B0E0C; --asphalt-2:#1A1F1C;
+  --shadow:0 12px 32px -18px rgba(0,0,0,.7); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;text-wrap:balance;line-height:1.08;margin:0}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;gap:.5em;font:700 16px/1 "Atkinson Hyperlegible",sans-serif;padding:15px 22px;border-radius:12px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.go{background:var(--green);color:#fff}
+.btn.go:hover{background:var(--green-deep);color:var(--paper)}
+.btn.ghost{border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--tint);color:var(--green-deep)}
+
+/* En-tête */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:800;text-decoration:none;letter-spacing:-.02em}
+.brand b{color:var(--green)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
+nav a{display:block;padding:8px 11px;border-radius:8px;text-decoration:none;font-size:15.5px}
+nav a:hover{background:var(--tint)}
+nav a.on{font-weight:700;color:var(--green)}
+nav .perso{border:1.5px solid var(--line);margin-left:6px}
+nav .soon{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:4px}
+.menu{display:none}
+@media (max-width:920px){
+  .menu{display:block}
+  .menu summary{list-style:none;cursor:pointer;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font-weight:700}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu[open] ul{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:64px;flex-direction:column;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--shadow);min-width:230px}
+  nav.wide{display:none}
+}
+
+/* Accueil */
+.hero{padding-block:56px 72px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(38px,5.6vw,66px);font-weight:800;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p.lead{font-size:20px;color:var(--muted);max-width:33em;margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.free{margin-top:18px;font-size:15px;color:var(--muted)}
+.free strong{color:var(--ink)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-block:36px 52px;gap:36px}}
+
+/* Carte question */
+.q{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;max-width:470px;justify-self:end;width:100%}
+.q-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.timer{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}
+.timer svg{width:30px;height:30px}
+.q-scene{aspect-ratio:16/9;overflow:hidden;background:#cfe7ef}
+.q-scene svg{display:block;width:100%;height:100%}
+.q-body{padding:18px}
+.q-body h3{font-family:"Atkinson Hyperlegible",sans-serif;font-size:18px;line-height:1.4;font-weight:700;margin-bottom:14px}
+.ans{display:grid;gap:8px}
+.ans div{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;font-size:15.5px;line-height:1.4}
+.ans span{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-weight:700;background:var(--tint);color:var(--green-deep);font-size:14px}
+.ans .ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 9%,var(--card))}
+.ans .ok span{background:var(--green);color:#fff}
+.q-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--muted)}
+.grave{color:var(--red);font-weight:700}
+@media (max-width:860px){.q{justify-self:center}}
+
+/* Bande asphalte */
+.asphalt{background:var(--asphalt);color:#EEF2EC;position:relative}
+.asphalt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,var(--mark) 0 46px,transparent 46px 92px);opacity:.5}
+.asphalt::before{display:none;content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,rgba(247,245,238,.16) 0 46px,transparent 46px 92px)}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-block:38px}
+.stats div{background:var(--asphalt);padding:6px 4px}
+.stats b{display:block;font:800 clamp(34px,4.6vw,50px)/1 "Bricolage Grotesque",sans-serif;color:var(--glow);letter-spacing:-.02em}
+.stats span{font-size:15px;color:#C5D0C8}
+@media (max-width:700px){.stats{grid-template-columns:1fr 1fr;gap:22px 16px}.asphalt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,var(--mark) 0 46px,transparent 46px 92px);opacity:.5}
+.asphalt::before{display:none;display:none}}
+
+section.block{padding-block:76px}
+.head{max-width:40em;margin-bottom:36px}
+.head h2{font-size:clamp(30px,3.8vw,44px);font-weight:800;letter-spacing:-.02em;margin:10px 0 12px}
+.head p{color:var(--muted);margin:0;font-size:18px}
+
+/* Étapes */
+.steps{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;min-width:0}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);font:800 18px/1 "Bricolage Grotesque",sans-serif;margin-bottom:16px}
+.step:first-child{background:var(--green);color:#fff;border-color:var(--green)}
+.step:first-child::before{background:#fff;color:var(--green)}
+.step:first-child p{color:#DDF3E5}
+.step h3{font-size:22px;font-weight:700;margin-bottom:8px}
+.step p{margin:0;color:var(--muted);font-size:16px}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+
+/* Catégories */
+.cats{display:flex;flex-wrap:wrap;gap:10px}
+.cat{display:flex;align-items:center;gap:10px;padding:9px 14px 9px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:15.5px}
+.cat img{width:30px;height:30px;object-fit:contain}
+.cat .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-size:15px}
+.cat:hover{border-color:var(--green)}
+
+/* Règles d'examen */
+.exam{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.exam>*{min-width:0}
+.score{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.score div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.score div:last-child{border:0;background:var(--tint)}
+.score b{font:800 26px/1 "Bricolage Grotesque",sans-serif}
+.score .neg{color:var(--red)}
+.score .pos{color:var(--green)}
+.regions{display:grid;gap:12px;margin-top:8px}
+.reg{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-left:4px solid var(--amber);background:var(--card);border-radius:0 14px 14px 0}
+.reg h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.reg p{margin:0;font-size:15.5px;color:var(--muted)}
+@media (max-width:860px){.exam{grid-template-columns:1fr}}
+
+/* Bientôt */
+.later{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.soon-card{border:2px dashed var(--line);border-radius:20px;padding:28px;min-width:0}
+.soon-card h3{font-size:26px;font-weight:800;margin:10px 0 8px}
+.soon-card p{margin:0;color:var(--muted)}
+.soon-card .tag{background:color-mix(in srgb,var(--amber) 22%,var(--card));color:var(--ink)}
+@media (max-width:760px){.later{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding-block:40px 48px;font-size:15px;color:var(--muted)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.foot>*{min-width:0}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--green)}
+.foot h4{margin:0 0 10px;color:var(--ink);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.disc{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px}
+@media (max-width:760px){.foot{grid-template-columns:1fr}}
+</style>
+<style>
+.page{padding-block:56px 80px}
+.page .intro{max-width:44em;margin-bottom:40px}
+.page .intro h1{font-size:clamp(36px,5vw,56px);font-weight:800;letter-spacing:-.03em;margin:14px 0 16px}
+.page .intro p{font-size:19px;color:var(--muted);margin:0}
+.prose{max-width:44em}
+.prose h2{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:48px 0 14px}
+.prose h3{font-size:21px;font-weight:700;margin:28px 0 8px}
+.prose p,.prose li{font-size:17.5px}
+.prose ul,.prose ol{padding-left:1.2em}
+.prose li{margin-bottom:6px}
+.note{border-left:4px solid var(--amber);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0;margin:22px 0;font-size:16.5px}
+.tbl{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.tbl table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px}
+.tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:"Bricolage Grotesque",sans-serif;font-size:15px;background:var(--tint)}
+.tbl tr:last-child td{border-bottom:0}
+.src{font-size:14.5px;color:var(--muted)}
+.big-soon{border:2px dashed var(--line);border-radius:22px;padding:34px;max-width:44em}
+.big-soon ul{margin:12px 0 0;padding-left:1.2em;color:var(--muted)}
+</style>
+</head><body>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="1" width="20" height="32" rx="7" fill="#15201A"/><circle cx="17" cy="8.5" r="3.6" fill="#4a2320"/><circle cx="17" cy="17" r="3.6" fill="#4a3c12"/><circle cx="17" cy="25.5" r="4.2" fill="#2FD27A"/><circle cx="17" cy="25.5" r="7" fill="#2FD27A" opacity=".22"/></svg><span>Code<b>Vert</b></span></a>
+  <nav class="wide" aria-label="Navigation principale"><ul><li><a href="../">Accueil</a></li><li><a href="../permis-b/">Permis B</a></li><li><a href="../permis-c/">Permis C</a></li><li><a href="../examen/">L'examen</a></li><li><a class=on href="../a-propos/">À propos</a></li><li><a class="perso" href="../espace-perso/">Espace perso<span class="soon">bientôt</span></a></li></ul></nav>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Navigation mobile"><ul><li><a href="../">Accueil</a></li><li><a href="../permis-b/">Permis B</a></li><li><a href="../permis-c/">Permis C</a></li><li><a href="../examen/">L'examen</a></li><li><a class=on href="../a-propos/">À propos</a></li><li><a class="perso" href="../espace-perso/">Espace perso<span class="soon">bientôt</span></a></li></ul></nav></details>
+ </div>
+</header>
+<main><!--title:À propos · CodeVert|desc:Ce qu'est CodeVert, d'où vient son contenu et ce qu'il ne remplace pas.-->
+<section class="wrap page">
+ <div class="intro"><span class="tag">À propos</span><h1>Pourquoi CodeVert</h1><p>Un candidat retient un panneau parce qu'il l'a vu au bord de la route, pas parce qu'il connaît son code. CodeVert part de là : chaque règle est montrée avant d'être demandée.</p></div>
+ <div class="prose">
+  <h2>Ce que vous trouvez ici</h2>
+  <p>Treize catégories, celles de l'examen. Chacune commence par un cours illustré : des scènes en 3D, des photos, les panneaux officiels avec leur nom et leur sens. Viennent ensuite des tests notés comme le jour de l'examen, avec 15 secondes par question et une correction expliquée.</p>
+  <p>Les questions changent d'ordre à chaque essai. Une série réussie par cœur ne prouve pas grand-chose, et l'examen ne vous posera pas les questions dans l'ordre où vous les avez apprises.</p>
+
+  <h2>D'où vient le contenu</h2>
+  <p>Les cours suivent le Code de la route en vigueur (arrêté royal du 1<sup>er</sup> décembre 1975) et les règles propres à chaque région. Les panneaux sont les images officielles de la Sécurothèque du Service public de Wallonie.</p>
+  <div class="note">Le Code de la route change. Si vous repérez une erreur ou une règle dépassée, elle sera corrigée. Un moyen de nous la signaler arrive avec la page de contact.</div>
+
+  <h2>Ce que CodeVert n'est pas</h2>
+  <p>CodeVert est un outil d'entraînement indépendant. Il n'est lié ni aux centres d'examen ni aux autorités régionales, et ne remplace pas une formation en auto-école quand elle est obligatoire, par exemple après deux échecs.</p>
+
+  <h2>Gratuit</h2>
+  <p>Tout le site est gratuit, sans inscription et sans publicité. La théorie du permis C et un espace personnel sont en préparation.</p>
+  <p style="margin-top:28px"><a class="btn go" href="../permis-b/">Commencer →</a></p>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">
+ <div class="foot">
+  <div><a class="brand" href="../" style="font-size:22px"><span>Code<b>Vert</b></span></a><p style="margin:10px 0 0;max-width:30em">Préparation gratuite à l'examen théorique du permis de conduire en Belgique.</p></div>
+  <div><h4>Apprendre</h4><ul><li><a href="../permis-b/">Permis B</a></li><li><a href="../permis-c/">Permis C</a></li><li><a href="../examen/">L'examen</a></li></ul></div>
+  <div><h4>CodeVert</h4><ul><li><a href="../a-propos/">À propos</a></li><li><a href="../mentions-legales/">Mentions légales</a></li></ul></div>
+ </div>
+ <p class="disc">CodeVert est un outil d'entraînement. Il ne remplace pas une formation agréée et n'est pas lié aux centres d'examen. Panneaux : Sécurothèque, Service public de Wallonie.</p>
+</div></footer>
+</body></html>
