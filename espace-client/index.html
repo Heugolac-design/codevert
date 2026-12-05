@@ -2,13 +2,13 @@
 <html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Espace personnel · CodeVert</title>
-<meta name="description" content="L&#x27;espace personnel de CodeVert arrive bientôt.">
+<title>Espace client · CodeVert</title>
+<meta name="description" content="L&#x27;espace client de CodeVert arrive bientôt.">
 <meta name="theme-color" content="#127A47">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta property="og:title" content="Espace personnel · CodeVert"><meta property="og:description" content="L&#x27;espace personnel de CodeVert arrive bientôt."><meta property="og:type" content="website">
+<meta property="og:title" content="Espace client · CodeVert"><meta property="og:description" content="L&#x27;espace client de CodeVert arrive bientôt."><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -176,22 +176,42 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;font-size:15px;c
 .src{font-size:14.5px;color:var(--muted)}
 .big-soon{border:2px dashed var(--line);border-radius:22px;padding:34px;max-width:44em}
 .big-soon ul{margin:12px 0 0;padding-left:1.2em;color:var(--muted)}
+.client{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--ink);text-decoration:none;font-weight:700;font-size:15.5px;white-space:nowrap}
+.client:hover,.client.on{background:var(--ink);color:var(--paper)}
+.home{padding-block:64px 96px;text-align:center}
+.home h1{font-size:clamp(38px,6vw,68px);font-weight:800;letter-spacing:-.03em;max-width:14em;margin:16px auto 18px}
+.home h1 em{font-style:normal;color:var(--green)}
+.home .lead{font-size:19px;color:var(--muted);max-width:34em;margin:0 auto 48px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:960px;margin:0 auto;text-align:left}
+.lic{position:relative;display:flex;flex-direction:column;gap:14px;padding:30px;border-radius:24px;text-decoration:none;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow);min-width:0;transition:transform .15s,border-color .15s}
+.lic:hover{transform:translateY(-3px);border-color:var(--green)}
+.lic .ico{width:86px;height:86px;border-radius:20px;display:grid;place-items:center;background:var(--tint)}
+.lic .ico svg{width:62px;height:62px}
+.lic h2{font-size:clamp(32px,4vw,44px);font-weight:800;letter-spacing:-.02em}
+.lic h2 small{display:block;font:700 16px/1.3 "Atkinson Hyperlegible",sans-serif;color:var(--muted);letter-spacing:0;margin-top:6px}
+.lic p{margin:0;color:var(--muted)}
+.lic .go2{margin-top:auto;padding-top:6px;font-weight:700;color:var(--green)}
+.lic.b{background:var(--green);border-color:var(--green);color:#fff}
+.lic.b .ico{background:rgba(255,255,255,.16)}
+.lic.b h2 small,.lic.b p{color:#DDF3E5}
+.lic.b .go2{color:#fff}
+.lic .tag{position:absolute;top:24px;right:24px;background:color-mix(in srgb,var(--amber) 24%,var(--card));color:var(--ink)}
+@media (max-width:760px){.choice{grid-template-columns:1fr}.home{padding-block:40px 64px}.lic{padding:24px}}
 </style>
 </head><body>
 <header>
  <div class="wrap bar">
   <a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="1" width="20" height="32" rx="7" fill="#15201A"/><circle cx="17" cy="8.5" r="3.6" fill="#4a2320"/><circle cx="17" cy="17" r="3.6" fill="#4a3c12"/><circle cx="17" cy="25.5" r="4.2" fill="#2FD27A"/><circle cx="17" cy="25.5" r="7" fill="#2FD27A" opacity=".22"/></svg><span>Code<b>Vert</b></span></a>
-  <nav class="wide" aria-label="Navigation principale"><ul><li><a href="../">Accueil</a></li><li><a href="../permis-b/">Permis B</a></li><li><a href="../permis-c/">Permis C</a></li><li><a href="../examen/">L'examen</a></li><li><a href="../a-propos/">À propos</a></li><li><a class="perso on" href="../espace-perso/">Espace perso<span class="soon">bientôt</span></a></li></ul></nav>
-  <details class="menu"><summary>Menu</summary><nav aria-label="Navigation mobile"><ul><li><a href="../">Accueil</a></li><li><a href="../permis-b/">Permis B</a></li><li><a href="../permis-c/">Permis C</a></li><li><a href="../examen/">L'examen</a></li><li><a href="../a-propos/">À propos</a></li><li><a class="perso on" href="../espace-perso/">Espace perso<span class="soon">bientôt</span></a></li></ul></nav></details>
+  <a class="client on" href="../espace-client/"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Espace client</a>
  </div>
 </header>
-<main><!--title:Espace personnel · CodeVert|desc:L'espace personnel de CodeVert arrive bientôt.-->
+<main><!--title:Espace client · CodeVert|desc:L'espace client de CodeVert arrive bientôt.-->
 <section class="wrap page">
- <div class="intro"><span class="tag" style="background:color-mix(in srgb,var(--amber) 22%,var(--card));color:var(--ink)">En préparation</span><h1>Espace personnel</h1><p>Bientôt, un compte pour retrouver votre progression sur tous vos appareils.</p></div>
+ <div class="intro"><span class="tag" style="background:color-mix(in srgb,var(--amber) 22%,var(--card));color:var(--ink)">En préparation</span><h1>Espace client</h1><p>Bientôt, un compte pour retrouver votre progression sur tous vos appareils.</p></div>
  <div class="big-soon">
   <h2 style="font-size:26px;font-weight:800">En attendant</h2>
   <p style="margin:10px 0 0;color:var(--muted)">Vos résultats, les chapitres lus et vos erreurs sont déjà gardés, mais seulement dans le navigateur que vous utilisez. Si vous changez de téléphone ou videz les données du navigateur, ils disparaissent.</p>
-  <p style="margin:20px 0 0"><a class="btn go" href="../permis-b/">Continuer à réviser →</a></p>
+  <p style="margin:20px 0 0"><a class="btn go" href="../permis-b/cours/">Continuer à réviser →</a></p>
  </div>
 </section>
 </main>
@@ -199,7 +219,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;font-size:15px;c
  <div class="foot">
   <div><a class="brand" href="../" style="font-size:22px"><span>Code<b>Vert</b></span></a><p style="margin:10px 0 0;max-width:30em">Préparation gratuite à l'examen théorique du permis de conduire en Belgique.</p></div>
   <div><h4>Apprendre</h4><ul><li><a href="../permis-b/">Permis B</a></li><li><a href="../permis-c/">Permis C</a></li><li><a href="../examen/">L'examen</a></li></ul></div>
-  <div><h4>CodeVert</h4><ul><li><a href="../a-propos/">À propos</a></li><li><a href="../mentions-legales/">Mentions légales</a></li></ul></div>
+  <div><h4>CodeVert</h4><ul><li><a href="../espace-client/">Espace client</a></li><li><a href="../a-propos/">À propos</a></li><li><a href="../mentions-legales/">Mentions légales</a></li></ul></div>
  </div>
  <p class="disc">CodeVert est un outil d'entraînement. Il ne remplace pas une formation agréée et n'est pas lié aux centres d'examen. Panneaux : Sécurothèque, Service public de Wallonie.</p>
 </div></footer>

@@ -176,24 +176,67 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;font-size:15px;c
 .src{font-size:14.5px;color:var(--muted)}
 .big-soon{border:2px dashed var(--line);border-radius:22px;padding:34px;max-width:44em}
 .big-soon ul{margin:12px 0 0;padding-left:1.2em;color:var(--muted)}
+.client{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--ink);text-decoration:none;font-weight:700;font-size:15.5px;white-space:nowrap}
+.client:hover,.client.on{background:var(--ink);color:var(--paper)}
+.home{padding-block:64px 96px;text-align:center}
+.home h1{font-size:clamp(38px,6vw,68px);font-weight:800;letter-spacing:-.03em;max-width:14em;margin:16px auto 18px}
+.home h1 em{font-style:normal;color:var(--green)}
+.home .lead{font-size:19px;color:var(--muted);max-width:34em;margin:0 auto 48px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:960px;margin:0 auto;text-align:left}
+.lic{position:relative;display:flex;flex-direction:column;gap:14px;padding:30px;border-radius:24px;text-decoration:none;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow);min-width:0;transition:transform .15s,border-color .15s}
+.lic:hover{transform:translateY(-3px);border-color:var(--green)}
+.lic .ico{width:86px;height:86px;border-radius:20px;display:grid;place-items:center;background:var(--tint)}
+.lic .ico svg{width:62px;height:62px}
+.lic h2{font-size:clamp(32px,4vw,44px);font-weight:800;letter-spacing:-.02em}
+.lic h2 small{display:block;font:700 16px/1.3 "Atkinson Hyperlegible",sans-serif;color:var(--muted);letter-spacing:0;margin-top:6px}
+.lic p{margin:0;color:var(--muted)}
+.lic .go2{margin-top:auto;padding-top:6px;font-weight:700;color:var(--green)}
+.lic.b{background:var(--green);border-color:var(--green);color:#fff}
+.lic.b .ico{background:rgba(255,255,255,.16)}
+.lic.b h2 small,.lic.b p{color:#DDF3E5}
+.lic.b .go2{color:#fff}
+.lic .tag{position:absolute;top:24px;right:24px;background:color-mix(in srgb,var(--amber) 24%,var(--card));color:var(--ink)}
+@media (max-width:760px){.choice{grid-template-columns:1fr}.home{padding-block:40px 64px}.lic{padding:24px}}
 </style>
 </head><body>
 <header>
  <div class="wrap bar">
   <a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="1" width="20" height="32" rx="7" fill="#15201A"/><circle cx="17" cy="8.5" r="3.6" fill="#4a2320"/><circle cx="17" cy="17" r="3.6" fill="#4a3c12"/><circle cx="17" cy="25.5" r="4.2" fill="#2FD27A"/><circle cx="17" cy="25.5" r="7" fill="#2FD27A" opacity=".22"/></svg><span>Code<b>Vert</b></span></a>
-  <nav class="wide" aria-label="Navigation principale"><ul><li><a href="../">Accueil</a></li><li><a href="../permis-b/">Permis B</a></li><li><a href="../permis-c/">Permis C</a></li><li><a class=on href="../examen/">L'examen</a></li><li><a href="../a-propos/">À propos</a></li><li><a class="perso" href="../espace-perso/">Espace perso<span class="soon">bientôt</span></a></li></ul></nav>
-  <details class="menu"><summary>Menu</summary><nav aria-label="Navigation mobile"><ul><li><a href="../">Accueil</a></li><li><a href="../permis-b/">Permis B</a></li><li><a href="../permis-c/">Permis C</a></li><li><a class=on href="../examen/">L'examen</a></li><li><a href="../a-propos/">À propos</a></li><li><a class="perso" href="../espace-perso/">Espace perso<span class="soon">bientôt</span></a></li></ul></nav></details>
+  <a class="client" href="../espace-client/"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Espace client</a>
  </div>
 </header>
 <main><!--title:L'examen théorique en Belgique · CodeVert|desc:Âge, prix, centres, déroulement et barème de l'examen théorique du permis B en Wallonie, en Flandre et à Bruxelles.-->
-<section class="wrap page">
+<section class="wrap page" style="padding-bottom:0">
  <div class="intro"><span class="tag">Permis B</span><h1>L'examen théorique, étape par étape</h1><p>Ce qu'il faut savoir avant de réserver : l'âge, le prix, ce qu'on emporte, comment les points sont comptés et ce qui se passe en cas d'échec. Les trois régions organisent l'examen chacune à leur façon.</p></div>
+ </section>
+<section class="wrap" style="padding-bottom:8px">
+  <div class="exam">
+   <div>
+    <div class="head" style="margin-bottom:22px"><span class="tag">L'examen théorique</span><h2>50 questions, 41 points pour réussir.</h2><p>Les tests de CodeVert sont notés de la même façon. Une seule faute grave vous laisse encore une marge ; deux, et c'est l'échec.</p></div>
+    <div class="score">
+     <div><span>Vous commencez avec</span><b class="pos">50</b></div>
+     <div><span>Mauvaise réponse ou pas de réponse</span><b class="neg">−1</b></div>
+     <div><span>Erreur grave ou sur une vitesse maximale</span><b class="neg">−5</b></div>
+     <div><span>Seuil de réussite</span><b>41 / 50</b></div>
+    </div>
+   </div>
+   <div>
+    <div class="head" style="margin-bottom:14px"><span class="tag">Selon la région</span><h2 style="font-size:30px">Ce qui change d'une région à l'autre</h2></div>
+    <div class="regions">
+     <div class="reg"><div><h3>Flandre</h3><p>70 km/h par défaut hors agglomération. Examen dans les centres agréés flamands.</p></div></div>
+     <div class="reg"><div><h3>Wallonie</h3><p>90 km/h hors agglomération, sauf signalisation contraire.</p></div></div>
+     <div class="reg"><div><h3>Bruxelles</h3><p>30 km/h comme règle générale en ville depuis 2021, 50 km/h là où c'est indiqué.</p></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+<section class="wrap page" style="padding-top:20px">
  <div class="prose">
   <h2>Avant de vous présenter</h2>
   <p>Il faut avoir <strong>17 ans</strong> le jour de l'examen. Aucun cours n'est obligatoire pour une première tentative : vous pouvez apprendre seul, avec CodeVert ou en auto-école.</p>
   <p>Prenez votre <strong>carte d'identité</strong> (pas une copie) ou, si vous n'êtes pas belge, votre carte de séjour. Vous payez sur place, par carte bancaire en général.</p>
 
-  <h2>Ce qui change selon la région</h2>
+  <h2>Prix, centres et langues</h2>
   <div class="tbl"><table>
    <thead><tr><th></th><th>Wallonie</th><th>Flandre</th><th>Bruxelles</th></tr></thead>
    <tbody>
@@ -210,13 +253,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;font-size:15px;c
   <p>L'examen se fait sur ordinateur et dure environ une demi-heure. Il compte <strong>50 questions à choix multiple</strong>. En Flandre, chaque question est lue à voix haute ; vous avez ensuite 15 secondes pour répondre. À Bruxelles aussi, la limite est de 15 secondes par question.</p>
   <p>Les questions portent sur la signalisation, les priorités, la vitesse, le dépassement, le stationnement, l'autoroute, les usagers vulnérables, l'alcool et les drogues, l'équipement du véhicule et la sécurité dans les tunnels.</p>
 
-  <h3>Comment les points sont comptés</h3>
-  <ul>
-   <li>Vous partez de <strong>50 points</strong>.</li>
-   <li>Une mauvaise réponse ou une question sans réponse : <strong>−1 point</strong>.</li>
-   <li>Une erreur sur une infraction grave ou sur une vitesse maximale : <strong>−5 points</strong>.</li>
-   <li>Il faut au moins <strong>41 points</strong>. Avec deux erreurs graves, vous tombez à 40 au mieux : c'est l'échec.</li>
-  </ul>
+  <p>Le barème est le même partout : il est rappelé en haut de cette page. Une mauvaise réponse ou une question laissée sans réponse coûte 1 point ; une erreur sur une infraction grave ou sur une vitesse maximale en coûte 5.</p>
   <p>En Flandre, vous pouvez revoir vos erreurs juste après l'examen, et seulement à ce moment-là. Notez mentalement ce qui vous a fait douter.</p>
 
   <h2>Après l'examen</h2>
@@ -229,7 +266,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;font-size:15px;c
   <p>Les trois régions proposent des séances adaptées pour les personnes dyslexiques, peu à l'aise avec la lecture ou en situation de handicap : questions lues, plus de temps, accompagnement. Elles se réservent à l'avance auprès du centre, parfois sur attestation.</p>
 
   <p class="src" style="margin-top:44px">Sources, consultées en décembre 2026 : <a href="https://www.wallonie.be/fr/demarches/passer-le-permis-de-conduire-theorique-categorie-b" target="_blank" rel="noopener">Wallonie.be</a> · <a href="https://www.vlaanderen.be/theorie-examen-voor-rijbewijs-b" target="_blank" rel="noopener">Vlaanderen.be</a> · <a href="https://be.brussels/fr/transport-mobilite/permis-de-conduire-et-immatriculation/obtenir-son-permis/formation-la-conduite-et-examens-pour-le-permis-de-conduire-b" target="_blank" rel="noopener">be.brussels</a></p>
-  <p style="margin-top:28px"><a class="btn go" href="../permis-b/#examen">S'entraîner sur un examen blanc →</a></p>
+  <p style="margin-top:28px"><a class="btn go" href="../permis-b/cours/#examen">S'entraîner sur un examen blanc →</a></p>
  </div>
 </section>
 </main>
@@ -237,7 +274,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;font-size:15px;c
  <div class="foot">
   <div><a class="brand" href="../" style="font-size:22px"><span>Code<b>Vert</b></span></a><p style="margin:10px 0 0;max-width:30em">Préparation gratuite à l'examen théorique du permis de conduire en Belgique.</p></div>
   <div><h4>Apprendre</h4><ul><li><a href="../permis-b/">Permis B</a></li><li><a href="../permis-c/">Permis C</a></li><li><a href="../examen/">L'examen</a></li></ul></div>
-  <div><h4>CodeVert</h4><ul><li><a href="../a-propos/">À propos</a></li><li><a href="../mentions-legales/">Mentions légales</a></li></ul></div>
+  <div><h4>CodeVert</h4><ul><li><a href="../espace-client/">Espace client</a></li><li><a href="../a-propos/">À propos</a></li><li><a href="../mentions-legales/">Mentions légales</a></li></ul></div>
  </div>
  <p class="disc">CodeVert est un outil d'entraînement. Il ne remplace pas une formation agréée et n'est pas lié aux centres d'examen. Panneaux : Sécurothèque, Service public de Wallonie.</p>
 </div></footer>
