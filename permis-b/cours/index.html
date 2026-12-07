@@ -172,6 +172,7 @@ h1{font-size:1.65rem;font-weight:800;letter-spacing:.01em;line-height:1.1}
 .credits{list-style:none;padding:0;display:grid;gap:12px}.credits li{display:flex;gap:12px;align-items:flex-start;min-width:0}.credits img{width:84px;height:60px;object-fit:cover;border-radius:6px;flex:none}.credits span{min-width:0;overflow-wrap:anywhere;font-size:.92rem}
 .figcap{margin:-6px 0 16px;font-size:.88rem;color:var(--mut,#5b6675);text-align:center}
 .figstill{margin:0 0 14px}
+.cat-sub{margin:6px 0 14px}.cat-h4{margin:14px 0 8px;font:700 .95rem/1.2 var(--display);color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
 .hdimg img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#cfe2f3}
 .fighd{padding:0;border:0;margin:6px 0 18px;border-radius:14px;overflow:hidden;background:#20262a;box-shadow:0 14px 32px -22px rgba(0,0,0,.6)}
 .fighd .fb-scene{position:relative}.fighd .fb-scene img{border-radius:0}
@@ -1931,6 +1932,15 @@ chapters:[
  {still:'d-danger-150',cap:"Hors agglomération, le triangle se trouve en principe à environ 150 m du danger."},
  {p:"Le triangle de danger n'impose aucune vitesse précise. C'est à vous de ralentir assez pour pouvoir réagir au danger annoncé."}
 ]},
+{id:'priorite',title:'Les panneaux de priorité',blocks:[
+ {p:"Les panneaux de priorité disent qui passe en premier au prochain carrefour ou dans un passage étroit. Leur forme est à retenir : le triangle pointe en bas et l'octogone du Stop n'existent que pour eux."},
+ {signs:[{code:'B1',name:'Céder le passage',d:"Triangle pointe en bas. Vous laissez passer les conducteurs qui arrivent de gauche et de droite sur la route que vous allez croiser."},{code:'B3',name:'Annonce du céder le passage',d:"Le même triangle annonce un B1 plus loin. Un panneau additionnel donne la distance."},{code:'B5',name:'Stop',d:"Arrêt complet à la ligne d'arrêt, même si personne ne vient, puis vous cédez le passage."},{code:'B7',name:'Annonce du Stop',d:"Un Stop arrive. La distance est indiquée sur le panneau additionnel."}]},
+ {signs:[{code:'B9',name:'Voie prioritaire',d:"Losange jaune. Vous avez la priorité à chaque carrefour, jusqu'au panneau de fin."},{code:'B11',name:'Fin de voie prioritaire',d:"Le losange barré : la priorité de droite s'applique de nouveau."},{code:'B13',name:'Annonce de la fin de voie prioritaire',d:"La fin de la voie prioritaire arrive à la distance indiquée."}]},
+ {signs:[{code:'B15a',name:'Priorité au prochain carrefour',d:"Valable pour le carrefour qui suit seulement. Les variantes B15b à B15g dessinent la forme de ce carrefour."},{code:'B17',name:'Carrefour à priorité de droite',d:"Une croix : au prochain carrefour, vous cédez le passage à ceux qui viennent de droite."}]},
+ {signs:[{code:'B19',name:'Passage étroit : vous cédez',d:"Panneau rond à bord rouge : vous laissez passer ceux qui arrivent en face avant de vous engager."},{code:'B21',name:'Passage étroit : vous passez',d:"Carré bleu, flèche blanche vers l'avant : vous avez la priorité sur ceux qui viennent en face."}]},
+ {signs:[{code:'B22',name:'Cyclistes : à droite au feu rouge',d:"Sous le feu, il autorise les cyclistes à tourner à droite au rouge, en cédant le passage."},{code:'B23',name:'Cyclistes : tout droit au feu rouge',d:"Même règle pour continuer tout droit, en cédant le passage."}]},
+ {p:"Comment appliquer ces priorités au carrefour (priorité de droite, agent, feux, tram) : voir la catégorie Priorités."}
+]},
 {id:'interdiction',title:'Les interdictions',blocks:[
  {signs:[{code:'C1',name:'Sens interdit',d:"Accès interdit dans ce sens à tout conducteur. Un additionnel peut autoriser les cyclistes (sens unique limité)."},{code:'C3',name:'Accès interdit',d:"Interdit à tout conducteur, dans les deux sens. Les piétons peuvent passer. Des exceptions (riverains, livraisons) figurent sur un additionnel."},{code:'C31a',name:'Interdiction de tourner à gauche',d:"Au prochain carrefour. Le demi-tour y est aussi exclu."},{code:'C33',name:'Demi-tour interdit',d:"Jusqu'au carrefour suivant."},{code:'C35',name:'Dépassement interdit',d:"Interdit de dépasser par la gauche les véhicules à plus de deux roues. Dépasser un vélo ou une moto reste permis."},{code:'C37',name:'Fin de l\'interdiction de dépasser',d:"Les règles générales du dépassement reprennent."},{code:'C43_50',name:'Vitesse maximale',d:"Un maximum, jamais un objectif. Il vaut jusqu'au carrefour suivant, sauf s'il est répété ou s'il s'agit d'une zone."}]},
  {strip:['C5','C11','C21','C29','C46']},
@@ -2623,13 +2633,24 @@ function credits(){
 }
 
 // ---- Catalogue complet des panneaux officiels ----
+const CAT_SUB={F:[
+ ['Agglomération et zones',['F1a','F1b','F3a','F3b','F4a','F4b','F12a','F12b','F103','F105','F111','F113','F117','F118','F119','F120']],
+ ['Autoroute, route pour automobiles et tunnel',['F5','F7','F9','F11','F8','F52','F81','F83','F93','F95','F98']],
+ ['Bandes, sens de circulation et voies sans issue',['F13','F14','F15','F17','F18','F19','F21','F79','F85','F87','F89','F91','F97','F45','F45b','F47']],
+ ['Piétons, cyclistes et chemins réservés',['F49','F50','F50bis','F51a','F99a','F99b','F99c','F101a']],
+ ['Directions et numéros de route',['F23a','F23b','F23c','F23d','F25','F27','F29','F31','F43']],
+ ['Services et secours',['F53','F55','F56','F59a','F60','F61','F62','F63a','F65','F67','F69','F71','F73','F75','F77']]]};
 function catalogueHTML(){const C=window.CATALOGUE;if(!C)return '';
  const fams=Object.entries(C.fam);
  return `<div class="cat"><input class="cat-q" type="search" placeholder="Chercher : code ou mot (ex. B15, stationnement)" aria-label="Chercher un panneau">
  <div class="cat-chips"><button class="chip on" data-f="">Tous</button>${fams.map(([k,t])=>`<button class="chip" data-f="${k}">${k} · ${t}</button>`).join('')}</div>
- ${fams.map(([k,t])=>`<section class="cat-fam" data-f="${k}"><h3 class="h3">${k} · ${t}</h3><div class="cat-grid">${C.items.filter(x=>x[0]===k).map(([f,c,n,fn])=>`<div class="cat-i" data-s="${(c+' '+n).toLowerCase()}"><img src="signs/${fn}" alt="" loading="lazy"><b>${c.replace(/_\d+/,'').replace('G-','G ')}</b><span>${n}</span></div>`).join('')}</div></section>`).join('')}</div>`;}
+ ${fams.map(([k,t])=>{const it=C.items.filter(x=>x[0]===k);const card=([f,c,n,fn])=>`<div class="cat-i" data-s="${(c+' '+n).toLowerCase()}"><img src="signs/${fn}" alt="" loading="lazy"><b>${c.replace(/_\d+/,'').replace('G-','G ')}</b><span>${n}</span></div>`;
+  const subs=CAT_SUB[k];let body;
+  if(subs){const used=new Set();body=subs.map(([st,codes])=>{const l=it.filter(x=>codes.includes(x[1].replace(/_\d+/,'')));l.forEach(x=>used.add(x));return l.length?`<div class="cat-sub"><h4 class="cat-h4">${st}</h4><div class="cat-grid">${l.map(card).join('')}</div></div>`:'';}).join('');const rest=it.filter(x=>!used.has(x));if(rest.length)body+=`<div class="cat-sub"><h4 class="cat-h4">Autres</h4><div class="cat-grid">${rest.map(card).join('')}</div></div>`;}
+  else body=`<div class="cat-grid">${it.map(card).join('')}</div>`;
+  return `<section class="cat-fam" data-f="${k}"><h3 class="h3">${k} · ${t}</h3>${body}</section>`;}).join('')}</div>`;}
 function mountCatalogue(root){const cat=root.querySelector('.cat');if(!cat)return;let fam='',q='';
- const apply=()=>{cat.querySelectorAll('.cat-fam').forEach(s=>{let any=0;s.querySelectorAll('.cat-i').forEach(i=>{const ok=(!fam||s.dataset.f===fam)&&(!q||i.dataset.s.includes(q));i.hidden=!ok;if(ok)any=1;});s.hidden=!any;});};
+ const apply=()=>{cat.querySelectorAll('.cat-fam').forEach(s=>{let any=0;s.querySelectorAll('.cat-i').forEach(i=>{const ok=(!fam||s.dataset.f===fam)&&(!q||i.dataset.s.includes(q));i.hidden=!ok;if(ok)any=1;});s.querySelectorAll('.cat-sub').forEach(u=>{u.hidden=![...u.querySelectorAll('.cat-i')].some(i=>!i.hidden);});s.hidden=!any;});};
  cat.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{fam=b.dataset.f;cat.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));apply();});
  cat.querySelector('.cat-q').oninput=e=>{q=e.target.value.trim().toLowerCase();apply();};}
 
