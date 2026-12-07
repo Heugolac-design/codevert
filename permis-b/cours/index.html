@@ -118,6 +118,7 @@ h1{font-size:1.65rem;font-weight:800;letter-spacing:.01em;line-height:1.1}
 .yours{margin:0;color:var(--bad);font-size:.92rem}
 
 .cats{display:flex;flex-direction:column;gap:8px}
+.steps{display:flex;flex-direction:column;gap:22px}.step-h{display:flex;align-items:center;gap:10px;margin:0;font:800 1.25rem/1.2 var(--display)}.step-h span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:var(--blue-ink);font-size:.95rem;flex:none}.step-p{margin:4px 0 10px 38px;color:var(--muted);font-size:.92rem}
 .catrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
 .catrow:hover{border-color:var(--blue)}
 .cat-ico{width:36px;height:36px;flex:none;display:grid;place-items:center}.cat-ico img,.cat-ico svg{width:100%;height:100%;object-fit:contain;display:block}
@@ -2683,7 +2684,8 @@ const CATS={
  sig:'Signalisation',pri:'Priorités',vit:'Vitesse et distances',dep:'Dépassement et croisement',sta:'Arrêt et stationnement',
  aut:'Autoroute',usa:'Piétons, cyclistes, trottinettes',alc:'Alcool, drogues, fatigue',ecl:'Feux et éclairage',
  lum:'Feux de signalisation et agents',mar:'Marquages au sol',veh:'Véhicule et sécurité',acc:'Accidents et premiers gestes',not:'Notions de base et documents',voi:'La voie publique',man:'Manœuvres'};
-const CAT_ORDER=['not','voi','pri','sig','mar','vit','dep','man','sta','aut','usa','lum','ecl','alc','veh','acc'];
+const STEPS=[['Les bases','Avant de rouler : les mots du code, les papiers et la route.',['not','voi']],['Lire la route','Panneaux, marquages et feux : ce que la route vous dit.',['sig','mar','lum','ecl']],['Circuler','Qui passe, à quelle vitesse, et comment manœuvrer.',['pri','vit','dep','man','sta','aut']],['Sécurité et partage de la route','Les autres usagers, votre état, votre véhicule, l\'accident.',['usa','alc','veh','acc']]];
+const CAT_ORDER=STEPS.flatMap(s=>s[2]);
 const SCENE_MAP=[["Une ligne blanche discontinue au milieu","m-discontinue",1],["large ligne blanche transversale à un carrefour avec un STOP","m-stop-ligne",1],["dents de requin","m-dents",1],["ligne jaune discontinue est tracée le long de la bordure","m-jaune-disc",1],["ligne jaune continue est tracée sur la bordure","m-jaune-cont",1],["zone d'évitement","m-evitement",1],["flèches blanches de sélection","m-selection",1],["flèche blanche de rabattement","m-rabattement",1],["bande de couleur rouge-brique","m-cyclable-suggeree",1],["sur un passage pour piétons au moment où le feu passe au rouge","m-feu-passage",1],["larges traits courts le long du bord droit sur une autoroute","m-bau",1],["franchissez un trottoir traversant","m-trottoir-traversant",1],["marquage « BUS » ou « TAXI »","m-bus",1],["ligne blanche continue est tracée le long du bord droit","m-bord",1],["Deux lignes blanches discontinues parallèles traversant","m-passage-cyclistes",1],["emplacements sont délimités au sol","m-emplacements",1],["Des bandes blanches larges, parallèles","m-zebra",1],["marquage « STOP » est peint au sol","m-stop-sol",1],['Combien de mètres libres laisser','bus-15m',0],['dépassant un cycliste hors','cycliste-1m5',1],['En agglomération, vous dépassez un cycliste','cycliste-1m5',1],['À quelle distance d\'un passage pour piétons','stationner-passage',1],['Le trafic ralentit fortement sur l\'autoroute','couloir',1],['Quelle distance garder avec le véhicule','deux-secondes',1],['Une ligne continue doublée','ligne-mixte',1],['Votre voiture tombe en panne sur l\'autoroute','panne',1],['En panne sur l\'autoroute, où attendez-vous','panne',1],['Sur la voie d\'accélération, comment','insertion',1],['Pouvez-vous ouvrir votre portière','portiere',1],['Un enfant court sur le trottoir','enfant-ballon',1],['Vous tournez à droite à un carrefour. Un camion','angle-mort',1],['Le feu passe à l\'orange fixe','feu-orange',1],['Quand devez-vous éteindre vos feux de route','phares',1],['Une ligne continue sépare les sens. Un tracteur','ligne-continue',1],['Quand pouvez-vous dépasser une voiture par la droite','droite-tourne-gauche',1],['Si vous doublez votre vitesse','distance-arret',1],['Distance d\'arrêt =','distance-arret',1],['Quelle est la première chose à faire en arrivant sur un accident','securiser',1],['Quels effets l\'alcool a-t-il','reaction-alcool',1],['Vous pouvez franchir une ligne blanche continue','ligne-continue',1]];
 const QS=Q.map((r,i)=>{const o={id:i,c:r[0],g:!!r[1],s:r[2],q:r[3],o:r[4],a:r[5],e:r[6],iso:r[7]||''};const m=SCENE_MAP.find(x=>o.q.includes(x[0]));if(m&&!o.iso){if(m[2])o.iso=m[1];else o.v=m[1];}return o;});
 
@@ -2731,15 +2733,16 @@ function scoreOf(test,answers){
  const max=test.ids.length;const need=max===50?41:Math.ceil(max*0.82);
  return {pts:Math.max(0,pts),max,need,graves,ok,pass:pts>=need&&graves<2};
 }
-const catIcon=c=>({sig:'A51',mar:'B1',pri:'B17',vit:'C43_50',dep:'C35',sta:'E3',aut:'F5',usa:'D7',lum:'A33',ecl:'a-curve',alc:'B5',veh:'E9a',acc:'a-works',not:'F77',voi:'F12a',man:'F15'}[c]);
+const catIcon=c=>({sig:'A51',mar:'B1',pri:'B17',vit:'C43_50',dep:'C35',sta:'E3',aut:'F5',usa:'D7',lum:'A33',ecl:'a-curve',alc:'B5',veh:'E9a',acc:'a-works',not:'F77',voi:'F12a',man:'D1a'}[c]);
 const card=t=>{const r=results[t.key];const badge=r?`<span class="pill ${r.pass?'good':'bad'}">${r.pts}/${r.max}</span>`:`<span class="pill">${t.ids.length} q.</span>`;return `<button class="test" data-k="${t.key}"><span>${t.name}</span>${badge}</button>`;};
 function bindTests(){app.querySelectorAll('.test').forEach(b=>b.onclick=()=>start(TESTS.find(t=>t.key===b.dataset.k)));}
 
 function home(){
  clearInterval(tick);run=null;hush();
- const cats=CAT_ORDER.map(c=>{const ts=TESTS.filter(t=>t.cat===c);const n=ts.reduce((s,t)=>s+t.ids.length,0);const done=ts.filter(t=>results[t.key]&&results[t.key].pass).length;const cours=COURS[c];
+ const row=c=>{const ts=TESTS.filter(t=>t.cat===c);const n=ts.reduce((s,t)=>s+t.ids.length,0);const done=ts.filter(t=>results[t.key]&&results[t.key].pass).length;const cours=COURS[c];
   const read=cours?cours.chapters.filter(ch=>readCh[c+'.'+ch.id]).length:0;
-  return `<button class="catrow" data-c="${c}"><span class="cat-ico">${signHTML(catIcon(c))}</span><span class="cat-t"><b>${CATS[c]}</b><small>${cours?`Cours ${read}/${cours.chapters.length} · `:''}${n} questions · ${done}/${ts.length} test${ts.length>1?'s':''} réussi${done>1?'s':''}</small></span>${cours?'<span class="pill new">cours</span>':''}<span class="chev">›</span></button>`;}).join('');
+  return `<button class="catrow" data-c="${c}"><span class="cat-ico">${signHTML(catIcon(c))}</span><span class="cat-t"><b>${CATS[c]}</b><small>${cours?`Cours ${read}/${cours.chapters.length} · `:''}${n} questions · ${done}/${ts.length} test${ts.length>1?'s':''} réussi${done>1?'s':''}</small></span>${cours?'<span class="pill new">cours</span>':''}<span class="chev">›</span></button>`;};
+ const cats=STEPS.map(([t,s,cs],i)=>`<section class="step"><h2 class="step-h"><span>${i+1}</span>${t}</h2><p class="step-p">${s}</p><div class="cats">${cs.filter(c=>CATS[c]).map(row).join('')}</div></section>`).join('');
  const gens=TESTS.filter(t=>t.cat==='gen');
  app.innerHTML=`
  <header class="top"><div class="brand"><div class="logo">${signHTML('B9')}</div><div><h1>Permis B</h1><p>Cours et tests au format de l'examen théorique</p></div></div></header>
@@ -2750,7 +2753,7 @@ function home(){
   ${TTS?`<label class="sw"><input type="checkbox" id="opt-voice" ${settings.voice?'checked':''}><span></span>Lecture vocale des cours et des questions</label>`:''}
  </section>
  <h2 class="sec">Catégories</h2>
- <nav class="cats">${cats}</nav>
+ <nav class="steps">${cats}</nav>
  <h2 class="sec">Tests généraux · 50 questions</h2>
  <section class="cat gen"><p class="note">Chaque test mélange toutes les catégories, comme le jour de l'examen.</p><div class="tests">${gens.map(card).join('')}</div>
  <div class="extra"><button class="primary" id="rand">Examen aléatoire (50 questions)</button>
