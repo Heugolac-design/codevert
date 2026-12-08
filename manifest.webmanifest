@@ -3,7 +3,7 @@
  "short_name": "CodeVert",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#F4F1E8",
+ "background_color": "#FFFFFF",
  "theme_color": "#127A47",
  "lang": "fr",
  "icons": [
