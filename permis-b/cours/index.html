@@ -11,6 +11,7 @@
 <meta property="og:title" content="Cours et tests · Permis B · CodeVert"><meta property="og:description" content="Cours illustrés et tests du permis B belge, au format de l&#x27;examen théorique."><meta property="og:type" content="website">
 <meta property="og:site_name" content="CodeVert"><meta property="og:locale" content="fr_BE"><meta property="og:image" content="https://codevert.be/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://codevert.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="canonical" href="https://codevert.be/permis-b/cours/"><meta property="og:url" content="https://codevert.be/permis-b/cours/">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head><body>
@@ -2893,7 +2894,7 @@ function chapter(c,i){
 }
 
 const LAST_ORDER={};
-function start(test){
+function start(test){gc('test-commence/'+((test).key==='rand'?'examen-aleatoire':(test).cat==='gen'?'test-general':(test).cat));
  if(!test.ids.length)return;
  // Nouvel ordre à chaque lancement, jamais identique au précédent pour ce test
  let ids=shuffle(test.ids),prev=LAST_ORDER[test.key];
@@ -2972,6 +2973,8 @@ function celebrate(big,r){
   P.forEach(p=>{p.vx*=.965;p.vy=p.vy*.965+.09;p.x+=p.vx+Math.sin(t/280+p.ph)*.9;p.y+=p.vy;p.rot+=p.vr;draw(p);});
   if(t<D)requestAnimationFrame(step);else cv.remove();};
  requestAnimationFrame(step);}
+// Mesure d'audience (GoatCounter, sans cookie) : tests commencés, réussis, échoués
+function gc(name){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:name,title:name,event:true});}catch(e){}}
 function finish(){
  clearInterval(tick);hush();
  const t=run.test;const r=scoreOf(t,run.ans);
@@ -2991,6 +2994,7 @@ function finish(){
  <div class="reviews">${list.map(x=>`<article class="review">${x.q.s?`<div class="sign sm">${signHTML(x.q.s)}</div>`:''}<h3>${x.q.q}</h3>${x.p!=null?`<p class="yours">Votre réponse : ${x.q.o[x.p]}</p>`:'<p class="yours">Pas de réponse</p>'}${explain(x.q,x.p,x.p==null)}</article>`).join('')}</div>`;
  mountScenes();
  if(r.pass&&t.key!=='errs')celebrate(t.key==='rand'||t.cat==='gen',r);
+ gc((r.pass?'test-reussi/':'test-echoue/')+(t.key==='rand'?'examen-aleatoire':t.cat==='gen'?'test-general':t.cat));
  $('#back').onclick=back;
  $('#again').onclick=()=>start(t.key==='rand'?{...t,ids:shuffle(QS.map(q=>q.id)).slice(0,50)}:t);
  window.scrollTo(0,0);
