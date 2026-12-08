@@ -227,6 +227,10 @@ h1{font-size:1.65rem;font-weight:800;letter-spacing:.01em;line-height:1.1}
 .r3d-stage{position:relative;aspect-ratio:16/10;background:#cfe2f3;border-radius:12px;overflow:hidden}.r3d-stage canvas{display:block;width:100%;height:100%}
 .r3d-badge{position:absolute;left:8px;top:8px;background:#000a;color:#fff;font:700 .75rem 'Barlow Semi Condensed',sans-serif;padding:3px 9px;border-radius:999px}
 .r3d-views{margin-left:auto}
+.rg{display:inline-block;font:800 10.5px/1 system-ui,sans-serif;letter-spacing:.04em;padding:3px 5px;border-radius:4px;vertical-align:2px}
+.rg-fl{background:#F2C500;color:#1a1a1a}.rg-wal{background:#D0021B;color:#fff}.rg-bxl{background:#1F5BB0;color:#fff}
+.resume{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:14px 0 4px;padding:14px 16px;border-radius:14px;border:0;background:var(--accent,#127A47);color:#fff;font:inherit;cursor:pointer}
+.resume span:first-child{font-weight:800;font-size:16px}.resume small{opacity:.85;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.resume .chev{font-size:22px;color:#fff;opacity:.9}
 </style>
 <div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -2764,6 +2768,10 @@ const catIcon=c=>({sig:'A51',mar:'B1',pri:'B17',vit:'C43_50',dep:'C35',sta:'E3',
 const card=t=>{const r=results[t.key];const badge=r?`<span class="pill ${r.pass?'good':'bad'}">${r.pts}/${r.max}</span>`:`<span class="pill">${t.ids.length} q.</span>`;return `<button class="test" data-k="${t.key}"><span>${t.name}</span>${badge}</button>`;};
 function bindTests(){app.querySelectorAll('.test').forEach(b=>b.onclick=()=>start(TESTS.find(t=>t.key===b.dataset.k)));}
 
+function resume(){const l=store.get('last',null);if(!l){home();return;}
+ if(l.t==='ch'&&COURS[l.c]&&COURS[l.c].chapters[l.i]){chapter(l.c,l.i);return;}
+ if(l.t==='cat'&&CATS[l.c]){category(l.c);return;}
+ home();const r=document.getElementById('rand');if(r)r.scrollIntoView({block:'center'});}
 function home(){
  clearInterval(tick);run=null;hush();
  const row=c=>{const ts=TESTS.filter(t=>t.cat===c);const n=ts.reduce((s,t)=>s+t.ids.length,0);const done=ts.filter(t=>results[t.key]&&results[t.key].pass).length;const cours=COURS[c];
@@ -2774,6 +2782,7 @@ function home(){
  app.innerHTML=`
  <header class="top"><div class="brand"><div class="logo">${signHTML('B9')}</div><div><h1>Permis B</h1><p>Cours et tests au format de l'examen théorique</p></div></div></header>
  <section class="rules"><div><b>50</b><span>questions à l'examen</span></div><div><b>41</b><span>points pour réussir</span></div><div><b>−5</b><span>par faute grave</span></div><div><b>15 s</b><span>par question</span></div></section>
+ ${(()=>{const l=store.get('last',null);return l&&l.label?`<button class="resume" id="resume"><span>Reprendre où j'en étais</span><small>${l.label}</small><span class="chev">›</span></button>`:'';})()}
  <section class="settings">
   <label class="sw"><input type="checkbox" id="opt-timer" ${settings.timer?'checked':''}><span></span>Chrono de 15 s par question</label>
   <label class="sw"><input type="checkbox" id="opt-instant" ${settings.instant?'checked':''}><span></span>Correction après chaque question</label>
@@ -2785,17 +2794,18 @@ function home(){
  <section class="cat gen"><p class="note">Chaque test mélange toutes les catégories, comme le jour de l'examen.</p><div class="tests">${gens.map(card).join('')}</div>
  <div class="extra"><button class="primary" id="rand">Examen aléatoire (50 questions)</button>
  <button class="ghost" id="errs" ${wrong.size?'':'disabled'}>Revoir mes erreurs (${wrong.size})</button></div></section>
- <footer class="foot">Contenu rédigé à partir du Code de la route en vigueur (AR du 1er décembre 1975). Le nouveau Code de la voie publique entre en vigueur le 1er juin 2027. Panneaux : Sécurothèque du SPW Mobilité (Wallonie) et Wikimedia Commons. Résultats gardés sur cet appareil.<br><button class="link" id="credits">Crédits photos</button> · <button class="link" id="reset">Effacer mes résultats</button><span id="reset-ok" hidden> · <button class="link danger" id="reset-yes">Confirmer l'effacement</button></span></footer>`;
+ <footer class="foot">Contenu rédigé à partir du Code de la route en vigueur (AR du 1er décembre 1975). Le nouveau Code de la voie publique entre en vigueur le 1er juin 2027. Les panneaux officiels sont les mêmes dans toute la Belgique (images : Sécurothèque du SPW Mobilité et Wikimedia Commons). Résultats gardés sur cet appareil.<br><button class="link" id="credits">Crédits photos</button> · <button class="link" id="reset">Effacer mes résultats</button><span id="reset-ok" hidden> · <button class="link danger" id="reset-yes">Confirmer l'effacement</button></span></footer>`;
  bindTests();
  app.querySelectorAll('.catrow').forEach(b=>b.onclick=()=>category(b.dataset.c));
  $('#opt-timer').onchange=e=>{settings.timer=e.target.checked;store.set('settings',settings);};
  $('#opt-instant').onchange=e=>{settings.instant=e.target.checked;store.set('settings',settings);};
  const ov=$('#opt-voice');if(ov)ov.onchange=e=>{settings.voice=e.target.checked;store.set('settings',settings);if(settings.voice)say(['La lecture vocale est activée.']);else hush();};
+ {const rb=$('#resume');if(rb)rb.onclick=resume;}
  $('#rand').onclick=()=>start({key:'rand',cat:'gen',name:'Examen aléatoire',ids:shuffle(QS.map(q=>q.id)).slice(0,50)});
  $('#errs').onclick=()=>start({key:'errs',cat:'err',name:'Mes erreurs',ids:shuffle([...wrong]).slice(0,50)});
  $('#credits').onclick=credits;
  $('#reset').onclick=()=>{$('#reset-ok').hidden=false;};
- $('#reset-yes').onclick=()=>{results={};wrong=new Set();readCh={};store.set('results',results);store.set('wrong',[]);store.set('read',{});home();};
+ $('#reset-yes').onclick=()=>{results={};wrong=new Set();readCh={};store.set('results',results);store.set('wrong',[]);store.set('read',{});store.set('last',null);home();};
  window.scrollTo(0,0);
 }
 
@@ -2833,12 +2843,14 @@ function figHD(k,cap){const F=(window.FIG||{})[k]||{},P=FP()[k];const sc=SCN[k]|
  return `<figure class="fighd hdimg" data-k="${k}"><div class="fb-scene"><img src="fig/${k}.jpg" alt="${(sc.title||'').replace(/"/g,'')}" loading="lazy" onerror="figFallback(this)"><svg aria-hidden="true">${lines}</svg>${boxes}</div>
  <figcaption class="band${thumb?'':' nothumb'}">${thumb}<div class="fb-what">${tag?`<span class="fb-k">${tag}</span>`:''}<h3>${F.t||sc.title||''}</h3></div><div class="fb-rule"><span>${hlText(cap,F)}</span></div></figcaption></figure>`;}
 function stillHTML(k){return FP()[k]?`<figure class="figstill hdimg" data-k="${k}"><img src="fig/${k}.jpg" alt="" loading="lazy" onerror="figFallback(this)"></figure>`:`<figure class="figstill" data-scene="${k}"></figure>`;}
+const RG={Flandre:['fl','FL'],Wallonie:['wal','WAL'],Bruxelles:['bxl','BXL']};
+function rg(t){if(typeof t!=='string')return t;const seen={};return t.replace(/(^|[^\w>-])(Flandre|Wallonie|Bruxelles)(?![\w-])/g,(m,pre,w)=>{if(seen[w])return m;seen[w]=1;const[k,l]=RG[w];return `${pre}<span class="rg rg-${k}" title="Règle propre à cette région">${l}</span> ${w}`;});}
 function block(b){
- if(b.p)return `<p>${b.p}</p>`;
+ if(b.p)return `<p>${rg(b.p)}</p>`;
  if(b.h)return `<h3 class="h3">${b.h}</h3>`;
- if(b.rule)return `<aside class="rule"><b>Règle</b><p>${b.rule}</p></aside>`;
- if(b.trap)return `<aside class="trap"><b>Piège d'examen</b><p>${b.trap}</p></aside>`;
- if(b.list)return `<ul class="blist">${b.list.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ if(b.rule)return `<aside class="rule"><b>Règle</b><p>${rg(b.rule)}</p></aside>`;
+ if(b.trap)return `<aside class="trap"><b>Piège d'examen</b><p>${rg(b.trap)}</p></aside>`;
+ if(b.list)return `<ul class="blist">${b.list.map(x=>`<li>${rg(x)}</li>`).join('')}</ul>`;
  if(b.signs)return `<div class="signs">${b.signs.map(s=>`<div class="sgn"><div class="sgn-img">${signHTML(s.code)}</div><div><b>${s.code.replace(/_\d+/,'')} · ${s.name}</b><p>${s.d}</p></div></div>`).join('')}</div>`;
  if(b.scene)return `<figure class="figscene" data-scene="${b.scene}"></figure>${b.cap?`<p class="figcap">${b.cap}</p>`:''}`;
  if(b.still)return (FP()[b.still]&&FP()[b.still].lab)?figHD(b.still,b.cap):`${stillHTML(b.still)}${b.cap?`<p class="figcap">${b.cap}</p>`:''}`;
@@ -2878,7 +2890,7 @@ function chParts(ch){const out=[ch.title+'.'];ch.blocks.forEach(b=>{if(b.p)out.p
 function fbParts(q,pick,timeout){const ok=pick===q.a;return [ok?'Bonne réponse.':(timeout&&pick==null?'Temps écoulé.':'Mauvaise réponse.'),ok?'':'La bonne réponse est : '+q.o[q.a]+'.',q.e];}
 function chapter(c,i){
  hush();
- const cours=COURS[c];const ch=cours.chapters[i];CUR_CAT=c;readCh[c+'.'+ch.id]=1;store.set('read',readCh);
+ const cours=COURS[c];const ch=cours.chapters[i];CUR_CAT=c;readCh[c+'.'+ch.id]=1;store.set('read',readCh);store.set('last',{t:'ch',c,i,label:CATS[c]+' · '+ch.title});
  const last=i===cours.chapters.length-1;
  app.innerHTML=`
  <div class="qbar"><button class="link" id="back">‹ ${CATS[c]}</button><span class="qnum">${i+1} / ${cours.chapters.length}</span>${sayBtn('Écouter le chapitre')}</div>
@@ -2897,6 +2909,7 @@ function chapter(c,i){
 const LAST_ORDER={};
 function start(test){gc('test-commence/'+((test).key==='rand'?'examen-aleatoire':(test).cat==='gen'?'test-general':(test).cat));
  if(!test.ids.length)return;
+ store.set('last',test.cat==='gen'||test.key==='rand'||test.key==='errs'?{t:'exam',label:'Tests généraux'}:{t:'cat',c:test.cat,label:CATS[test.cat]+' · tests'});
  // Nouvel ordre à chaque lancement, jamais identique au précédent pour ce test
  let ids=shuffle(test.ids),prev=LAST_ORDER[test.key];
  for(let k=0;k<20&&ids.length>1&&prev&&ids.join()===prev;k++)ids=shuffle(test.ids);
@@ -3000,7 +3013,7 @@ function finish(){
  $('#again').onclick=()=>start(t.key==='rand'?{...t,ids:shuffle(QS.map(q=>q.id)).slice(0,50)}:t);
  window.scrollTo(0,0);
 }
-(function(){const h=location.hash.slice(1);if(h.indexOf('cat-')===0&&CATS[h.slice(4)]){category(h.slice(4));history.replaceState(null,'',location.pathname);}else if(h==='examen'){home();document.getElementById('rand').scrollIntoView({block:'center'});history.replaceState(null,'',location.pathname);}else home();})();
+(function(){const h=location.hash.slice(1);if(h.indexOf('cat-')===0&&CATS[h.slice(4)]){category(h.slice(4));history.replaceState(null,'',location.pathname);}else if(h==='reprendre'){resume();history.replaceState(null,'',location.pathname);}else if(h==='examen'){home();document.getElementById('rand').scrollIntoView({block:'center'});history.replaceState(null,'',location.pathname);}else home();})();
 
 function credits(){
  hush();const L={by:'CC BY','by-sa':'CC BY-SA','by-nd':'CC BY-ND',cc0:'CC0',pdm:'Domaine public'};
