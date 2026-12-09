@@ -2978,7 +2978,7 @@ function reportBtn(ctx){if(!REPORT_KEY)return '';REP.push(ctx);return `<button t
 function qCtx(q,pick){return {type:'Question',ref:'Question n° '+(q.id+1)+' · '+CATS[q.c],titre:q.q,options:q.o.map((o,k)=>'ABC'[k]+'. '+o+(k===q.a?'  ← bonne réponse':'')).join('\n'),reponse:pick==null?'':(pick===-1?'':q.o[pick]||'')};}
 const REASONS={Question:['La bonne réponse me semble fausse','Question mal posée ou ambiguë','Image ou panneau incorrect','Faute de français','Autre chose'],Chapitre:['Une règle me semble fausse ou dépassée','Explication peu claire','Image ou panneau incorrect','Faute de français','Autre chose']};
 function openReport(ctx){
- const pause=run&&!run.shown&&tick;if(pause){clearInterval(tick);tick=null;}
+ hush();const inQ=run&&!run.shown;if(inQ&&tick){clearInterval(tick);tick=null;}
  const d=document.createElement('div');d.className='rp-back';
  d.innerHTML=`<form class="rp" role="dialog" aria-modal="true" aria-labelledby="rp-h">
   <h2 id="rp-h">Signaler une erreur</h2>
@@ -2992,7 +2992,7 @@ function openReport(ctx){
  </form>`;
  document.body.appendChild(d);
  const f=d.querySelector('form');
- const close=()=>{d.remove();document.removeEventListener('keydown',esc);if(pause&&run&&!run.shown&&window.__restartTimer)window.__restartTimer();};
+ const close=()=>{d.remove();document.removeEventListener('keydown',esc);if(inQ&&run&&!run.shown&&!tick&&window.__restartTimer)window.__restartTimer();};
  const esc=e=>{if(e.key==='Escape')close();};document.addEventListener('keydown',esc);
  d.querySelector('#rp-x').onclick=close;d.onclick=e=>{if(e.target===d)close();};
  f.querySelector('input[name=motif]').focus();
