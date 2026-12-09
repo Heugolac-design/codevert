@@ -19,8 +19,12 @@
 .cv-bar div{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
 .cv-bar a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--fg);font:800 21px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}.cv-bar a b{color:var(--blue)}
 .cv-bar a.back{font:700 15px/1 "Atkinson Hyperlegible",sans-serif;color:var(--muted)}
+.cv-bar .cv-r{display:flex;align-items:center;gap:14px;min-width:0}
+.cv-bar a.resume-top{font:700 14.5px/1 "Atkinson Hyperlegible",sans-serif;color:#fff;background:#127A47;padding:9px 13px;border-radius:11px;gap:7px;white-space:nowrap;min-width:0;max-width:min(400px,44vw)}
+.cv-bar a.resume-top .rt-l{font-weight:400;opacity:.9;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:760px){.cv-bar a.resume-top .rt-l{display:none}}
 .rules{background:#3B3F45!important}</style>
-<div class="cv-bar"><div><a href="../../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="1" width="20" height="32" rx="7" fill="#15201A"/><circle cx="17" cy="8.5" r="3.6" fill="#4a2320"/><circle cx="17" cy="17" r="3.6" fill="#4a3c12"/><circle cx="17" cy="25.5" r="4.2" fill="#2FD27A"/><circle cx="17" cy="25.5" r="7" fill="#2FD27A" opacity=".22"/></svg><span>Code<b>Vert</b></span></a><a class="back" href="../">‹ Permis B</a></div></div>
+<div class="cv-bar"><div><a href="../../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="1" width="20" height="32" rx="7" fill="#15201A"/><circle cx="17" cy="8.5" r="3.6" fill="#4a2320"/><circle cx="17" cy="17" r="3.6" fill="#4a3c12"/><circle cx="17" cy="25.5" r="4.2" fill="#2FD27A"/><circle cx="17" cy="25.5" r="7" fill="#2FD27A" opacity=".22"/></svg><span>Code<b>Vert</b></span></a><span class="cv-r"><a class="resume-top" id="cv-resume" hidden href="#reprendre"><span class="rt-k">Reprendre</span><span class="rt-l"></span><span aria-hidden="true">›</span></a><a class="back" href="../">‹ Permis B</a></span></div></div>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CodeVert">
@@ -231,6 +235,14 @@ h1{font-size:1.65rem;font-weight:800;letter-spacing:.01em;line-height:1.1}
 .rg-fl{background:#F2C500;color:#1a1a1a}.rg-wal{background:#D0021B;color:#fff}.rg-bxl{background:#1F5BB0;color:#fff}
 .resume{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:14px 0 4px;padding:14px 16px;border-radius:14px;border:0;background:var(--accent,#127A47);color:#fff;font:inherit;cursor:pointer}
 .resume span:first-child{font-weight:800;font-size:16px}.resume small{opacity:.85;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.resume .chev{font-size:22px;color:#fff;opacity:.9}
+.report{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:4px 2px;font:600 13px/1 inherit;font-family:inherit;color:var(--muted,#6B7078);cursor:pointer;margin-left:auto}.report:hover{color:#C62828;text-decoration:underline}
+.qmeta{display:flex;align-items:center;gap:10px}.qmeta .report+.say{margin-left:0}.review .report{margin-top:10px}.rp-foot{margin-top:22px;padding-top:12px;border-top:1px solid var(--line,#E3E5E8);display:flex}
+.rp-back{position:fixed;inset:0;background:rgba(20,22,25,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.rp{background:#fff;color:#2A2D31;border-radius:18px;padding:22px;width:100%;max-width:480px;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.rp h2{margin:0 0 8px;font-size:21px}.rp-ref{margin:0 0 14px;font-size:14px;color:#6B7078}.rp-ref b{color:#2A2D31;font-weight:600}
+.rp fieldset{border:0;padding:0;margin:0 0 14px}.rp legend{font-weight:700;margin-bottom:6px}.rp fieldset label{display:flex;gap:8px;align-items:center;padding:6px 0;font-size:15px}
+.rp-l{display:block;font-weight:700;font-size:14.5px;margin-bottom:12px}.rp-l small{font-weight:400;color:#6B7078}.rp textarea,.rp input[type=email]{display:block;width:100%;margin-top:6px;padding:10px;border:1.5px solid #E3E5E8;border-radius:10px;font:inherit;font-weight:400;box-sizing:border-box}
+.rp-hp{position:absolute;left:-9999px}.rp-err{color:#C62828;font-weight:600;margin:0 0 10px}.rp-act{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
 </style>
 <div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -2895,7 +2907,7 @@ function chapter(c,i){
  app.innerHTML=`
  <div class="qbar"><button class="link" id="back">‹ ${CATS[c]}</button><span class="qnum">${i+1} / ${cours.chapters.length}</span>${sayBtn('Écouter le chapitre')}</div>
  <div class="prog"><i style="width:${(i+1)/cours.chapters.length*100}%"></i></div>
- <article class="lesson"><h2 class="ltitle">${ch.title}</h2>${ch.blocks.map(block).join('')}</article>
+ <article class="lesson"><h2 class="ltitle">${ch.title}</h2>${ch.blocks.map(block).join('')}<div class="rp-foot">${reportBtn({type:'Chapitre',ref:'Chapitre '+(i+1)+' · '+CATS[c]+' ('+c+'.'+ch.id+')',titre:ch.title})}</div></article>
  <div class="lnav">${i>0?'<button class="ghost" id="prev">‹ Précédent</button>':'<span></span>'}${last?'<button class="primary" id="totests">Passer aux tests</button>':'<button class="primary" id="nextc">Suivant ›</button>'}</div>`;
  mountScenes();mountCatalogue(app);
  const sb=app.querySelector('.qbar .say');if(sb)sb.onclick=()=>{if(sb.classList.contains('on'))hush();else say(chParts(ch),null,sb);};
@@ -2924,7 +2936,7 @@ function question(){
  <div class="qbar"><button class="link" id="quit">Quitter</button><span class="qnum">${i+1} / ${test.ids.length}</span><span class="timer" id="timer">${settings.timer?'15':''}</span></div>
  <div class="prog"><i style="width:${i/test.ids.length*100}%"></i></div>
  <article class="qcard">
-  <div class="qmeta"><span class="tag">${CATS[q.c]}</span>${sayBtn('Écouter la question')}</div>
+  <div class="qmeta"><span class="tag">${CATS[q.c]}</span>${reportBtn(qCtx(q,null))}${sayBtn('Écouter la question')}</div>
   <div class="qmedia">${q.iso?`<figure class="qscene" data-scene="${q.iso}" data-still></figure>`:''}
   ${q.s?`<div class="sign${q.iso?' sm':''}">${signHTML(q.s)}</div>`:''}
   ${q.photo?`<figure class="qphoto"><img src="photos/${q.photo}" alt="" loading="eager"></figure>`:''}${q.ill&&ILL[q.ill]?`<figure class="qill">${ILL[q.ill]}</figure>`:''}</div>
@@ -2938,7 +2950,7 @@ function question(){
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(run.shown)return;app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');run.pick=+b.dataset.k;$('#next').disabled=false;});
  $('#next').onclick=validate;
  const startTimer=()=>{if(!run||!settings.timer||run.shown||tick)return;if(run.test.ids[run.i]!==q.id)return;let t=15;tick=setInterval(()=>{t--;const el=$('#timer');if(el){el.textContent=t;el.classList.toggle('low',t<=5);}if(t<=0){clearInterval(tick);if(!run.shown)validate(true);}},1000);};
- tick=null;const qb=app.querySelector('.qmeta .say');
+ tick=null;window.__restartTimer=()=>{tick=null;startTimer();};const qb=app.querySelector('.qmeta .say');
  if(qb)qb.onclick=()=>{if(qb.classList.contains('on'))hush();else say(run.shown?fbParts(q,run.pick,false):qParts(q,ord),null,qb);};
  // Avec la lecture vocale, le chrono démarre quand la voix a fini de lire
  if(settings.voice&&TTS)say(qParts(q,ord),startTimer,qb);else startTimer();
@@ -2959,6 +2971,48 @@ function validate(timeout){
   $('#next').disabled=false;$('#next').textContent=run.i+1<run.test.ids.length?'Question suivante':'Voir le résultat';
  } else next();
 }
+// ---------- Signaler une erreur (formulaire Web3Forms, arrive par e-mail) ----------
+const REPORT_KEY='';
+const REP=[];
+function reportBtn(ctx){if(!REPORT_KEY)return '';REP.push(ctx);return `<button type="button" class="report" data-r="${REP.length-1}"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>Signaler une erreur</button>`;}
+function qCtx(q,pick){return {type:'Question',ref:'Question n° '+(q.id+1)+' · '+CATS[q.c],titre:q.q,options:q.o.map((o,k)=>'ABC'[k]+'. '+o+(k===q.a?'  ← bonne réponse':'')).join('\n'),reponse:pick==null?'':(pick===-1?'':q.o[pick]||'')};}
+const REASONS={Question:['La bonne réponse me semble fausse','Question mal posée ou ambiguë','Image ou panneau incorrect','Faute de français','Autre chose'],Chapitre:['Une règle me semble fausse ou dépassée','Explication peu claire','Image ou panneau incorrect','Faute de français','Autre chose']};
+function openReport(ctx){
+ const pause=run&&!run.shown&&tick;if(pause){clearInterval(tick);tick=null;}
+ const d=document.createElement('div');d.className='rp-back';
+ d.innerHTML=`<form class="rp" role="dialog" aria-modal="true" aria-labelledby="rp-h">
+  <h2 id="rp-h">Signaler une erreur</h2>
+  <p class="rp-ref">${ctx.ref}<br><b>${ctx.titre}</b></p>
+  <fieldset><legend>Quel est le problème ?</legend>${REASONS[ctx.type].map((r,k)=>`<label><input type="radio" name="motif" value="${r}" ${k?'':'checked'}> ${r}</label>`).join('')}</fieldset>
+  <label class="rp-l">Précisez si vous voulez <small>(facultatif)</small><textarea name="msg" rows="3" maxlength="1500" placeholder="Par exemple : selon l'article 12.3, c'est la réponse B."></textarea></label>
+  <label class="rp-l">Votre e-mail, pour recevoir une réponse <small>(facultatif)</small><input type="email" name="email" autocomplete="email"></label>
+  <input type="checkbox" name="botcheck" class="rp-hp" tabindex="-1" autocomplete="off">
+  <p class="rp-err" hidden></p>
+  <div class="rp-act"><button type="button" class="ghost" id="rp-x">Annuler</button><button type="submit" class="primary" id="rp-go">Envoyer</button></div>
+ </form>`;
+ document.body.appendChild(d);
+ const f=d.querySelector('form');
+ const close=()=>{d.remove();document.removeEventListener('keydown',esc);if(pause&&run&&!run.shown&&window.__restartTimer)window.__restartTimer();};
+ const esc=e=>{if(e.key==='Escape')close();};document.addEventListener('keydown',esc);
+ d.querySelector('#rp-x').onclick=close;d.onclick=e=>{if(e.target===d)close();};
+ f.querySelector('input[name=motif]').focus();
+ f.onsubmit=async e=>{e.preventDefault();const fd=new FormData(f);if(fd.get('botcheck'))return;
+  const go=f.querySelector('#rp-go'),er=f.querySelector('.rp-err');go.disabled=true;go.textContent='Envoi…';er.hidden=true;
+  const body={access_key:REPORT_KEY,subject:'CodeVert · signalement · '+ctx.ref,from_name:'CodeVert',
+   'Problème':fd.get('motif'),'Message':fd.get('msg')||'(aucun)','Élément':ctx.ref,'Texte':ctx.titre};
+  if(ctx.options)body['Réponses proposées']=ctx.options;if(ctx.reponse)body['Réponse choisie par la personne']=ctx.reponse;
+  body['Page']=location.href.split('#')[0];if(fd.get('email'))body.email=fd.get('email');
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!j.success)throw 0;
+   gc('signalement/'+ctx.type.toLowerCase());
+   f.innerHTML=`<h2>Merci</h2><p>Votre signalement est bien parti. Il sera vérifié et, si l'erreur est confirmée, corrigé sur le site.</p><div class="rp-act"><button type="button" class="primary" id="rp-ok">Fermer</button></div>`;f.querySelector('#rp-ok').onclick=close;f.querySelector('#rp-ok').focus();}
+  catch(x){go.disabled=false;go.textContent='Envoyer';er.hidden=false;er.textContent="L'envoi n'a pas marché. Vérifiez votre connexion et réessayez.";}};
+}
+// Bouton « Reprendre » de la barre du haut : caché pendant un chapitre ou une question
+function syncTopResume(){const b=document.getElementById('cv-resume');if(!b)return;const l=store.get('last',null);
+ const busy=!!app.querySelector('.lesson,.qcard,#resume');b.hidden=!l||!l.label||busy;if(l&&l.label){b.querySelector('.rt-l').textContent=l.label;b.title='Reprendre : '+l.label;}}
+new MutationObserver(syncTopResume).observe(app,{childList:true});
+document.addEventListener('click',e=>{const r=e.target.closest('#cv-resume');if(r){e.preventDefault();resume();window.scrollTo(0,0);}});
+document.addEventListener('click',e=>{const b=e.target.closest('.report');if(b&&REP[+b.dataset.r])openReport(REP[+b.dataset.r]);});
 function next(){run.i++;if(run.i<run.test.ids.length)question();else finish();}
 function explain(q,pick,timeout){
  const ok=pick===q.a;const sc=q.v&&SCENES[q.v];
@@ -3005,7 +3059,7 @@ function finish(){
   <div class="extra"><button class="primary" id="again">Recommencer ce test</button></div>
  </section>
  <h2 class="sec">${list.length?`Correction · ${list.length} erreur${list.length>1?'s':''}`:'Aucune erreur'}</h2>
- <div class="reviews">${list.map(x=>`<article class="review">${x.q.s?`<div class="sign sm">${signHTML(x.q.s)}</div>`:''}<h3>${x.q.q}</h3>${x.p!=null?`<p class="yours">Votre réponse : ${x.q.o[x.p]}</p>`:'<p class="yours">Pas de réponse</p>'}${explain(x.q,x.p,x.p==null)}</article>`).join('')}</div>`;
+ <div class="reviews">${list.map(x=>`<article class="review">${x.q.s?`<div class="sign sm">${signHTML(x.q.s)}</div>`:''}<h3>${x.q.q}</h3>${x.p!=null?`<p class="yours">Votre réponse : ${x.q.o[x.p]}</p>`:'<p class="yours">Pas de réponse</p>'}${explain(x.q,x.p,x.p==null)}${reportBtn(qCtx(x.q,x.p))}</article>`).join('')}</div>`;
  mountScenes();
  if(r.pass&&t.key!=='errs')celebrate(t.key==='rand'||t.cat==='gen',r);
  gc((r.pass?'test-reussi/':'test-echoue/')+(t.key==='rand'?'examen-aleatoire':t.cat==='gen'?'test-general':t.cat));
