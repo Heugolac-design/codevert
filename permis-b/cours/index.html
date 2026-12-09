@@ -2972,7 +2972,7 @@ function validate(timeout){
  } else next();
 }
 // ---------- Signaler une erreur (formulaire Web3Forms, arrive par e-mail) ----------
-const REPORT_KEY='';
+const REPORT_KEY='ec236e8d-599c-439e-b43d-5e4cc5b1a1d3';
 const REP=[];
 function reportBtn(ctx){if(!REPORT_KEY)return '';REP.push(ctx);return `<button type="button" class="report" data-r="${REP.length-1}"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>Signaler une erreur</button>`;}
 function qCtx(q,pick){return {type:'Question',ref:'Question n° '+(q.id+1)+' · '+CATS[q.c],titre:q.q,options:q.o.map((o,k)=>'ABC'[k]+'. '+o+(k===q.a?'  ← bonne réponse':'')).join('\n'),reponse:pick==null?'':(pick===-1?'':q.o[pick]||'')};}
