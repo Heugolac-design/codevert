@@ -2731,7 +2731,7 @@ Object.values(COURS).forEach(co=>co.chapters.forEach(ch=>{ch.blocks=ch.blocks.fi
  let i=txt?ch.blocks.findIndex(b=>JSON.stringify(b).includes(txt)):-1;i=i<0?1:i+1;ch.blocks.splice(Math.min(i,ch.blocks.length),0,...bl);};
  const pics=(...a)=>({pics:a});
  after('lum','agents',null,pics(['cv-agent-bras-leve','Bras levé : tout le monde s\'arrête.'],['cv-agent-bras-tendus','Bras tendus à l\'horizontale : arrêt pour ceux qui arrivent de face et de dos.'],['cv-agent-lampe','De nuit, lampe rouge balancée : arrêt.']));
- after('acc','proteger','suraccident',pics(['cv-accident-securise','Lieu sécurisé : feux de détresse, triangle loin derrière, gilets fluo.']));
+ after('acc','proteger','suraccident',pics(['cv-triangle','Gilet enfilé, on marche sur l\'accotement pour placer le triangle à 30 m au moins derrière le véhicule.'],['cv-accident-securise','Lieu sécurisé : feux de détresse, triangle loin derrière, gilets fluo.']));
  after('acc','secourir','Ne retirez pas le casque',pics(['cv-motard-casque','Motard au sol : on lui parle, on ne retire pas son casque.']));
  after('acc','obligations','constat europ',pics(['cv-constat','Sans blessé : les deux conducteurs remplissent ensemble le constat.']));
  after('aut','panne','bande d\'arrêt d\'urgence',pics(['cv-panne-autoroute','En panne sur l\'autoroute : tout le monde derrière la glissière.']));
