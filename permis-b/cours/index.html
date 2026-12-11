@@ -25,6 +25,7 @@
 @media (max-width:760px){.cv-bar a.resume-top .rt-l{display:none}}
 .rules{background:#3B3F45!important}</style>
 <div class="cv-bar"><div><a href="../../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="1" width="20" height="32" rx="7" fill="#15201A"/><circle cx="17" cy="8.5" r="3.6" fill="#4a2320"/><circle cx="17" cy="17" r="3.6" fill="#4a3c12"/><circle cx="17" cy="25.5" r="4.2" fill="#2FD27A"/><circle cx="17" cy="25.5" r="7" fill="#2FD27A" opacity=".22"/></svg><span>Code<b>Vert</b></span></a><span class="cv-r"><a class="resume-top" id="cv-resume" hidden href="#reprendre"><span class="rt-k">Reprendre</span><span class="rt-l"></span><span aria-hidden="true">›</span></a><a class="back" href="../">‹ Permis B</a></span></div></div>
+<nav class="v-side" aria-label="Navigation principale"><a class="v-logo" href="../../"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="1" width="20" height="32" rx="7" fill="#15201A"/><circle cx="17" cy="8.5" r="3.6" fill="#4a2320"/><circle cx="17" cy="17" r="3.6" fill="#4a3c12"/><circle cx="17" cy="25.5" r="4.2" fill="#2FD27A"/><circle cx="17" cy="25.5" r="7" fill="#2FD27A" opacity=".22"/></svg><span>Code<b>Vert</b></span></a><a class="it" data-nav="cours" href="#cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Cours</a><a class="it" data-nav="tests" href="#tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Tests et examens</a><a class="it" href="../../panneaux/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 22 20H2Z"/></svg>Panneaux</a><a class="it" href="../../ma-progression/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></svg>Ma progression</a><div class="sub"><a href="../">Permis B</a><a href="../../examen/">L'examen</a><a href="../../contact/">Contact</a><p>Gratuit, sans compte. Vos résultats restent sur cet appareil.</p></div></nav><nav class="v-tabs" aria-label="Navigation principale"><a data-nav="cours" href="#cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Cours</a><a data-nav="tests" href="#tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Tests</a><a href="../../panneaux/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 22 20H2Z"/></svg>Panneaux</a><a href="../../ma-progression/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></svg>Progression</a></nav>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CodeVert">
@@ -250,6 +251,130 @@ h1{font-size:1.65rem;font-weight:800;letter-spacing:.01em;line-height:1.1}
 .zoomov{position:absolute;z-index:5;pointer-events:none;background-repeat:no-repeat;border-radius:inherit;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7);background-color:#fff}
 .zooming .lbl,.zooming svg{opacity:0;transition:opacity .15s}
 .loupe .pics img,.loupe .qphoto img,.loupe .fb-scene img,.loupe .figstill.hdimg img{cursor:zoom-in;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* ================= V2 · Appli de révision ================= */
+.v-hero{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;background:#3B3F45;color:#fff;border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.v-hero:focus-visible,.v-exam:focus-visible{outline:3px solid #F2B705;outline-offset:3px}
+.v-hero::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#fff 0 22px,transparent 22px 40px);opacity:.16}
+.v-hero-k{font-size:.82rem;font-weight:700;color:#2FD27A;letter-spacing:.02em}
+.v-hero-t{font:800 1.45rem/1.15 var(--display);text-wrap:balance}
+.v-hero-s{font-size:.9rem;color:#C9CDD3}
+.v-hero-b{display:flex;align-items:center;gap:12px;margin-top:14px}
+.v-hero-b>.v-bar,.v-hero-b>span:first-child{flex:1}
+.v-hero-go{background:#2FD27A;color:#16301F;font-weight:700;border-radius:12px;padding:11px 16px;white-space:nowrap}
+.v-bar{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.v-bar i{display:block;height:100%;background:var(--blue);border-radius:3px}
+.v-bar.dark{height:8px;background:#555A62}.v-bar.dark i{background:#2FD27A}
+.v-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.v-qa{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:14px;border:1.5px solid var(--line);border-radius:18px;background:var(--surface);cursor:pointer;min-height:100px}
+.v-qa b{font-size:1rem}.v-qa small{font-size:.82rem;color:var(--muted)}.v-qa:disabled{opacity:.55;cursor:default}
+.v-ico{width:26px;height:26px;color:var(--blue)}.v-ico.bad{color:#C62828}.v-ico svg{width:100%;height:100%}
+.v-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:6px}.v-h h1{font-size:1.45rem}.v-h span{font-size:.88rem;color:var(--muted)}
+.v-step{display:flex;flex-direction:column;gap:10px}
+.v-step-h{display:flex;align-items:center;gap:10px}.v-step-h .n{width:26px;height:26px;border-radius:50%;background:#1F5BB0;color:#fff;font-weight:700;font-size:.85rem;display:grid;place-items:center;flex:none}
+.v-step-h h2{font-size:1.15rem;color:#1F5BB0}.v-step-h em{margin-left:auto;font-style:normal;font-size:.82rem;color:var(--muted)}.v-step-h em.done{color:var(--blue);font-weight:700}
+.v-step-p{margin:-6px 0 0 36px;font-size:.85rem;color:var(--muted)}
+.v-cats{display:flex;flex-direction:column;gap:8px}
+.v-cat{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);text-align:left;cursor:pointer;width:100%;min-height:60px}
+.v-cat .cat-ico{width:38px;height:34px;display:grid;place-items:center;flex:none}.v-cat .cat-ico svg,.v-cat .cat-ico img{max-width:38px;max-height:34px;width:auto;height:auto}
+.v-cat-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.v-cat-t b{font-size:1rem;line-height:1.2}.v-cat-t small{font-size:.82rem;color:var(--muted)}
+.v-cat-n{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.v-cat .chev{width:18px;height:18px;color:var(--muted)}.v-cat .chev svg{width:100%;height:100%}
+.v-link{font-size:.88rem;font-weight:700;color:var(--blue)}
+.v-exam{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;background:#3B3F45;color:#fff;border-radius:20px;padding:18px 20px}
+.v-exam>span:first-child{flex:1;display:flex;flex-direction:column;gap:4px}.v-exam b{font:800 1.25rem/1.1 var(--display)}.v-exam small{color:#C9CDD3;font-size:.86rem}
+.rules{background:#3B3F45!important;border-radius:16px!important}
+.v-back{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:.95rem;color:var(--blue);min-height:36px;align-self:flex-start}.v-back svg{width:18px;height:18px}
+.v-cathead{display:flex;align-items:center;gap:14px}.v-cathead .cat-ico.lg{width:56px;flex:none}.v-cathead h1{font-size:1.75rem}.v-cathead p{margin:4px 0 0;font-size:.88rem;color:var(--muted)}
+.v-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v-stats>div{background:color-mix(in srgb,var(--fg) 5%,var(--surface));border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.v-stats b{font:800 1.4rem/1 var(--display);font-variant-numeric:tabular-nums}.v-stats b small{font-size:.95rem;color:var(--muted)}.v-stats b.bad{color:#C62828}
+.v-stats span{font-size:.86rem}.v-stats>div>small{font-size:.8rem;color:var(--muted)}
+.v-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:color-mix(in srgb,var(--fg) 6%,var(--surface));border-radius:12px;padding:4px}
+.v-seg button{border:0;border-radius:9px;background:transparent;font-weight:700;color:var(--muted);min-height:42px;cursor:pointer}
+.v-seg button[aria-selected=true]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.v-pane{display:flex;flex-direction:column;gap:12px}
+.v-chaps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.v-chap{display:flex;align-items:center;gap:12px;width:100%;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;min-height:52px}
+.v-chap-t{flex:1;font-size:1rem}.v-chap.done .v-chap-t{color:var(--muted)}
+.v-dot{width:26px;height:26px;border-radius:50%;border:2px solid #C9CDD3;flex:none;display:grid;place-items:center;color:#fff}.v-dot svg{width:18px;height:18px}
+.v-chap.done .v-dot{background:var(--blue);border-color:var(--blue)}
+.v-chap.cur{background:color-mix(in srgb,var(--blue) 10%,var(--surface));border-radius:14px;border-bottom-color:transparent;padding-inline:12px}
+.v-chap.cur .v-dot{border-color:var(--blue);box-shadow:inset 0 0 0 5px var(--surface);background:var(--blue)}
+.v-chap.cur .v-chap-t{font-weight:700}.v-chap em{font-style:normal;font-size:.82rem;font-weight:700;color:var(--blue)}
+.v-cta{position:sticky;bottom:calc(var(--tabh,0px) + 12px);z-index:5;padding-top:8px}
+.v-cta .primary{width:100%;min-height:54px;border-radius:16px;font-size:1.05rem;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.v-chtop,.v-qtop{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:12px;background:var(--bg);padding:8px 0}
+.v-x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;margin-left:-10px;border-radius:12px;color:var(--fg);flex:none}.v-x svg{width:22px;height:22px}
+.v-x.wide{width:auto;padding:0 12px;margin-left:0;font-weight:700;font-size:.92rem}.v-x.danger{background:#C62828;color:#fff}
+.v-x:focus-visible{outline:3px solid #F2B705}
+.v-segs{flex:1;display:flex;gap:3px}.v-segs i{flex:1;height:6px;border-radius:3px;background:var(--line)}.v-segs i.d{background:var(--blue)}.v-segs i.c{background:#2FD27A}
+.v-kick{margin:0 0 6px;font-size:.82rem;font-weight:700;color:var(--muted)}
+.lesson .ltitle{font-size:1.75rem;line-height:1.1;margin-bottom:12px}
+.lesson>p,.lesson li{font-size:1.06rem;line-height:1.6}
+.v-lnav{position:sticky;bottom:12px;z-index:6;display:flex;gap:10px;margin-top:6px}
+.v-lnav .primary{flex:1;min-height:54px;border-radius:16px;font-size:1.05rem;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.12)}.v-lnav .primary svg{width:18px;height:18px}
+.v-prev{width:54px;min-height:54px;border-radius:16px;display:grid;place-items:center;background:var(--surface)}.v-prev svg{width:20px;height:20px}
+.v-qprog{flex:1;display:flex;flex-direction:column;gap:6px}.v-qprog .qnum{font-weight:700;font-size:.92rem}.v-qprog .qnum small{font-weight:400;color:var(--muted);font-size:inherit}
+.v-qprog .prog i{background:#3B3F45}
+.v-timer{position:relative;width:52px;height:52px;display:grid;place-items:center;flex:none}.v-timer svg{position:absolute;inset:0;width:100%;height:100%}
+.v-timer .tr{fill:var(--surface);stroke:var(--line);stroke-width:5}.v-timer .tf{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;stroke-dasharray:131.95;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.v-timer .tf.low{stroke:#C62828}.v-timer .timer{position:relative;font:800 1.1rem/1 var(--display);background:none;padding:0;color:var(--fg)}.v-timer .timer.low{color:#C62828}
+.opt{min-height:60px;border-radius:16px!important}
+.qtxt{font-size:1.2rem;line-height:1.35}
+.v-sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:720px;margin:0 auto;max-height:68vh;overflow:auto;background:var(--surface);border-radius:26px 26px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.18);padding:10px max(20px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.v-sheet.in{transform:none}.v-sheet::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.v-sheet .fb{background:none!important;padding:0}.v-sheet .next{width:100%;min-height:56px;border-radius:16px;margin-top:12px;position:sticky;bottom:0}
+@media (prefers-reduced-motion:reduce){.v-sheet{transition:none}}
+body[data-view=question] #app{padding-bottom:62vh}
+.verdict{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.v-badge{display:inline-flex;align-items:center;gap:6px;font:700 .9rem/1 var(--body);padding:7px 10px;border-radius:9px;color:#fff}.v-badge svg{width:16px;height:16px}
+.v-badge.good{background:var(--good,#16824a)}.v-badge.bad{background:#C62828}
+.v-pts{font:800 1.3rem/1 var(--display);color:#C62828}.v-to{font:600 .85rem var(--body);color:var(--muted)}
+.v-result{background:#3B3F45;color:#fff;border-radius:24px;padding:22px 20px 28px;display:flex;flex-direction:column;gap:14px}
+.v-result .rname{margin:0;font-size:.9rem;color:#C9CDD3}.v-result .rnote{margin:6px 0 0;font-size:.88rem;color:#F2B705}
+.v-score{display:flex;align-items:flex-end;gap:16px}.v-score>b{font:800 4rem/.9 var(--display);font-variant-numeric:tabular-nums}.v-score>b small{font-size:1.6rem;color:#C9CDD3}
+.v-score p{margin:0 0 4px;font-size:.98rem;line-height:1.35}.v-score .miss{color:#F2B705;font-weight:700}.v-score .ok{color:#2FD27A;font-weight:700}
+.v-gauge{position:relative;height:10px;border-radius:5px;background:#555A62}.v-gauge i{display:block;height:100%;border-radius:5px;background:#F2B705}.v-result.good .v-gauge i{background:#2FD27A}
+.v-gauge em{position:absolute;top:-5px;width:2px;height:20px;background:#fff}.v-gauge span{position:absolute;top:17px;transform:translateX(-50%);font-size:.78rem;color:#C9CDD3}
+.v-themes{display:flex;flex-direction:column;gap:8px}
+.v-actions{display:flex;flex-direction:column;gap:10px}.v-actions button{min-height:54px;border-radius:16px;font-size:1.02rem}
+/* barre de navigation */
+.v-tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
+.v-tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;text-decoration:none;color:var(--muted);font:600 .75rem/1 var(--body)}
+.v-tabs a svg,.v-side a svg{width:24px;height:24px}
+.v-tabs a.on{color:var(--blue);font-weight:700}
+body{--tabh:72px}
+body #app{padding-bottom:calc(var(--tabh) + 30px)}
+body[data-view=question],body[data-view=lecture]{--tabh:0px}
+body[data-view=question] .v-tabs,body[data-view=lecture] .v-tabs{display:none}
+body[data-view=question] .cv-bar,body[data-view=lecture] .cv-bar{display:none}
+.qcard>.next{position:sticky;bottom:12px;z-index:4;min-height:56px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.10)}
+.v-side{display:none}
+@media (min-width:1000px){
+ body{--tabh:0px}.v-tabs{display:none}.cv-bar{display:none}
+ .v-side{display:flex;flex-direction:column;gap:4px;position:fixed;top:0;bottom:0;left:0;width:248px;background:var(--surface);border-right:1px solid var(--line);padding:26px 16px;z-index:25}
+ .v-side .v-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--fg);font:800 22px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;padding:0 10px 22px}.v-side .v-logo b{color:var(--blue)}
+ .v-side a.it{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;text-decoration:none;color:var(--fg);font-weight:600}
+ .v-side a.it:hover{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+ .v-side a.it.on{background:color-mix(in srgb,var(--blue) 12%,var(--surface));color:var(--blue);font-weight:700}
+ .v-side .sub{margin-top:auto;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:12px}
+ .v-side .sub a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:.92rem}.v-side .sub a:hover{color:var(--fg)}
+ .v-side .sub p{margin:10px 12px 0;font-size:.8rem;color:var(--muted);line-height:1.45}
+ body #app{margin-left:248px;max-width:none;padding:28px 48px 60px}
+ body #app>*{max-width:1040px;width:100%;margin-inline:auto}
+ .v-hero{padding:26px 28px}.v-hero-t{font-size:1.75rem}
+ .v-quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .v-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .v-step-p{margin-left:36px}
+ body[data-view=question] .v-side{display:none}body[data-view=question] #app{margin-left:auto}
+ .v-sheet{bottom:24px;border-radius:24px;max-height:70vh}
+ body[data-view=question] #app{padding-bottom:50vh}
+ .v-cta,.v-lnav{max-width:520px!important;margin-left:0!important}
+ .lesson .ltitle{font-size:2.1rem}
+ body{font-size:17px}
+ .v-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .v-result,.v-stats,.v-themes,.v-actions{max-width:860px!important}
+}
 </style>
 <div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -2845,58 +2970,97 @@ function bindTests(){app.querySelectorAll('.test').forEach(b=>b.onclick=()=>star
 
 function resume(){const l=store.get('last',null);if(!l){home();return;}
  if(l.t==='ch'&&COURS[l.c]&&COURS[l.c].chapters[l.i]){chapter(l.c,l.i);return;}
- if(l.t==='cat'&&CATS[l.c]){category(l.c);return;}
- home();const r=document.getElementById('rand');if(r)r.scrollIntoView({block:'center'});}
+ if(l.t==='cat'&&CATS[l.c]){category(l.c,'tests');return;}
+ testsView(true);}
+const ICO={check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.5 3.5L17.5 8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ back:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ fwd:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2.5M9 2.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ redo:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3L3.5 8.3M3.5 3.5v4.8h4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ warn:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21.5 20h-19Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10v4.2M12 17.2v.3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
+function catStat(c){const cours=COURS[c];const tot=cours?cours.chapters.length:0;const read=cours?cours.chapters.filter(ch=>readCh[c+'.'+ch.id]).length:0;const ts=TESTS.filter(t=>t.cat===c);const pass=ts.filter(t=>results[t.key]&&results[t.key].pass).length;const nq=ts.reduce((s,t)=>s+t.ids.length,0);return {cours,tot,read,ts,pass,nq};}
+function setView(v){document.body.dataset.view=v;document.querySelectorAll('[data-nav]').forEach(a=>{const on=a.dataset.nav===v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+function heroInfo(){const l=store.get('last',null);
+ if(l&&l.t==='ch'&&COURS[l.c]&&COURS[l.c].chapters[l.i]){const n=COURS[l.c].chapters.length;return {k:"Reprendre",t:COURS[l.c].chapters[l.i].title,s:`${CATS[l.c]} · chapitre ${l.i+1} sur ${n}`,p:(l.i+1)/n,go:()=>chapter(l.c,l.i),b:'Continuer'};}
+ if(l&&l.t==='cat'&&CATS[l.c]){const st=catStat(l.c);return {k:"Reprendre",t:CATS[l.c],s:`Tests de la catégorie · ${st.pass} sur ${st.ts.length} réussi${st.pass>1?'s':''}`,p:st.ts.length?st.pass/st.ts.length:0,go:()=>category(l.c,'tests'),b:'Continuer'};}
+ if(l&&l.t==='exam')return {k:"Reprendre",t:'Tests et examens blancs',s:'Examens blancs de 50 questions',p:null,go:testsView,b:'Continuer'};
+ const c0=CAT_ORDER.find(c=>COURS[c]);const ch=COURS[c0].chapters[0];return {k:"Commencer",t:ch.title,s:`${CATS[c0]} · chapitre 1 sur ${COURS[c0].chapters.length}`,p:0,go:()=>chapter(c0,0),b:'Commencer'};}
 function home(){
- clearInterval(tick);run=null;hush();
- const row=c=>{const ts=TESTS.filter(t=>t.cat===c);const n=ts.reduce((s,t)=>s+t.ids.length,0);const done=ts.filter(t=>results[t.key]&&results[t.key].pass).length;const cours=COURS[c];
-  const read=cours?cours.chapters.filter(ch=>readCh[c+'.'+ch.id]).length:0;
-  return `<button class="catrow" data-c="${c}"><span class="cat-ico">${signHTML(catIcon(c))}</span><span class="cat-t"><b>${CATS[c]}</b><small>${cours?`Cours ${read}/${cours.chapters.length} · `:''}${n} questions · ${done}/${ts.length} test${ts.length>1?'s':''} réussi${done>1?'s':''}</small></span>${cours?'<span class="pill new">cours</span>':''}<span class="chev">›</span></button>`;};
- const cats=STEPS.map(([t,s,cs],i)=>`<section class="step"><h2 class="step-h"><span>${i+1}</span>${t}</h2><p class="step-p">${s}</p><div class="cats">${cs.filter(c=>CATS[c]).map(row).join('')}</div></section>`).join('');
- const gens=TESTS.filter(t=>t.cat==='gen');
+ clearInterval(tick);run=null;hush();setView('cours');
+ const H=heroInfo();let readTot=0,chTot=0;
+ const row=c=>{const s=catStat(c);readTot+=s.read;chTot+=s.tot;const pc=s.tot?Math.round(s.read/s.tot*100):0;
+  return `<button class="v-cat" data-c="${c}"><span class="cat-ico">${signHTML(catIcon(c))}</span><span class="v-cat-t"><b>${CATS[c]}</b><span class="v-bar"><i style="width:${pc}%"></i></span></span><span class="v-cat-n">${s.tot?`${s.read}/${s.tot}`:''}</span></button>`;};
+ const steps=STEPS.map(([t,s,cs],i)=>{const rows=cs.filter(c=>CATS[c]).map(row).join('');const st=cs.filter(c=>CATS[c]).map(catStat);const r=st.reduce((x,y)=>x+y.read,0),n=st.reduce((x,y)=>x+y.tot,0);
+  const lab=n&&r===n?'<em class="done">Terminé</em>':r?'<em>En cours</em>':'';
+  return `<section class="v-step"><div class="v-step-h"><span class="n">${i+1}</span><h2>${t}</h2>${lab}</div><p class="v-step-p">${s}</p><div class="v-cats">${rows}</div></section>`;}).join('');
  app.innerHTML=`
- <header class="top"><div class="brand"><div class="logo">${signHTML('B9')}</div><div><h1>Permis B</h1><p>Cours et tests au format de l'examen théorique</p></div></div></header>
- <section class="rules"><div><b>50</b><span>questions à l'examen</span></div><div><b>41</b><span>points pour réussir</span></div><div><b>−5</b><span>par faute grave</span></div><div><b>15 s</b><span>par question</span></div></section>
- ${(()=>{const l=store.get('last',null);return l&&l.label?`<button class="resume" id="resume"><span>Reprendre où j'en étais</span><small>${l.label}</small><span class="chev">›</span></button>`:'';})()}
- <section class="settings">
-  <label class="sw"><input type="checkbox" id="opt-timer" ${settings.timer?'checked':''}><span></span>Chrono de 15 s dans les tests par catégorie<small class="sw-n">Toujours actif dans les examens blancs, comme le jour de l'examen.</small></label>
-  <label class="sw"><input type="checkbox" id="opt-instant" ${settings.instant?'checked':''}><span></span>Correction après chaque question</label>
-  ${TTS?`<label class="sw"><input type="checkbox" id="opt-voice" ${settings.voice?'checked':''}><span></span>Lecture vocale des cours et des questions</label>`:''}
- </section>
- <h2 class="sec">Catégories</h2>
- <nav class="steps">${cats}</nav>
- <h2 class="sec">Tests généraux · 50 questions</h2>
- <section class="cat gen"><p class="note">Chaque test mélange toutes les catégories, comme le jour de l'examen. Tous les tests puisent dans les mêmes ${QS.length} questions : une même question peut revenir d'un test à l'autre.</p><div class="tests">${gens.map(card).join('')}</div>
- <div class="extra"><button class="primary" id="rand">Examen aléatoire (50 questions)</button>
- <button class="ghost" id="errs" ${wrong.size?'':'disabled'}>Revoir mes erreurs (${wrong.size})</button>
- <button class="ghost" id="graves">Spécial fautes graves (−5 points)</button></div></section>
- <footer class="foot">Contenu rédigé à partir du Code de la route en vigueur (AR du 1er décembre 1975). Le nouveau Code de la voie publique entre en vigueur le 1er juin 2027. Les panneaux officiels sont les mêmes dans toute la Belgique (images : Sécurothèque du SPW Mobilité et Wikimedia Commons). Résultats gardés sur cet appareil.<br><button class="link" id="credits">Crédits photos</button> · <button class="link" id="reset">Effacer mes résultats</button><span id="reset-ok" hidden> · <button class="link danger" id="reset-yes">Confirmer l'effacement</button></span></footer>`;
- bindTests();
- app.querySelectorAll('.catrow').forEach(b=>b.onclick=()=>category(b.dataset.c));
- $('#opt-timer').onchange=e=>{settings.timer=e.target.checked;store.set('settings',settings);};
- $('#opt-instant').onchange=e=>{settings.instant=e.target.checked;store.set('settings',settings);};
- const ov=$('#opt-voice');if(ov)ov.onchange=e=>{settings.voice=e.target.checked;store.set('settings',settings);if(settings.voice)say(['La lecture vocale est activée.']);else hush();};
- {const rb=$('#resume');if(rb)rb.onclick=resume;}
- $('#rand').onclick=()=>start({key:'rand',cat:'gen',name:'Examen aléatoire',ids:shuffle(QS.map(q=>q.id)).slice(0,50)});
- $('#graves').onclick=()=>start({key:'graves',cat:'grv',name:'Spécial fautes graves',ids:shuffle(QS.filter(q=>q.g).map(q=>q.id)).slice(0,50)});
+ <button class="v-hero" id="hero"><span class="v-hero-k">${H.k}</span><span class="v-hero-t">${H.t}</span><span class="v-hero-s">${H.s}</span>
+ <span class="v-hero-b">${H.p!=null?`<span class="v-bar dark"><i style="width:${Math.round(H.p*100)}%"></i></span>`:'<span></span>'}<span class="v-hero-go">${H.b}</span></span></button>
+ <div class="v-quick"><button class="v-qa" id="rand"><span class="v-ico">${ICO.clock}</span><b>Examen blanc</b><small>50 questions · 15 s</small></button>
+ <button class="v-qa" id="errs" ${wrong.size?'':'disabled'}><span class="v-ico bad">${ICO.redo}</span><b>Mes erreurs</b><small>${wrong.size?`${wrong.size} question${wrong.size>1?'s':''} à revoir`:'Aucune pour l\'instant'}</small></button></div>
+ <div class="v-h"><h1>Les cours</h1><span>${'%RT%'} sur ${'%CT%'} chapitres</span></div>
+ ${steps}
+ <footer class="foot">Contenu rédigé à partir du Code de la route en vigueur (AR du 1er décembre 1975). Le nouveau Code de la voie publique entre en vigueur le 1er juin 2027. Les panneaux officiels sont les mêmes dans toute la Belgique (images : Sécurothèque du SPW Mobilité et Wikimedia Commons). Résultats gardés sur cet appareil.<br><button class="link" id="credits">Crédits photos</button> · <button class="link" id="reset">Effacer mes résultats</button><span id="reset-ok" hidden> · <button class="link danger" id="reset-yes">Confirmer l'effacement</button></span></footer>`.replace('%RT%',readTot).replace('%CT%',chTot);
+ $('#hero').onclick=H.go;
+ app.querySelectorAll('.v-cat').forEach(b=>b.onclick=()=>category(b.dataset.c));
+ $('#rand').onclick=()=>start({key:'rand',cat:'gen',name:'Examen blanc',ids:shuffle(QS.map(q=>q.id)).slice(0,50)});
  $('#errs').onclick=()=>start({key:'errs',cat:'err',name:'Mes erreurs',ids:shuffle([...wrong]).slice(0,50)});
  $('#credits').onclick=credits;
  $('#reset').onclick=()=>{$('#reset-ok').hidden=false;};
  $('#reset-yes').onclick=()=>{results={};wrong=new Set();readCh={};store.set('results',results);store.set('wrong',[]);store.set('read',{});store.set('last',null);home();};
  window.scrollTo(0,0);
 }
-
-function category(c){
- clearInterval(tick);run=null;hush();
- const cours=COURS[c];const ts=TESTS.filter(t=>t.cat===c);
+function testsView(focusExam){
+ clearInterval(tick);run=null;hush();setView('tests');
+ const gens=TESTS.filter(t=>t.cat==='gen');
  app.innerHTML=`
- <div class="qbar"><button class="link" id="back">‹ Toutes les catégories</button></div>
- <header class="cathead"><span class="cat-ico lg">${signHTML(catIcon(c))}</span><h1>${CATS[c]}</h1></header>
- ${cours?`<section class="cat"><h2 class="h2">1 · Le cours</h2><p class="note">${cours.intro}</p><ol class="chapters">${cours.chapters.map((ch,i)=>`<li><button class="chap" data-i="${i}"><span class="num">${i+1}</span><span>${ch.title}</span>${readCh[c+'.'+ch.id]?'<span class="pill good">lu</span>':''}</button></li>`).join('')}</ol><button class="primary" id="startc">${cours.chapters.some(ch=>readCh[c+'.'+ch.id])?'Reprendre le cours':'Commencer le cours'}</button></section>`
- :`<section class="cat"><h2 class="h2">1 · Le cours</h2><p class="note">Le cours complet de cette catégorie arrive dans la prochaine version.</p></section>`}
- <section class="cat"><h2 class="h2">2 · Les tests</h2><p class="note">Format de l'examen : faute légère −1, faute grave −5, réussite à 82 % sans deux fautes graves.</p><div class="tests">${ts.map(card).join('')}</div></section>`;
+ <div class="v-h"><h1>Tests et examens</h1></div>
+ <section class="rules"><div><b>50</b><span>questions à l'examen</span></div><div><b>41</b><span>points pour réussir</span></div><div><b>−5</b><span>par faute grave</span></div><div><b>15 s</b><span>par question</span></div></section>
+ <button class="v-exam" id="rand"><span><b>Examen blanc</b><small>50 questions tirées au hasard, chrono de 15 s et barème de l'examen</small></span><span class="v-hero-go">Commencer</span></button>
+ <div class="v-quick"><button class="v-qa" id="errs" ${wrong.size?'':'disabled'}><span class="v-ico bad">${ICO.redo}</span><b>Mes erreurs</b><small>${wrong.size?`${wrong.size} question${wrong.size>1?'s':''} à revoir`:'Aucune pour l\'instant'}</small></button>
+ <button class="v-qa" id="graves"><span class="v-ico bad">${ICO.warn}</span><b>Fautes graves</b><small>Les questions à −5 points</small></button></div>
+ <h2 class="sec">Tests généraux · 50 questions</h2>
+ <p class="note">Chaque test mélange toutes les catégories, comme le jour de l'examen. Tous les tests puisent dans les mêmes ${QS.length} questions : une même question peut revenir d'un test à l'autre.</p>
+ <div class="tests">${gens.map(card).join('')}</div>
+ <h2 class="sec">Tests par catégorie</h2>
+ <div class="v-cats v-tcats">${CAT_ORDER.filter(c=>CATS[c]).map(c=>{const s=catStat(c);return `<button class="v-cat" data-c="${c}"><span class="cat-ico">${signHTML(catIcon(c))}</span><span class="v-cat-t"><b>${CATS[c]}</b><small>${s.pass} sur ${s.ts.length} test${s.ts.length>1?'s':''} réussi${s.pass>1?'s':''}</small></span><span class="chev">${ICO.fwd}</span></button>`;}).join('')}</div>
+ <h2 class="sec">Réglages</h2>
+ <section class="settings">
+  <label class="sw"><input type="checkbox" id="opt-timer" ${settings.timer?'checked':''}><span></span>Chrono de 15 s dans les tests par catégorie<small class="sw-n">Toujours actif dans les examens blancs, comme le jour de l'examen.</small></label>
+  <label class="sw"><input type="checkbox" id="opt-instant" ${settings.instant?'checked':''}><span></span>Correction après chaque question</label>
+  ${TTS?`<label class="sw"><input type="checkbox" id="opt-voice" ${settings.voice?'checked':''}><span></span>Lecture vocale des cours et des questions</label>`:''}
+ </section>`;
+ bindTests();
+ app.querySelectorAll('.v-tcats .v-cat').forEach(b=>b.onclick=()=>category(b.dataset.c,'tests'));
+ $('#opt-timer').onchange=e=>{settings.timer=e.target.checked;store.set('settings',settings);};
+ $('#opt-instant').onchange=e=>{settings.instant=e.target.checked;store.set('settings',settings);};
+ const ov=$('#opt-voice');if(ov)ov.onchange=e=>{settings.voice=e.target.checked;store.set('settings',settings);if(settings.voice)say(['La lecture vocale est activée.']);else hush();};
+ $('#rand').onclick=()=>start({key:'rand',cat:'gen',name:'Examen blanc',ids:shuffle(QS.map(q=>q.id)).slice(0,50)});
+ $('#graves').onclick=()=>start({key:'graves',cat:'grv',name:'Spécial fautes graves',ids:shuffle(QS.filter(q=>q.g).map(q=>q.id)).slice(0,50)});
+ $('#errs').onclick=()=>start({key:'errs',cat:'err',name:'Mes erreurs',ids:shuffle([...wrong]).slice(0,50)});
+ window.scrollTo(0,0);if(focusExam){const r=$('#rand');r.scrollIntoView({block:'center'});r.focus();}
+}
+
+function category(c,tab){
+ clearInterval(tick);run=null;hush();setView('cours');tab=tab==='tests'?'tests':'cours';
+ const S=catStat(c);const cours=S.cours;const nextI=cours?cours.chapters.findIndex(ch=>!readCh[c+'.'+ch.id]):-1;
+ const nextT=S.ts.find(t=>!(results[t.key]&&results[t.key].pass))||S.ts[0];
+ app.innerHTML=`
+ <button class="v-back" id="back">${ICO.back}Les cours</button>
+ <header class="v-cathead"><span class="cat-ico lg">${signHTML(catIcon(c))}</span><div><h1>${CATS[c]}</h1><p>${S.tot?`${S.tot} chapitres · `:''}${S.nq} questions · ${S.ts.length} test${S.ts.length>1?'s':''}</p></div></header>
+ <div class="v-stats"><div><b>${S.read}<small>/${S.tot}</small></b><span>chapitres lus</span></div><div><b>${S.pass}<small>/${S.ts.length}</small></b><span>tests réussis</span></div></div>
+ <div class="v-seg" role="tablist"><button role="tab" data-tab="cours" aria-selected="${tab==='cours'}">Le cours</button><button role="tab" data-tab="tests" aria-selected="${tab==='tests'}">Les tests</button></div>
+ <section class="v-pane" data-pane="cours" ${tab==='cours'?'':'hidden'}>${cours?`<p class="note">${cours.intro}</p><ol class="v-chaps">${cours.chapters.map((ch,i)=>{const d=readCh[c+'.'+ch.id];const cur=i===nextI;return `<li><button class="v-chap${d?' done':''}${cur?' cur':''}" data-i="${i}"><span class="v-dot">${d?ICO.check:''}</span><span class="v-chap-t">${ch.title}</span>${cur?'<em>À lire</em>':''}</button></li>`;}).join('')}</ol>`:'<p class="note">Le cours complet de cette catégorie arrive dans une prochaine version.</p>'}</section>
+ <section class="v-pane" data-pane="tests" ${tab==='tests'?'':'hidden'}><p class="note">Format de l'examen : faute légère −1, faute grave −5, réussite à 82 % sans deux fautes graves.</p><div class="tests">${S.ts.map(card).join('')}</div></section>
+ <div class="v-cta"><button class="primary" id="cta"></button></div>`;
+ const cta=$('#cta');
+ const setTab=t=>{tab=t;app.querySelectorAll('.v-seg [role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));app.querySelectorAll('.v-pane').forEach(p=>p.hidden=p.dataset.pane!==t);
+  if(t==='cours'&&cours){cta.textContent=nextI<0?'Revoir le cours':S.read?`Continuer : chapitre ${nextI+1}`:'Commencer le cours';cta.onclick=()=>chapter(c,nextI<0?0:nextI);cta.hidden=false;}
+  else if(nextT){cta.textContent=`Faire le ${nextT.name.toLowerCase()}`;cta.onclick=()=>start(nextT);cta.hidden=false;}else cta.hidden=true;};
+ app.querySelectorAll('.v-seg [role=tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));setTab(tab);
  $('#back').onclick=home;bindTests();
- if(cours){app.querySelectorAll('.chap').forEach(b=>b.onclick=()=>chapter(c,+b.dataset.i));$('#startc').onclick=()=>{const i=cours.chapters.findIndex(ch=>!readCh[c+'.'+ch.id]);chapter(c,i<0?0:i);};}
+ app.querySelectorAll('.v-chap').forEach(b=>b.onclick=()=>chapter(c,+b.dataset.i));
  window.scrollTo(0,0);
 }
 
@@ -2970,17 +3134,17 @@ function chapter(c,i){
  hush();
  const cours=COURS[c];const ch=cours.chapters[i];CUR_CAT=c;readCh[c+'.'+ch.id]=1;store.set('read',readCh);store.set('last',{t:'ch',c,i,label:CATS[c]+' · '+ch.title});
  const last=i===cours.chapters.length-1;
+ setView('lecture');
  app.innerHTML=`
- <div class="qbar"><button class="link" id="back">‹ ${CATS[c]}</button><span class="qnum">${i+1} / ${cours.chapters.length}</span>${sayBtn('Écouter le chapitre')}</div>
- <div class="prog"><i style="width:${(i+1)/cours.chapters.length*100}%"></i></div>
- <article class="lesson"><h2 class="ltitle">${ch.title}</h2>${ch.blocks.map(block).join('')}<div class="rp-foot">${reportBtn({type:'Chapitre',ref:'Chapitre '+(i+1)+' · '+CATS[c]+' ('+c+'.'+ch.id+')',titre:ch.title})}</div></article>
- <div class="lnav">${i>0?'<button class="ghost" id="prev">‹ Précédent</button>':'<span></span>'}${last?'<button class="primary" id="totests">Passer aux tests</button>':'<button class="primary" id="nextc">Suivant ›</button>'}</div>`;
+ <div class="v-chtop"><button class="v-x" id="back" aria-label="Fermer le chapitre">${ICO.x}</button><div class="v-segs" aria-label="Chapitre ${i+1} sur ${cours.chapters.length}">${cours.chapters.map((x,k)=>`<i class="${k===i?'c':readCh[c+'.'+x.id]?'d':''}"></i>`).join('')}</div>${sayBtn('Écouter le chapitre')}</div>
+ <article class="lesson"><p class="v-kick">${CATS[c]} · chapitre ${i+1} sur ${cours.chapters.length}</p><h1 class="ltitle">${ch.title}</h1>${ch.blocks.map(block).join('')}<div class="rp-foot">${reportBtn({type:'Chapitre',ref:'Chapitre '+(i+1)+' · '+CATS[c]+' ('+c+'.'+ch.id+')',titre:ch.title})}</div></article>
+ <div class="v-lnav">${i>0?`<button class="ghost v-prev" id="prev" aria-label="Chapitre précédent">${ICO.back}</button>`:''}${last?'<button class="primary" id="totests">Passer aux tests</button>':`<button class="primary" id="nextc">Chapitre suivant${ICO.fwd}</button>`}</div>`;
  mountScenes();mountCatalogue(app);
- const sb=app.querySelector('.qbar .say');if(sb)sb.onclick=()=>{if(sb.classList.contains('on'))hush();else say(chParts(ch),null,sb);};
+ const sb=app.querySelector('.v-chtop .say');if(sb)sb.onclick=()=>{if(sb.classList.contains('on'))hush();else say(chParts(ch),null,sb);};
  if(settings.voice&&sb)say(chParts(ch),null,sb);
  $('#back').onclick=()=>{hush();category(c);};
  if(i>0)$('#prev').onclick=()=>chapter(c,i-1);
- if(last)$('#totests').onclick=()=>category(c);else $('#nextc').onclick=()=>chapter(c,i+1);
+ if(last)$('#totests').onclick=()=>category(c,'tests');else $('#nextc').onclick=()=>chapter(c,i+1);
  window.scrollTo(0,0);
 }
 
@@ -2998,9 +3162,9 @@ function start(test){gc('test-commence/'+((test).key==='rand'?'examen-aleatoire'
 function question(){
  clearInterval(tick);
  const {test,i}=run;const q=QB[test.ids[i]];const ord=run.order[i];run.pick=null;run.shown=false;
+ setView('question');
  app.innerHTML=`
- <div class="qbar"><button class="link" id="quit">Quitter</button><span class="qnum">${i+1} / ${test.ids.length}</span><span class="timer" id="timer">${timerOn(test)?'15':''}</span></div>
- <div class="prog"><i style="width:${i/test.ids.length*100}%"></i></div>
+ <div class="v-qtop"><button class="v-x" id="quit" aria-label="Quitter le test">${ICO.x}</button><div class="v-qprog"><span class="qnum">Question ${i+1} <small>sur ${test.ids.length}</small></span><div class="prog"><i style="width:${i/test.ids.length*100}%"></i></div></div>${timerOn(test)?`<span class="v-timer" role="timer" aria-label="Temps restant"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" class="tr"/><circle cx="26" cy="26" r="21" class="tf" id="tring" transform="rotate(-90 26 26)"/></svg><span class="timer" id="timer">15</span></span>`:'<span class="timer" id="timer" hidden></span>'}</div>
  <article class="qcard">
   <div class="qmeta"><span class="tag">${CATS[q.c]}</span>${reportBtn(qCtx(q,null))}${sayBtn('Écouter la question')}</div>
   <div class="qmedia">${q.iso?`<figure class="qscene" data-scene="${q.iso}" data-still></figure>`:''}
@@ -3015,7 +3179,7 @@ function question(){
  $('#quit').onclick=()=>{if(confirmQuit())(test.cat&&CATS[test.cat]?category(test.cat):home());};
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(run.shown)return;app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');run.pick=+b.dataset.k;$('#next').disabled=false;});
  $('#next').onclick=validate;
- const startTimer=()=>{if(!run||!timerOn(run.test)||run.shown||tick)return;if(run.test.ids[run.i]!==q.id)return;let t=15;tick=setInterval(()=>{t--;const el=$('#timer');if(el){el.textContent=t;el.classList.toggle('low',t<=5);}if(t<=0){clearInterval(tick);if(!run.shown)validate(true);}},1000);};
+ const startTimer=()=>{if(!run||!timerOn(run.test)||run.shown||tick)return;if(run.test.ids[run.i]!==q.id)return;let t=15;tick=setInterval(()=>{t--;const el=$('#timer');if(el){el.textContent=t;el.classList.toggle('low',t<=5);}const rg2=$('#tring');if(rg2){rg2.style.strokeDashoffset=(131.95*(1-t/15)).toFixed(1);rg2.classList.toggle('low',t<=5);}if(t<=0){clearInterval(tick);if(!run.shown)validate(true);}},1000);};
  tick=null;window.__restartTimer=()=>{tick=null;startTimer();};const qb=app.querySelector('.qmeta .say');
  if(qb)qb.onclick=()=>{if(qb.classList.contains('on'))hush();else say(run.shown?fbParts(q,run.pick,false):qParts(q,ord),null,qb);};
  // Avec la lecture vocale, le chrono démarre quand la voix a fini de lire
@@ -3026,7 +3190,7 @@ function question(){
 function isExam(t){return t.cat==='gen'||t.key==='rand';}
 function timerOn(t){return isExam(t)||!!settings.timer;}
 let quitArmed=false;
-function confirmQuit(){if(quitArmed){quitArmed=false;return true;}quitArmed=true;const b=$('#quit');b.textContent='Quitter ? Toucher encore';b.classList.add('danger');setTimeout(()=>{quitArmed=false;if(b.isConnected){b.textContent='Quitter';b.classList.remove('danger');}},2500);return false;}
+function confirmQuit(){if(quitArmed){quitArmed=false;return true;}quitArmed=true;const b=$('#quit');const keep=b.innerHTML;b.classList.add('danger','wide');b.textContent='Quitter ? Toucher encore';setTimeout(()=>{quitArmed=false;if(b.isConnected){b.innerHTML=keep;b.classList.remove('danger','wide');}},2500);return false;}
 document.addEventListener('keydown',e=>{
  if(!run||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('.rp-back'))return;
  if(!app.querySelector('.qcard')||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;
@@ -3042,7 +3206,7 @@ function validate(timeout){
  if(settings.instant){
   run.shown=true;const tm=$('#timer');if(tm)tm.textContent='';
   app.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.k;b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===run.pick)b.classList.add('wrong');});
-  const fb=$('#fb');fb.innerHTML=explain(q,run.pick,timeout===true);mountScenes(fb);
+  const fb=$('#fb');fb.innerHTML=explain(q,run.pick,timeout===true);fb.classList.add('v-sheet');fb.appendChild($('#next'));mountScenes(fb);requestAnimationFrame(()=>fb.classList.add('in'));
   if(settings.voice)say(fbParts(q,run.pick,timeout===true),null,app.querySelector('.qmeta .say'));else hush();
   $('#next').disabled=false;$('#next').textContent=run.i+1<run.test.ids.length?'Question suivante':'Voir le résultat';
  } else next();
@@ -3067,7 +3231,7 @@ function validate(timeout){
 // ---------- Signaler une erreur (formulaire Web3Forms, arrive par e-mail) ----------
 const REPORT_KEY='ec236e8d-599c-439e-b43d-5e4cc5b1a1d3';
 const REP=[];
-function reportBtn(ctx){if(!REPORT_KEY)return '';REP.push(ctx);return `<button type="button" class="report" data-r="${REP.length-1}"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>Signaler une erreur</button>`;}
+function reportBtn(ctx){if(!REPORT_KEY)return '';REP.push(ctx);return `<button type="button" class="report" data-r="${REP.length-1}"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h-1A.5.5 0 0 1 4 15.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.5v4.5M12 13.2v.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Signaler une erreur</button>`;}
 function qCtx(q,pick){return {type:'Question',ref:'Question n° '+(q.id+1)+' · '+CATS[q.c],titre:q.q,options:q.o.map((o,k)=>'ABC'[k]+'. '+o+(k===q.a?'  ← bonne réponse':'')).join('\n'),reponse:pick==null?'':(pick===-1?'':q.o[pick]||'')};}
 const REASONS={Question:['La bonne réponse me semble fausse','Question mal posée ou ambiguë','Image ou panneau incorrect','Faute de français','Autre chose'],Chapitre:['Une règle me semble fausse ou dépassée','Explication peu claire','Image ou panneau incorrect','Faute de français','Autre chose']};
 function openReport(ctx){
@@ -3102,14 +3266,14 @@ function openReport(ctx){
 }
 // Bouton « Reprendre » de la barre du haut : caché pendant un chapitre ou une question
 function syncTopResume(){const b=document.getElementById('cv-resume');if(!b)return;const l=store.get('last',null);
- const busy=!!app.querySelector('.lesson,.qcard,#resume');b.hidden=!l||!l.label||busy;if(l&&l.label){b.querySelector('.rt-l').textContent=l.label;b.title='Reprendre : '+l.label;}}
+ const busy=!!app.querySelector('.lesson,.qcard,#hero');b.hidden=!l||!l.label||busy;if(l&&l.label){b.querySelector('.rt-l').textContent=l.label;b.title='Reprendre : '+l.label;}}
 new MutationObserver(syncTopResume).observe(app,{childList:true});
 document.addEventListener('click',e=>{const r=e.target.closest('#cv-resume');if(r){e.preventDefault();resume();window.scrollTo(0,0);}});
 document.addEventListener('click',e=>{const b=e.target.closest('.report');if(b&&REP[+b.dataset.r])openReport(REP[+b.dataset.r]);});
 function next(){run.i++;if(run.i<run.test.ids.length)question();else finish();}
 function explain(q,pick,timeout){
  const ok=pick===q.a;const sc=q.v&&SCENES[q.v];
- return `<div class="fb ${ok?'good':'bad'}"><p class="verdict">${ok?'Bonne réponse':(timeout&&pick==null?'Temps écoulé':'Mauvaise réponse')}${!ok&&q.g?' · <span class="grave">faute grave −5</span>':''}</p>
+ return `<div class="fb ${ok?'good':'bad'}"><p class="verdict">${ok?`<span class="v-badge good">${ICO.check}Bonne réponse</span>`:`<span class="v-badge bad">${q.g?ICO.warn+'Faute grave':'Erreur'}</span><b class="v-pts">${q.g?'−5 points':'−1 point'}</b>${timeout&&pick==null?'<small class="v-to">Temps écoulé</small>':''}`}</p>
  ${ok?'':`<p class="corr">Bonne réponse : <b>${q.o[q.a]}</b></p>`}<p>${q.e}</p>
  ${q.iso&&!(SCN[q.iso]||{}).static?`<figure class="figscene" data-scene="${q.iso}"></figure>`:sc?`<figure class="scene">${sc.svg}<figcaption>${sc.cap}</figcaption></figure>`:''}</div>`;
 }
@@ -3137,30 +3301,38 @@ function celebrate(big,r){
 // Mesure d'audience (GoatCounter, sans cookie) : tests commencés, réussis, échoués
 function gc(name){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:name,title:name,event:true});}catch(e){}}
 function finish(){
- clearInterval(tick);hush();
+ clearInterval(tick);hush();setView('tests');
  const t=run.test;const r=scoreOf(t,run.ans);
  if(!['rand','errs'].includes(t.key)){const prev=results[t.key];if(!prev||r.pts>=prev.pts||r.pass){results[t.key]={pts:r.pts,max:r.max,pass:r.pass};store.set('results',results);}}
  const list=t.ids.map((id,i)=>({q:QB[id],p:run.ans[i]})).filter(x=>x.p!==x.q.a);
- const back=CATS[t.cat]?()=>category(t.cat):home;
+ const simple=list.length-r.graves;const back=CATS[t.cat]?()=>category(t.cat,'tests'):testsView;
+ const th={};list.forEach(x=>{const o=th[x.q.c]=th[x.q.c]||{n:0,g:0};o.n++;if(x.q.g)o.g++;});
+ const themes=Object.entries(th).sort((x,y)=>(y[1].g*5+y[1].n)-(x[1].g*5+x[1].n)).slice(0,4);
+ const miss=r.need-r.pts;
  app.innerHTML=`
- <div class="qbar"><button class="link" id="back">‹ Retour</button></div>
- <section class="result ${r.pass?'good':'bad'}">
-  <p class="rname">${CATS[t.cat]?CATS[t.cat]+' · ':''}${t.name}</p>
-  <p class="big">${r.pts}<small>/${r.max}</small></p>
-  <p class="rstat">${r.pass?'Réussi':'Échoué'} · seuil ${r.need}/${r.max} · ${r.ok} bonnes réponses · ${r.graves} faute${r.graves>1?'s':''} grave${r.graves>1?'s':''}</p>
+ <button class="v-back" id="back">${ICO.back}${CATS[t.cat]||'Les tests'}</button>
+ <section class="v-result ${r.pass?'good':'bad'}">
+  <p class="rname">${CATS[t.cat]&&t.name.indexOf(CATS[t.cat])<0?CATS[t.cat]+' · ':''}${t.name} · ${r.max} questions</p>
+  <div class="v-score"><b>${r.pts}<small>/${r.max}</small></b><p>${r.pass?'<span class="ok">Réussi.</span><br>Seuil : '+r.need+' points.':miss>0?`Pas encore.<br><span class="miss">Il manque ${miss} point${miss>1?'s':''}.</span>`:'Pas encore.<br><span class="miss">Trop de fautes graves.</span>'}</p></div>
+  <div class="v-gauge"><i style="width:${r.pts/r.max*100}%"></i><em style="left:${r.need/r.max*100}%"></em><span style="left:${r.need/r.max*100}%">${r.need}</span></div>
   ${!r.pass&&r.graves>=2?'<p class="rnote">Deux fautes graves suffisent à échouer, quel que soit le score.</p>':''}
-  <div class="extra"><button class="primary" id="again">Recommencer ce test</button></div>
  </section>
- <h2 class="sec">${list.length?`Correction · ${list.length} erreur${list.length>1?'s':''}`:'Aucune erreur'}</h2>
+ <div class="v-stats"><div><b class="${r.graves?'bad':''}">${r.graves}</b><span>faute${r.graves>1?'s':''} grave${r.graves>1?'s':''}</span><small>−${r.graves*5} points</small></div><div><b>${simple}</b><span>erreur${simple>1?'s':''} simple${simple>1?'s':''}</span><small>−${simple} point${simple>1?'s':''}</small></div></div>
+ ${themes.length?`<h2 class="sec">À retravailler</h2><div class="v-themes">${themes.map(([c,o])=>`<button class="v-cat" data-c="${c}"><span class="cat-ico">${signHTML(catIcon(c))}</span><span class="v-cat-t"><b>${CATS[c]}</b><small>${o.n} erreur${o.n>1?'s':''}${o.g?`, dont ${o.g} grave${o.g>1?'s':''}`:''}</small></span><span class="v-link">Revoir</span></button>`).join('')}</div>`:''}
+ <div class="v-actions">${list.length?`<button class="primary" id="revoir">Voir la correction (${list.length})</button>`:''}<button class="${list.length?'ghost':'primary'}" id="again">${t.key==='rand'?'Nouvel examen blanc':'Recommencer ce test'}</button></div>
+ <h2 class="sec" id="corr">${list.length?`Correction · ${list.length} erreur${list.length>1?'s':''}`:'Aucune erreur'}</h2>
  <div class="reviews">${list.map(x=>`<article class="review">${x.q.s?`<div class="sign sm">${signHTML(x.q.s)}</div>`:''}<h3>${x.q.q}</h3>${x.p!=null?`<p class="yours">Votre réponse : ${x.q.o[x.p]}</p>`:'<p class="yours">Pas de réponse</p>'}${explain(x.q,x.p,x.p==null)}${reportBtn(qCtx(x.q,x.p))}</article>`).join('')}</div>`;
  mountScenes();
  if(r.pass&&t.key!=='errs')celebrate(t.key==='rand'||t.cat==='gen',r);
  gc((r.pass?'test-reussi/':'test-echoue/')+(t.key==='rand'?'examen-aleatoire':t.cat==='gen'?'test-general':t.cat));
  $('#back').onclick=back;
+ app.querySelectorAll('.v-themes .v-cat').forEach(b=>b.onclick=()=>category(b.dataset.c));
+ const rv=$('#revoir');if(rv)rv.onclick=()=>$('#corr').scrollIntoView({behavior:'smooth',block:'start'});
  $('#again').onclick=()=>start(t.key==='rand'?{...t,ids:shuffle(QS.map(q=>q.id)).slice(0,50)}:t);
  window.scrollTo(0,0);
 }
-(function(){const h=location.hash.slice(1);if(h.indexOf('cat-')===0&&CATS[h.slice(4)]){category(h.slice(4));history.replaceState(null,'',location.pathname);}else if(h==='reprendre'){resume();history.replaceState(null,'',location.pathname);}else if(h==='examen'){home();document.getElementById('rand').scrollIntoView({block:'center'});history.replaceState(null,'',location.pathname);}else home();})();
+function route(){const h=location.hash.slice(1);if(h.indexOf('cat-')===0&&CATS[h.slice(4)])category(h.slice(4));else if(h==='reprendre')resume();else if(h==='examen')testsView(true);else if(h==='tests')testsView();else if(h==='cours'||!h)home();else home();if(h)history.replaceState(null,'',location.pathname);}
+window.addEventListener('hashchange',route);route();
 
 function credits(){
  hush();const L={by:'CC BY','by-sa':'CC BY-SA','by-nd':'CC BY-ND',cc0:'CC0',pdm:'Domaine public'};

@@ -25,11 +25,11 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#101512; --card:#171E19; --ink:#EEF2EC; --muted:#A3B1A7; --line:#2A332D;
-  --green:#3DBB74; --green-deep:#9FE3B9; --tint:#1B2A20; --asphalt:#0B0E0C; --asphalt-2:#1A1F1C;
+  --green:#3DBB74; --on-green:#0B1A12; --green-deep:#9FE3B9; --tint:#1B2A20; --asphalt:#0B0E0C; --asphalt-2:#1A1F1C;
   --shadow:0 12px 32px -18px rgba(0,0,0,.7); color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#101512; --card:#171E19; --ink:#EEF2EC; --muted:#A3B1A7; --line:#2A332D;
-  --green:#3DBB74; --green-deep:#9FE3B9; --tint:#1B2A20; --asphalt:#0B0E0C; --asphalt-2:#1A1F1C;
+  --green:#3DBB74; --on-green:#0B1A12; --green-deep:#9FE3B9; --tint:#1B2A20; --asphalt:#0B0E0C; --asphalt-2:#1A1F1C;
   --shadow:0 12px 32px -18px rgba(0,0,0,.7); color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
@@ -37,7 +37,7 @@ h1,h2,h3,.brand{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system
 a{color:inherit}
 .wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .btn{display:inline-flex;align-items:center;gap:.5em;font:700 16px/1 "Atkinson Hyperlegible",sans-serif;padding:15px 22px;border-radius:12px;text-decoration:none;border:2px solid transparent;cursor:pointer}
-.btn.go{background:var(--green);color:#fff}
+.btn.go{background:var(--green);color:var(--on-green,#fff)}
 .btn.go:hover{background:var(--green-deep);color:var(--paper)}
 .btn.ghost{border-color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--paper)}
@@ -232,7 +232,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;font-size:15px;c
 </header><script>(function(){var l=null;try{l=JSON.parse(localStorage.getItem('cdr.last')||'null');}catch(e){}var a=document.querySelector('.resume-top');if(!a||!l||!l.label)return;a.querySelector('.rt-l').textContent=l.label;a.title='Reprendre : '+l.label;a.hidden=false;})();</script>
 <main><script>window.CV_COUNTS={"pri": {"ch": 11, "q": 40, "t": 3}, "sig": {"ch": 10, "q": 48, "t": 4}, "mar": {"ch": 5, "q": 21, "t": 2}, "vit": {"ch": 7, "q": 33, "t": 3}, "dep": {"ch": 6, "q": 28, "t": 2}, "sta": {"ch": 7, "q": 30, "t": 3}, "aut": {"ch": 8, "q": 26, "t": 2}, "usa": {"ch": 7, "q": 28, "t": 2}, "lum": {"ch": 4, "q": 22, "t": 2}, "ecl": {"ch": 5, "q": 17, "t": 1}, "alc": {"ch": 5, "q": 18, "t": 2}, "veh": {"ch": 8, "q": 23, "t": 2}, "acc": {"ch": 5, "q": 21, "t": 2}, "not": {"ch": 6, "q": 20, "t": 2}, "voi": {"ch": 5, "q": 21, "t": 2}, "man": {"ch": 6, "q": 20, "t": 2}};window.CV_NAMES={"not": "Notions de base et documents", "voi": "La voie publique", "sig": "Signalisation", "mar": "Marquages au sol", "lum": "Feux et agents", "ecl": "Feux et éclairage", "pri": "Priorités", "vit": "Vitesse et distances", "dep": "Dépassement et croisement", "man": "Manœuvres", "sta": "Arrêt et stationnement", "aut": "Autoroute", "usa": "Piétons, cyclistes, trottinettes", "alc": "Alcool, drogues, fatigue", "veh": "Véhicule et sécurité", "acc": "Accidents et premiers gestes"};</script><!--title:Ma progression · CodeVert|desc:Votre progression sur CodeVert : chapitres lus, tests réussis, reprise là où vous vous êtes arrêté. Enregistrée sur votre appareil, sans compte.-->
 <section class="wrap page">
- <div class="intro"><span class="tag">Sans compte</span><h1>Ma progression</h1><p>Vos chapitres lus et vos résultats sont enregistrés sur cet appareil, dans ce navigateur. Rien n'est envoyé : pas de compte, pas de nom, pas d'e-mail.</p></div>
+ <div class="intro"><h1>Ma progression</h1><p>Vos chapitres lus et vos résultats sont enregistrés sur cet appareil, dans ce navigateur. Rien n'est envoyé : pas de compte, pas de nom, pas d'e-mail.</p></div>
  <div id="pg-empty" class="big-soon" hidden>
   <h2 style="font-size:26px;font-weight:800">Rien pour l'instant</h2>
   <p style="margin:10px 0 0;color:var(--muted)">Ouvrez un chapitre ou faites un test : votre progression apparaîtra ici.</p>
@@ -321,4 +321,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;font-size:15px;c
  </div>
  <p class="disc">CodeVert est un outil d'entraînement. Il ne remplace pas une formation agréée et n'est pas lié aux centres d'examen. Panneaux officiels, les mêmes dans toute la Belgique (images : Sécurothèque du SPW).</p>
 </div></footer>
-</body></html>
+<style>.s-tabs{display:none}
+@media (max-width:999px){.s-tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
+.s-tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;text-decoration:none;color:var(--muted);font:600 12px/1 "Atkinson Hyperlegible",sans-serif}.s-tabs svg{width:24px;height:24px}
+.s-tabs a.on{color:var(--green);font-weight:700}body{padding-bottom:80px}a.client{display:none!important}}</style><nav class="s-tabs" aria-label="Navigation principale"><a class="" href="../permis-b/cours/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Cours</a><a class="" href="../permis-b/cours/#tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Tests</a><a class="" href="../panneaux/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 22 20H2Z"/></svg>Panneaux</a><a class="on" href="../ma-progression/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></svg>Progression</a></nav></body></html>
