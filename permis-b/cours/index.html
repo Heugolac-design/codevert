@@ -243,6 +243,9 @@ h1{font-size:1.65rem;font-weight:800;letter-spacing:.01em;line-height:1.1}
 .rp fieldset{border:0;padding:0;margin:0 0 14px}.rp legend{font-weight:700;margin-bottom:6px}.rp fieldset label{display:flex;gap:8px;align-items:center;padding:6px 0;font-size:15px}
 .rp-l{display:block;font-weight:700;font-size:14.5px;margin-bottom:12px}.rp-l small{font-weight:400;color:#6B7078}.rp textarea,.rp input[type=email]{display:block;width:100%;margin-top:6px;padding:10px;border:1.5px solid #E3E5E8;border-radius:10px;font:inherit;font-weight:400;box-sizing:border-box}
 .rp-hp{position:absolute;left:-9999px}.rp-err{color:#C62828;font-weight:600;margin:0 0 10px}.rp-act{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 18px}.pics.one{grid-template-columns:1fr;max-width:640px}
+.pics figure{margin:0;min-width:0}.pics img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.pics .figcap{margin:5px 0 0;font-size:.85rem}
+@media (max-width:560px){.pics{grid-template-columns:1fr}}
 </style>
 <div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -2723,6 +2726,24 @@ ins('acc','retenir',0,S(['securiser','Protéger : triangle à 30 m.'],['c-gilet'
 Object.values(COURS).forEach(co=>co.chapters.forEach(ch=>{ch.blocks=ch.blocks.filter(b=>!b.stills||b.stills.length);}));
 })();
 
+// Photos de mise en situation (© CodeVert), placées après le bloc qui contient le texte indiqué
+(()=>{const after=(c,id,txt,...bl)=>{const ch=COURS[c]&&COURS[c].chapters.find(x=>x.id===id);if(!ch)return;
+ let i=txt?ch.blocks.findIndex(b=>JSON.stringify(b).includes(txt)):-1;i=i<0?1:i+1;ch.blocks.splice(Math.min(i,ch.blocks.length),0,...bl);};
+ const pics=(...a)=>({pics:a});
+ after('lum','agents',null,pics(['cv-agent-bras-leve','Bras levé : tout le monde s\'arrête.'],['cv-agent-bras-tendus','Bras tendus à l\'horizontale : arrêt pour ceux qui arrivent de face et de dos.'],['cv-agent-lampe','De nuit, lampe rouge balancée : arrêt.']));
+ after('acc','proteger','suraccident',pics(['cv-accident-securise','Lieu sécurisé : feux de détresse, triangle loin derrière, gilets fluo.']));
+ after('acc','secourir','Ne retirez pas le casque',pics(['cv-motard-casque','Motard au sol : on lui parle, on ne retire pas son casque.']));
+ after('acc','obligations','constat europ',pics(['cv-constat','Sans blessé : les deux conducteurs remplissent ensemble le constat.']));
+ after('aut','panne','bande d\'arrêt d\'urgence',pics(['cv-panne-autoroute','En panne sur l\'autoroute : tout le monde derrière la glissière.']));
+ after('alc','alcool',null,pics(['cv-ethylotest','Contrôle d\'alcoolémie : la police peut vous faire souffler à tout moment.']));
+ after('alc','drogues','interdit',pics(['cv-test-salivaire','Contrôle de drogue : test salivaire au bord de la route.']));
+ after('alc','fatigue',null,pics(['cv-fatigue','Bâillements au volant : il est temps de s\'arrêter.']));
+ after('alc','gsm',null,pics(['cv-gsm','Téléphone en main en roulant : interdit.']));
+ after('usa','pietons','cédez le passage',pics(['cv-passage-pietons','Piétons sur le passage : on s\'arrête et on attend.']));
+ after('dep','cyclistes','Distance latérale',pics(['cv-depasser-cycliste','Pour dépasser un cycliste, on se décale pour garder la distance latérale.']));
+ after('veh','ceinture','1,35',pics(['cv-siege-enfant','Enfant de moins de 1,35 m : siège adapté, harnais bien serré.']));
+})();
+
 const CATS={
  sig:'Signalisation',pri:'Priorités',vit:'Vitesse et distances',dep:'Dépassement et croisement',sta:'Arrêt et stationnement',
  aut:'Autoroute',usa:'Piétons, cyclistes, trottinettes',alc:'Alcool, drogues, fatigue',ecl:'Feux et éclairage',
@@ -2867,6 +2888,7 @@ function block(b){
  if(b.scene)return `<figure class="figscene" data-scene="${b.scene}"></figure>${b.cap?`<p class="figcap">${b.cap}</p>`:''}`;
  if(b.still)return (FP()[b.still]&&FP()[b.still].lab)?figHD(b.still,b.cap):`${stillHTML(b.still)}${b.cap?`<p class="figcap">${b.cap}</p>`:''}`;
  if(b.ill)return `<figure class="qill">${ILL[b.ill]||''}</figure>${b.cap?`<p class="figcap">${b.cap}</p>`:''}`;
+ if(b.pics)return `<div class="pics${b.pics.length===1?' one':''}">${b.pics.map(([k,c])=>`<figure><img src="photos/${k}.jpg" alt="" loading="lazy"><figcaption class="figcap">${c}</figcaption></figure>`).join('')}</div>`;
  if(b.photo)return `<figure class="qphoto"><img src="photos/${b.photo}" alt="" loading="lazy"></figure>${b.cap?`<p class="figcap">${b.cap}</p>`:''}`;
  if(b.strip)return `<div class="signs mini">${b.strip.map(c=>`<div class="sgn"><div class="sgn-img">${signHTML(c)}</div><div><b>${c.replace(/_\d+/,'').replace('G-','G ')} · ${CATN[c]||''}</b>${EXPL[c]?`<p>${EXPL[c]}</p>`:''}</div></div>`).join('')}</div>`;
  if(b.stills)return `<div class="stills">${b.stills.map(([k,c])=>`<div>${stillHTML(k)}<p class="figcap">${c}</p></div>`).join('')}</div>`;
@@ -3073,7 +3095,7 @@ function credits(){
  hush();const L={by:'CC BY','by-sa':'CC BY-SA','by-nd':'CC BY-ND',cc0:'CC0',pdm:'Domaine public'};
  const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
  app.innerHTML=`<div class="qbar"><button class="link" id="back">‹ Accueil</button><span></span></div>
- <article class="lesson"><h2 class="ltitle">Crédits photos</h2><p>Les photos viennent de banques d'images sous licence libre (via Openverse). Elles ont été redimensionnées, sans autre modification.</p>
+ <article class="lesson"><h2 class="ltitle">Crédits photos</h2><p>Photos de mise en situation : © CodeVert.</p><p>Les autres photos viennent de banques d'images sous licence libre (via Openverse). Elles ont été redimensionnées, sans autre modification.</p>
  <ul class="credits">${Object.entries(window.CREDITS||{}).map(([k,c])=>`<li><img src="photos/q${k}.jpg" alt=""><span><b>${esc(c.title).replace(/<[^>]*>/g,'')}</b><br>${esc(c.creator)} · ${L[c.license]||esc(c.license)} ${esc(c.lv)}<br><a href="${esc(c.land)}" target="_blank" rel="noopener">Voir la source</a></span></li>`).join('')}</ul></article>`;
  $('#back').onclick=home;window.scrollTo(0,0);
 }
