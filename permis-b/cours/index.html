@@ -1399,10 +1399,10 @@ function mount(el,key,opts={}){
  const hasBad=!!sc.modes.bad;
  el.innerHTML=`<div class="iso"><svg viewBox="${x0} ${y0} ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${(sc.title||'Situation').replace(/"/g,'')}"><g>${ground}</g><g class="dyn"></g></svg>
  ${opts.still?'':`<div class="iso-ctl"><button class="iso-play" type="button">▶ Voir la situation</button>${hasBad?`<div class="iso-seg" role="group"><button type="button" class="on" data-m="good">Bonne façon</button><button type="button" data-m="bad">L'erreur</button></div>`:''}</div><p class="iso-cap">${sc.modes.good.cap||''}</p>`}</div>`;
- const dyn=el.querySelector('.dyn');let mode='good',raf=null,t0=null;
+ const dyn=el.querySelector('.dyn');let mode=(opts.still&&sc.stillMode)||'good',raf=null,t0=null;
  const T=sc.dur||6;
  const draw=(t,st)=>{dyn.innerHTML=frame(sc,mode,t,st);};
- draw(opts.still?(sc.freeze??1.2):(sc.freeze??0),opts.still);
+ draw(opts.still?(sc.stillT??sc.freeze??1.2):(sc.freeze??0),opts.still);
  if(opts.still)return;
  const cap=el.querySelector('.iso-cap');const btn=el.querySelector('.iso-play');
  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1719,7 +1719,7 @@ function mount(el,key,opts={}){const sc=SCN[key];if(!sc){el.innerHTML='';return;
  el.innerHTML=`<div class="iso r3d"><div class="r3d-stage"><canvas aria-label="${(sc.title||'Situation').replace(/"/g,'')}" role="img"></canvas>${opts.still?'':`<span class="r3d-badge">Vue d'ensemble</span>`}</div>
  ${opts.still?'':`<div class="iso-ctl"><button class="iso-play" type="button">▶ Voir la situation</button>${hasBad?`<div class="iso-seg" role="group"><button type="button" class="on" data-m="good">Bonne façon</button><button type="button" data-m="bad">L'erreur</button></div>`:''}
  ${hasMe?`<div class="iso-seg r3d-views" role="group"><button type="button" class="on" data-v="high">Ensemble</button><button type="button" data-v="chase">Arrière</button><button type="button" data-v="driver">Conducteur</button></div>`:''}</div><p class="iso-cap">${sc.modes.good.cap||''}</p>`}</div>`;
- const canvas=el.querySelector('canvas');let mode='good',view=(opts.still&&sc.cam)||'high',raf=null,t0=null,cur=opts.still?(sc.freeze??1.2):(sc.freeze??0);const T=sc.dur||6;
+ const canvas=el.querySelector('canvas');let mode=(opts.still&&sc.stillMode)||'good',view=(opts.still&&sc.cam)||'high',raf=null,t0=null,cur=opts.still?(sc.stillT??sc.freeze??1.2):(sc.freeze??0);const T=sc.dur||6;
  const st=get(key);
  const draw=t=>{cur=t;shot(st,mode,t,view,!!opts.still,canvas);};
  const first=()=>new Promise(res=>{st.ready.then(()=>{setTimeout(()=>{if(el.isConnected)draw(cur);res();},30);});});
@@ -1846,7 +1846,7 @@ Object.assign(SCN,{
   actors:[{id:'me',c:ME,path:NB(2),keys:[[0,0],[1.2,fN(11)],[2.8,fN(-1.5)]]},{id:'p',k:'ped',c:'#c2185b',path:[[6,-8],[-6,-8]],keys:[[0.6,0],[4.6,1]]}]},
  bad:{cap:'À 90 km/h, la distance de réaction et surtout la distance de freinage s\'allongent : la voiture ne s\'arrête plus avant l\'enfant.',
   actors:[{id:'me',c:ME,path:NB(2),keys:[[0,0],[1,fN(8)],[2.2,fN(-7)]]},{id:'p',k:'ped',c:'#c2185b',path:[[6,-8],[-6,-8]],keys:[[0.6,0],[2.2,0.33]]}],crash:{t:2.2,x:2,y:-8}}}},
-'deux-secondes':{title:'Règle des deux secondes',layout:'road2',props:[{t:'tree',x:5.5,y:-2},{t:'tree',x:-9,y:-12},{t:'tree',x:-9,y:8},{t:'tag',x:7.5,y:-2,txt:'repère',col:'#5b6675'}],freeze:0.8,dur:6,modes:{
+'deux-secondes':{title:'Règle des deux secondes',layout:'road2',props:[{t:'tree',x:5.5,y:-2},{t:'tree',x:-9,y:-12},{t:'tree',x:-9,y:8},{t:'tag',x:7.5,y:-2,txt:'repère',col:'#5b6675'}],freeze:0.8,stillT:1.6,dur:6,modes:{
  good:{cap:'Quand la voiture orange passe l\'arbre, comptez « deux secondes ». Vous ne devez pas y arriver avant la fin.',
   actors:[{id:'o',c:OT,path:LN(2),keys:[[0,fL(10)],[6,fL(-50)]]},{id:'me',c:ME,path:LN(2),keys:[[0,fL(30)],[6,fL(-30)]]}],labels:[{id:'me',txt:'2 s',col:GN,from:1.5,to:4}]},
  bad:{cap:'Trop près : la voiture orange freine brusquement et vous n\'avez pas le temps de réagir.',
@@ -1902,7 +1902,7 @@ Object.assign(SCN,{
   actors:[{id:'me',c:ME,path:NB(2),keys:[[0,0],[2.4,fN(6.5)]]},{id:'l',c:RD,path:EB(2),keys:[[2.6,0],[6,0.9]]}]},
  bad:{cap:'L\'erreur : accélérer pour « passer à l\'orange ». Vous arrivez au rouge, quand la circulation transversale démarre.',
   actors:[{id:'me',c:ME,path:NB(2),keys:[[0,0],[3.4,fN(-1)]]},{id:'l',c:RD,path:EB(2),keys:[[2.6,0],[3.4,fE(-0.5)]]}],crash:{t:3.4,x:1,y:2.4}}}},
-'phares':{title:'Feux de route et croisement',layout:'road2',night:1,props:[{t:'tree',x:-8,y:-10},{t:'tree',x:8,y:6},{t:'tree',x:-9,y:10}],freeze:0.6,dur:5,modes:{
+'phares':{title:'Feux de route et croisement',layout:'road2',night:1,props:[{t:'tree',x:-8,y:-10},{t:'tree',x:8,y:6},{t:'tree',x:-9,y:10}],freeze:0.6,stillT:2.8,stillMode:'bad',dur:5,modes:{
  good:{cap:'De nuit, feux de route sur route déserte. Dès qu\'une voiture arrive en face, vous passez en feux de croisement pour ne pas l\'éblouir.',
   actors:[{id:'me',c:ME,beam:(t)=>t<1.4?'route':'crois',path:LN(2),keys:[[0,fL(24)],[5,fL(-14)]]},{id:'o',c:OT,beam:'crois',path:[[-2,-50],[-2,50]],keys:[[0,0.05],[5,0.6]]}],labels:[{id:'me',txt:'↓',col:GN,from:1.4,to:2.6}]},
  bad:{cap:'L\'erreur : garder les feux de route. Le conducteur d\'en face est ébloui et ne voit plus le bord de la route.',
