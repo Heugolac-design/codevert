@@ -1874,7 +1874,7 @@ Object.assign(SCN,{
   actors:[{id:'b',k:'bike',c:'#2e7d32',path:[[1.1,20],[1.1,-30]],keys:[[0,0],[4,0.9]]}],labels:[]},
  bad:{cap:'L\'erreur : ouvrir sans regarder. Le cycliste percute la portière.',
   actors:[{id:'b',k:'bike',c:'#2e7d32',path:[[1.1,20],[1.1,-30]],keys:[[0,0],[2,0.44]]}],crash:{t:2,x:1.4,y:-2.4}}}},
-'insertion':{title:'Entrer sur l\'autoroute',layout:'highway',props:[{t:'tree',x:16,y:-6},{t:'tree',x:18,y:12},{t:'tree',x:-12,y:-4},{t:'guard',x:-7.2,y0:-30,y1:30}],view:[-12,-16,16,16],freeze:1,dur:6,modes:{
+'insertion':{title:'Entrer sur l\'autoroute',layout:'highway',props:[{t:'tree',x:16,y:-6},{t:'tree',x:18,y:12},{t:'tree',x:-12,y:-4},{t:'guard',x:-7.2,y0:-30,y1:30}],view:[-12,-16,16,16],freeze:2.2,dur:6,modes:{
  good:{cap:'Sur la voie d\'accélération, vous prenez de la vitesse, vous repérez un espace et vous vous insérez derrière le véhicule qui arrive.',
   actors:[{id:'o',c:OT,path:LN(4),keys:[[0,fL(22)],[6,fL(-40)]]},{id:'me',c:ME,blink:'l',bf:0.2,path:[[13,30],[10.6,8],[7.6,-2],[4,-10],[4,-40]],keys:[[0,0.02],[6,0.85]]}],labels:[{id:'o',txt:'1',col:GN,to:3},{id:'me',txt:'2',col:ME,to:4}]},
  bad:{cap:'L\'erreur : forcer l\'insertion. Sur la voie d\'accélération, vous cédez le passage à ceux qui sont déjà sur l\'autoroute.',
@@ -2860,7 +2860,7 @@ ins('acc','alerter',0,{ill:'urgences',cap:"112 pour les secours, 101 pour la pol
 ins('acc','secourir',1,S(['c-blesse','Un blessé ne se déplace pas, sauf danger immédiat.'],['c-motard','On ne retire pas le casque d\'un motard.']),{ill:'pls',cap:"Inconscient qui respire : position latérale de sécurité."},{ill:'compresse',cap:"Saignement : comprimer fortement avec un tissu propre."});
 ins('acc','secourir',-1,{still:'c-feu',cap:"Voiture en feu : tout le monde sort et s'éloigne."});
 ins('acc','obligations',1,S(['c-fuite','Partir sans s\'arrêter : délit de fuite.'],['c-stationne','Véhicule stationné heurté : laisser ses coordonnées.']));
-ins('acc','obligations',-1,{ill:'constat',cap:"Constat européen : on décrit les faits, sans reconnaître une faute."});
+ins('acc','obligations',-1,{ill:'constat-form',wide:1,cap:"Constat européen : on décrit les faits, sans reconnaître une faute."});
 ins('acc','retenir',0,S(['securiser','Protéger : triangle à 30 m.'],['c-gilet','Gilet avant de sortir.'],['c-motard','Pas de casque retiré.'],['c-fuite','Délit de fuite si on part.']),{ill:'urgences',cap:"112 secours, 101 police."});
 // Une liste de vignettes vide ne s'affiche pas
 Object.values(COURS).forEach(co=>co.chapters.forEach(ch=>{ch.blocks=ch.blocks.filter(b=>!b.stills||b.stills.length);}));
