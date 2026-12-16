@@ -3040,7 +3040,7 @@ function home(){
  $('#errs').onclick=()=>start({key:'errs',cat:'err',name:'Mes erreurs',ids:shuffle([...wrong]).slice(0,50)});
  $('#credits').onclick=credits;
  $('#reset').onclick=()=>{$('#reset-ok').hidden=false;};
- $('#reset-yes').onclick=()=>{results={};wrong=new Set();readCh={};store.set('results',results);store.set('wrong',[]);store.set('read',{});store.set('last',null);home();};
+ $('#reset-yes').onclick=()=>{results={};wrong=new Set();readCh={};store.set('results',results);store.set('wrong',[]);store.set('read',{});store.set('last',null);store.set('exams',[]);home();};
  window.scrollTo(0,0);
 }
 function testsView(focusExam){
@@ -3363,6 +3363,7 @@ function gc(name){try{if(window.goatcounter&&goatcounter.count)goatcounter.count
 function finish(){
  clearInterval(tick);hush();setView('tests');
  const t=run.test;const r=scoreOf(t,run.ans);
+ if(t.key==='rand'){const ex=store.get('exams',[]);ex.push({d:new Date().toISOString().slice(0,10),p:r.pts,m:r.max,ok:r.pass?1:0});store.set('exams',ex.slice(-60));}
  if(!['rand','errs'].includes(t.key)){const prev=results[t.key];if(!prev||r.pts>=prev.pts||r.pass){results[t.key]={pts:r.pts,max:r.max,pass:r.pass};store.set('results',results);}}
  const list=t.ids.map((id,i)=>({q:QB[id],p:run.ans[i]})).filter(x=>x.p!==x.q.a);
  const simple=list.length-r.graves;const back=CATS[t.cat]?()=>category(t.cat,'tests'):testsView;
@@ -3450,7 +3451,7 @@ function ecouter(){clearInterval(tick);run=null;hush();setView('ecouter');
  $('#pod-rate').onclick=()=>{const r=POD_RATES[(POD_RATES.indexOf(podRate())+1)%POD_RATES.length];store.set('podrate',r);PEL.playbackRate=r;podUI();};
  podUI();window.scrollTo(0,0);}
 
-function route(){const h=location.hash.slice(1);if(h.indexOf('cat-')===0&&CATS[h.slice(4)])category(h.slice(4));else if(h==='reprendre')resume();else if(h==='examen')testsView(true);else if(h==='tests')testsView();else if(h==='ecouter')ecouter();else if(h==='cours'||!h)home();else home();if(h)history.replaceState(null,'',location.pathname);}
+function route(){const h=location.hash.slice(1);if(h.indexOf('cat-')===0&&CATS[h.slice(4)])category(h.slice(4));else if(h==='reprendre')resume();else if(h==='examen')testsView(true);else if(h==='tests')testsView();else if(h==='ecouter')ecouter();else if(h==='erreurs'){if(wrong.size)start({key:'errs',cat:'err',name:'Mes erreurs',ids:shuffle([...wrong]).slice(0,50)});else home();}else if(h==='cours'||!h)home();else home();if(h)history.replaceState(null,'',location.pathname);}
 window.addEventListener('hashchange',route);route();
 
 function credits(){
