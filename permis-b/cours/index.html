@@ -345,7 +345,7 @@ body[data-view=question] #app{padding-bottom:62vh}
 .v-tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;text-decoration:none;color:var(--muted);font:600 .75rem/1 var(--body)}
 .v-tabs a svg,.v-side a svg{width:24px;height:24px}
 .v-tabs a.on{color:var(--blue);font-weight:700}
-body{--tabh:72px}
+body{--tabh:84px}
 body #app{padding-bottom:calc(var(--tabh) + 30px)}
 body[data-view=question],body[data-view=lecture]{--tabh:0px}
 body[data-view=question] .v-tabs,body[data-view=lecture] .v-tabs{display:none}
@@ -398,6 +398,15 @@ body[data-view=question] .cv-bar,body[data-view=lecture] .cv-bar{display:none}
 .pod-now p{margin:0}.pn-k{font-size:.82rem;color:var(--muted)}.pn-t{font-weight:800;font-size:1.1rem;margin:4px 0 2px!important}.pn-c{font-size:.9rem;color:var(--muted);margin-bottom:10px!important}
 .pn-ctl{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}.pn-ctl button{min-width:48px;min-height:48px;display:grid;place-items:center;border-radius:50%}
 .pn-ctl button svg{width:24px;height:24px}.pn-ctl #pod-play{width:60px;height:60px}.pn-ctl .pn-rate{border-radius:12px;font-weight:700;padding:0 12px}
+
+/* Barre d'onglets flottante, translucide, avec une pastille qui suit le doigt */
+.v-tabs{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:30px;border:1px solid color-mix(in srgb,#fff 45%,transparent);border-top:1px solid color-mix(in srgb,#fff 45%,transparent);background:color-mix(in srgb,var(--surface) 46%,transparent);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);box-shadow:0 12px 32px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.35);touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+.v-tabs a{position:relative;z-index:1;min-height:54px;border-radius:24px;transition:color .25s,transform .18s cubic-bezier(.3,1.4,.5,1)}
+.v-tabs a:active{transform:scale(.9)}
+.v-tabs .tb-pill{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;border-radius:24px;background:color-mix(in srgb,var(--blue) 17%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 22%,transparent);transition:transform .42s cubic-bezier(.3,1.35,.45,1),width .42s cubic-bezier(.3,1.35,.45,1),opacity .2s;pointer-events:none}
+.v-tabs.press .tb-pill{background:color-mix(in srgb,var(--blue) 24%,transparent)}
+@media (prefers-color-scheme:dark){.v-tabs{border-color:color-mix(in srgb,#fff 14%,transparent);box-shadow:0 12px 32px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}}
+@media (prefers-reduced-motion:reduce){.v-tabs .tb-pill,.v-tabs a{transition:none}}
 </style>
 <div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -2328,7 +2337,7 @@ chapters:[
 ]},
 {id:'retenir',title:'À retenir avant l\'examen',blocks:[{strip:['A1a','B1','C1','D1a','E1','F19','C43_50','F4a']},{list:["Rond = impose, triangle = avertit ou règle la priorité, carré = informe.","Rond à bord rouge avec chiffre : vitesse maximale. Pas de panneau de vitesse minimale en Belgique.","Interdiction : vaut jusqu'au prochain carrefour. Zone : jusqu'au panneau de fin.","Danger : environ 150 m avant hors agglomération.","Additionnel : distance seule = « dans », flèches = « sur ».","Signalisation temporaire > signalisation permanente."]}]}
 ,
-{id:'catalogue',title:'Catalogue complet des panneaux',blocks:[{p:"Tous les panneaux officiels du Code de la route, avec leur code et leur nom. Les images viennent de la Sécurothèque du SPW Mobilité (Wallonie). Cherchez par code ou par mot, ou filtrez par famille."},{catalogue:1}]}]},
+{id:'catalogue',title:'Catalogue complet des panneaux',blocks:[{p:"Tous les panneaux officiels du Code de la route, avec leur code et leur nom. Cherchez par code ou par mot, ou filtrez par famille."},{catalogue:1}]}]},
 mar:{intro:"Les marquages au sol ont la même force qu'un panneau. Une ligne peinte peut interdire un dépassement, imposer un arrêt ou réserver une bande.",
 chapters:[
 {id:'lignes',title:'Lignes continues et discontinues',blocks:[
@@ -3024,7 +3033,7 @@ function home(){
  <button class="v-qa" id="errs" ${wrong.size?'':'disabled'}><span class="v-ico bad">${ICO.redo}</span><b>Mes erreurs</b><small>${wrong.size?`${wrong.size} question${wrong.size>1?'s':''} à revoir`:'Aucune pour l\'instant'}</small></button></div>
  <div class="v-h"><h1>Les cours</h1><span>${'%RT%'} sur ${'%CT%'} chapitres</span></div>
  ${steps}
- <footer class="foot">Contenu rédigé à partir du Code de la route en vigueur (AR du 1er décembre 1975). Le nouveau Code de la voie publique entre en vigueur le 1er juin 2027. Les panneaux officiels sont les mêmes dans toute la Belgique (images : Sécurothèque du SPW Mobilité et Wikimedia Commons). Résultats gardés sur cet appareil.<br><button class="link" id="credits">Crédits photos</button> · <button class="link" id="reset">Effacer mes résultats</button><span id="reset-ok" hidden> · <button class="link danger" id="reset-yes">Confirmer l'effacement</button></span></footer>`.replace('%RT%',readTot).replace('%CT%',chTot);
+ <footer class="foot">Contenu rédigé à partir du Code de la route en vigueur (AR du 1er décembre 1975). Le nouveau Code de la voie publique entre en vigueur le 1er juin 2027. Les panneaux officiels sont les mêmes dans toute la Belgique. Résultats gardés sur cet appareil.<br><button class="link" id="credits">Crédits photos</button> · <button class="link" id="reset">Effacer mes résultats</button><span id="reset-ok" hidden> · <button class="link danger" id="reset-yes">Confirmer l'effacement</button></span></footer>`.replace('%RT%',readTot).replace('%CT%',chTot);
  $('#hero').onclick=H.go;
  app.querySelectorAll('.v-cat').forEach(b=>b.onclick=()=>category(b.dataset.c));
  $('#rand').onclick=()=>start({key:'rand',cat:'gen',name:'Examen blanc',ids:shuffle(QS.map(q=>q.id)).slice(0,50)});
@@ -3476,5 +3485,18 @@ function mountCatalogue(root){const cat=root.querySelector('.cat');if(!cat)retur
  cat.querySelector('.cat-q').oninput=e=>{q=e.target.value.trim().toLowerCase();apply();};}
 
 </script>
-<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.navtg');if(!b)return;var m=document.documentElement.classList.toggle('nav-mini');try{localStorage.setItem('cv.navmini',m?'1':'0')}catch(x){}document.querySelectorAll('.navtg').forEach(function(t){t.title=m?'Agrandir le menu':'Réduire le menu';t.setAttribute('aria-expanded',m?'false':'true')});});(function(){var m=document.documentElement.classList.contains('nav-mini');document.querySelectorAll('.navtg').forEach(function(t){t.title=m?'Agrandir le menu':'Réduire le menu';t.setAttribute('aria-expanded',m?'false':'true')});})();</script>
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.navtg');if(!b)return;var m=document.documentElement.classList.toggle('nav-mini');try{localStorage.setItem('cv.navmini',m?'1':'0')}catch(x){}document.querySelectorAll('.navtg').forEach(function(t){t.title=m?'Agrandir le menu':'Réduire le menu';t.setAttribute('aria-expanded',m?'false':'true')});});(function(){var m=document.documentElement.classList.contains('nav-mini');document.querySelectorAll('.navtg').forEach(function(t){t.title=m?'Agrandir le menu':'Réduire le menu';t.setAttribute('aria-expanded',m?'false':'true')});})();</script><script>(function(){function init(bar){if(bar.querySelector('.tb-pill'))return;var pill=document.createElement('i');pill.className='tb-pill';bar.insertBefore(pill,bar.firstChild);var links=[].slice.call(bar.querySelectorAll('a'));links.forEach(function(a){a.setAttribute('draggable','false');a.addEventListener('dragstart',function(e){e.preventDefault();});});
+function cur(){return bar.querySelector('a.on');}
+function place(a,instant){if(!a||!a.offsetWidth){pill.style.opacity=0;return;}pill.style.opacity=1;if(instant)pill.style.transition='none';pill.style.width=a.offsetWidth+'px';pill.style.transform='translateX('+a.offsetLeft+'px)';if(instant){void pill.offsetWidth;pill.style.transition='';}}
+function at(x){for(var i=0;i<links.length;i++){var r=links[i].getBoundingClientRect();if(x>=r.left&&x<=r.right)return links[i];}return null;}
+place(cur(),true);
+new MutationObserver(function(){place(cur());}).observe(bar,{subtree:true,attributes:true,attributeFilter:['class']});
+if(window.ResizeObserver)new ResizeObserver(function(){place(cur(),true);}).observe(bar);
+var d=null;
+bar.addEventListener('pointerdown',function(e){d={x:e.clientX,a:at(e.clientX),m:false,id:e.pointerId};bar.classList.add('press');if(d.a)place(d.a);});
+bar.addEventListener('pointermove',function(e){if(!d)return;if(!d.m&&Math.abs(e.clientX-d.x)>10){d.m=true;try{bar.setPointerCapture(d.id);}catch(_){}}var a=at(e.clientX);if(a&&a!==d.a){d.a=a;place(a);if(navigator.vibrate)try{navigator.vibrate(6);}catch(_){}}});
+function end(e){if(!d)return;bar.classList.remove('press');var x=d;d=null;if(e.type==='pointerup'&&x.m&&x.a){x.a.click();}else if(e.type!=='pointerup'){place(cur());}}
+bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);}
+function go(){[].forEach.call(document.querySelectorAll('.v-tabs,.s-tabs'),init);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
 </body></html>
