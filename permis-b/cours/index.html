@@ -3162,13 +3162,15 @@ function preQ(q){const r=q&&qRec(q);if(!r)return;apre([r.e.q,...r.e.o,r.e.e,...O
 function playSeq(files,btn,done){hush();podHold();const id=++SEQ;let i=0;if(btn)btn.classList.add('on');apre(files);
  const nx=()=>{if(id!==SEQ)return;if(i>=files.length){AUD_EL=null;if(btn)btn.classList.remove('on');done&&done();return;}
   aget(files[i++]).then(u=>{if(id!==SEQ)return;
-  const el=QEL;el.onended=nx;el.onerror=nx;el.src=u;AUD_EL=el;el.play().catch(()=>{if(id===SEQ){AUD_EL=null;if(btn)btn.classList.remove('on');done&&done();}});});};nx();}
+  const el=QEL;el.onended=nx;el.onerror=nx;el.onplaying=()=>{if(id!==SEQ)try{el.pause();}catch(e){}};el.src=u;AUD_EL=el;el.play().catch(()=>{if(id===SEQ){AUD_EL=null;if(btn)btn.classList.remove('on');done&&done();}});});};nx();}
 function qRec(q){const m=window.QAUD;return m&&m.q&&m.q[q.id]?{m,e:m.q[q.id]}:null;}
 function speakQ(q,ord,btn,done){const r=qRec(q);if(!r){say(qParts(q,ord),done,btn);return;}
  playSeq([r.e.q,...ord.flatMap((k,n)=>[r.m.fixed['ABC'[n]],r.e.o[k]])],btn,done);}
 function speakFb(q,pick,timeout,btn){const r=qRec(q);if(!r){say(fbParts(q,pick,timeout),null,btn);return;}
  const ok=pick===q.a;playSeq([ok?r.m.fixed.ok:(timeout&&pick==null?r.m.fixed.to:r.m.fixed.ko),...(ok?[]:[r.m.fixed.bonne,r.e.o[q.a]]),r.e.e],btn);}
-function hush(){SEQ++;if(AUD_EL){try{AUD_EL.pause();}catch(e){}AUD_EL=null;}if(TTS){ttsQueue++;try{TTS.cancel();}catch(e){}}document.querySelectorAll('.say.on').forEach(b=>b.classList.remove('on'));}
+function hush(){SEQ++;if(AUD_EL){try{AUD_EL.pause();}catch(e){}AUD_EL=null;}
+ // iPhone : un son encore en chargement peut démarrer malgré pause() ; on vide le lecteur des questions pour l'arrêter à coup sûr
+ try{QEL.onended=QEL.onerror=QEL.onplaying=null;if(!QEL.paused||QEL.getAttribute('src')){QEL.pause();QEL.removeAttribute('src');QEL.load();}}catch(e){}if(TTS){ttsQueue++;try{TTS.cancel();}catch(e){}}document.querySelectorAll('.say.on').forEach(b=>b.classList.remove('on'));}
 // Lit une liste de textes, phrase par phrase ; done() appelé à la fin (ou tout de suite si impossible)
 function say(parts,done,btn){hush();podHold();const id=++ttsQueue;
  if(!TTS){done&&done();return;}
