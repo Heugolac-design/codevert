@@ -103,6 +103,7 @@ h1{font-size:1.65rem;font-weight:800;letter-spacing:.01em;line-height:1.1}
 .sign.sm{width:80px;margin:0}
 .qtxt{font-family:var(--body);font-size:1.2rem;font-weight:600;line-height:1.35}
 .opts{display:flex;flex-direction:column;gap:10px}
+.qcard{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s}
 .opt b{font-family:var(--display);font-size:1.1rem;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);flex:none}
 .opt span{padding-top:2px;min-width:0}
@@ -1502,7 +1503,7 @@ function vb(sc){const w=sc.view||[-14,-14,14,14];const c=[P(w[0],w[1]),P(w[2],w[
 // Monte une scène interactive dans un conteneur
 function mount(el,key,opts={}){
  if(typeof R3D!=='undefined'&&R3D.supported()&&!opts.flat)return R3D.mount(el,key,opts);
- const sc=SCN[key];if(!sc){el.innerHTML='';return;}
+ const sc=SCN[key];if(!sc){el.replaceChildren();return;}
  const [x0,y0,w,h]=vb(sc);
  const ground=LAYOUT[sc.layout](sc.lo||{})+(sc.paint?sc.paint(H):'');
  const hasBad=!!sc.modes.bad;
@@ -1823,7 +1824,7 @@ function shot(st,mode,t,view,still,canvas){const r=renderer();const w=canvas.cli
 const queue=[];let busy=false;
 function pump(){if(busy||!queue.length)return;busy=true;const job=queue.shift();job().then(()=>{busy=false;setTimeout(pump,0);},()=>{busy=false;setTimeout(pump,0);});}
 const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.__go&&e.target.__go();}}),{rootMargin:'300px'}):null;
-function mount(el,key,opts={}){const sc=SCN[key];if(!sc){el.innerHTML='';return;}
+function mount(el,key,opts={}){const sc=SCN[key];if(!sc){el.replaceChildren();return;}
  const hasBad=!!sc.modes.bad;const hasMe=!!meActor(sc.modes.good);
  el.innerHTML=`<div class="iso r3d"><div class="r3d-stage"><canvas aria-label="${(sc.title||'Situation').replace(/"/g,'')}" role="img"></canvas>${opts.still?'':`<span class="r3d-badge">Vue d'ensemble</span>`}</div>
  ${opts.still?'':`<div class="iso-ctl"><button class="iso-play" type="button">▶ Voir la situation</button>${hasBad?`<div class="iso-seg" role="group"><button type="button" class="on" data-m="good">Bonne façon</button><button type="button" data-m="bad">L'erreur</button></div>`:''}
@@ -3023,6 +3024,7 @@ ins('sta','zones',-1,
  after('veh','ceinture','1,35',pics(['cv-siege-enfant','Enfant de moins de 1,35 m : siège adapté, harnais bien serré.']));
 })();
 
+(function(){if(window.__cvc)return;window.__cvc=1;function inQ(n){n=n&&(n.nodeType==1?n:n.parentElement);return !!(n&&n.closest&&n.closest('.qcard'))}document.addEventListener('copy',function(e){var s=getSelection();if(!s||s.isCollapsed)return;if(inQ(s.anchorNode)||inQ(s.focusNode)){e.preventDefault();return}var t=s.toString();if(t.trim().length<40||!e.clipboardData)return;e.preventDefault();e.clipboardData.setData('text/plain',t+'\n\nSource : CodeVert, https://codevert.be')});document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('.qcard'))e.preventDefault()})})();
 const CATS={
  sig:'Signalisation',pri:'Priorités',vit:'Vitesse et distances',dep:'Dépassement et croisement',sta:'Arrêt et stationnement',
  aut:'Autoroute',usa:'Piétons, cyclistes, trottinettes',alc:'Alcool, drogues, fatigue',ecl:'Feux et éclairage',
@@ -3114,7 +3116,7 @@ function home(){
  <button class="v-qa" id="errs" ${wrong.size?'':'disabled'}><span class="v-ico bad">${ICO.redo}</span><b>Mes erreurs</b><small>${wrong.size?`${wrong.size} question${wrong.size>1?'s':''} à revoir`:'Aucune pour l\'instant'}</small></button></div>
  <div class="v-h"><h1>Les cours</h1><span>${'%RT%'} sur ${'%CT%'} chapitres</span></div>
  ${steps}
- <footer class="foot">Contenu rédigé à partir du Code de la route en vigueur (AR du 1er décembre 1975). Le nouveau Code de la voie publique entre en vigueur le 1er juin 2027. Les panneaux officiels sont les mêmes dans toute la Belgique. Résultats gardés sur cet appareil.<br><button class="link" id="credits">Crédits photos</button> · <button class="link" id="reset">Effacer mes résultats</button><span id="reset-ok" hidden> · <button class="link danger" id="reset-yes">Confirmer l'effacement</button></span></footer>`.replace('%RT%',readTot).replace('%CT%',chTot);
+ <footer class="foot">Contenu rédigé à partir du Code de la route en vigueur (AR du 1er décembre 1975). Le nouveau Code de la voie publique entre en vigueur le 1er juin 2027. Les panneaux officiels sont les mêmes dans toute la Belgique. Résultats gardés sur cet appareil.<br>© CodeVert, reproduction interdite sans accord.<br><button class="link" id="credits">Crédits photos</button> · <button class="link" id="reset">Effacer mes résultats</button><span id="reset-ok" hidden> · <button class="link danger" id="reset-yes">Confirmer l'effacement</button></span></footer>`.replace('%RT%',readTot).replace('%CT%',chTot);
  $('#hero').onclick=H.go;
  app.querySelectorAll('.v-cat').forEach(b=>b.onclick=()=>category(b.dataset.c));
  $('#rand').onclick=()=>start({key:'rand',cat:'gen',name:'Examen blanc',ids:shuffle(QS.map(q=>q.id)).slice(0,50)});
@@ -3578,7 +3580,7 @@ function mountCatalogue(root){const cat=root.querySelector('.cat');if(!cat)retur
  cat.querySelector('.cat-q').oninput=e=>{q=e.target.value.trim().toLowerCase();apply();};}
 
 </script>
-<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.navtg');if(!b)return;var m=document.documentElement.classList.toggle('nav-mini');try{localStorage.setItem('cv.navmini',m?'1':'0')}catch(x){}document.querySelectorAll('.navtg').forEach(function(t){t.title=m?'Agrandir le menu':'Réduire le menu';t.setAttribute('aria-expanded',m?'false':'true')});});(function(){var m=document.documentElement.classList.contains('nav-mini');document.querySelectorAll('.navtg').forEach(function(t){t.title=m?'Agrandir le menu':'Réduire le menu';t.setAttribute('aria-expanded',m?'false':'true')});})();</script><script>(function(){function init(bar){if(bar.querySelector('.tb-pill'))return;var pill=document.createElement('i');pill.className='tb-pill';bar.insertBefore(pill,bar.firstChild);
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.navtg');if(!b)return;var m=document.documentElement.classList.toggle('nav-mini');try{localStorage.setItem('cv.navmini',m?'1':'0')}catch(x){}document.querySelectorAll('.navtg').forEach(function(t){t.title=m?'Agrandir le menu':'Réduire le menu';t.setAttribute('aria-expanded',m?'false':'true')});});(function(){var m=document.documentElement.classList.contains('nav-mini');document.querySelectorAll('.navtg').forEach(function(t){t.title=m?'Agrandir le menu':'Réduire le menu';t.setAttribute('aria-expanded',m?'false':'true')});})();(function(){if(window.__cvc)return;window.__cvc=1;function inQ(n){n=n&&(n.nodeType==1?n:n.parentElement);return !!(n&&n.closest&&n.closest('.qcard'))}document.addEventListener('copy',function(e){var s=getSelection();if(!s||s.isCollapsed)return;if(inQ(s.anchorNode)||inQ(s.focusNode)){e.preventDefault();return}var t=s.toString();if(t.trim().length<40||!e.clipboardData)return;e.preventDefault();e.clipboardData.setData('text/plain',t+'\n\nSource : CodeVert, https://codevert.be')});document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('.qcard'))e.preventDefault()})})();</script><script>(function(){function init(bar){if(bar.querySelector('.tb-pill'))return;var pill=document.createElement('i');pill.className='tb-pill';bar.insertBefore(pill,bar.firstChild);
 var links=[].slice.call(bar.querySelectorAll('a'));links.forEach(function(a){a.setAttribute('draggable','false');a.addEventListener('dragstart',function(e){e.preventDefault();});});
 var d=null,lock=false;
 function cur(){return bar.querySelector('a.on');}
