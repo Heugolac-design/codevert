@@ -233,17 +233,70 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;font-size:15px;c
 </header><script>(function(){var l=null;try{l=JSON.parse(localStorage.getItem('cdr.last')||'null');}catch(e){}var a=document.querySelector('.resume-top');if(!a||!l||!l.label)return;a.querySelector('.rt-l').textContent=l.label;a.title='Reprendre : '+l.label;a.hidden=false;})();</script>
 <main><!--title:Contact · CodeVert|desc:Écrire à CodeVert ou signaler une erreur dans une question ou un cours du code de la route belge.-->
 <section class="wrap page">
- <div class="intro"><h1>Nous écrire</h1><p>Une question, une remarque, une idée pour le site : écrivez à l'adresse ci-dessous. La réponse vient de la personne qui rédige les cours.</p></div>
+ <div class="intro"><h1>Nous écrire</h1><p>Une question, une remarque, une idée pour le site : la réponse vient de la personne qui rédige les cours.</p></div>
  <div class="prose">
-  <p style="font-size:22px;font-weight:700;margin:0 0 6px"><span id="ct-mail">contact@codevert.be</span> <button type="button" class="btn ghost" id="ct-copy" style="font-size:14px;padding:8px 12px;vertical-align:middle">Copier</button></p>
+  <p class="ct-direct">Écrire directement :<br><b id="ct-mail">contact@codevert.be</b> <button type="button" class="btn ghost ct-copy" id="ct-copy">Copier</button></p>
   <p class="src" id="ct-ok" hidden>Adresse copiée.</p>
+  <h2>Ou par le formulaire</h2>
+  <form class="ct-form" id="ct-form" novalidate>
+   <label><span>Votre nom <small>(facultatif)</small></span><input name="name" autocomplete="name" maxlength="80"></label>
+   <label><span>Votre e-mail, pour recevoir la réponse</span><input name="email" type="email" autocomplete="email" required></label>
+   <label><span>Sujet</span><select name="sujet"><option>Question sur le code de la route</option><option>Remarque sur le site</option><option>Idée ou suggestion</option><option>Autre chose</option></select></label>
+   <label><span>Votre message</span><textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+   <input type="checkbox" name="botcheck" class="ct-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <p class="ct-err" id="ct-err" role="alert" hidden></p>
+   <button class="ct-send" id="ct-send" type="submit">
+    <span class="s1">Envoyer</span>
+    <span class="s2" aria-hidden="true"><i class="spin"></i>Envoi…</span>
+    <span class="s3" aria-hidden="true"><svg class="check" width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Envoyé</span>
+   </button>
+   <p class="src" id="ct-done" role="status" hidden>Merci, votre message est bien arrivé. Réponse dans les jours qui viennent.</p>
+  </form>
   <h2>Une erreur dans une question ou un cours ?</h2>
   <p>Le plus rapide est le bouton <b>« Signaler une erreur »</b>, sous chaque question et en bas de chaque chapitre. Le message arrive avec la référence exacte de la question, sans que vous ayez à la recopier.</p>
   <h2>Ce que CodeVert ne peut pas faire</h2>
   <p>CodeVert n'organise pas l'examen et n'a pas accès à vos résultats officiels. Pour un rendez-vous, un résultat ou une attestation, adressez-vous au centre d'examen de votre région (voir <a href="../examen/">L'examen</a>).</p>
  </div>
 </section>
-<script>document.getElementById('ct-copy').onclick=function(){var ok=document.getElementById('ct-ok');var done=function(){ok.hidden=false;};try{navigator.clipboard.writeText('contact@codevert.be').then(done,function(){var r=document.createRange();r.selectNodeContents(document.getElementById('ct-mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);});}catch(e){}};</script>
+<style>
+.ct-direct{font-size:18px;margin:0 0 6px}.ct-direct b{font-size:22px;word-break:break-all}
+.ct-copy{font-size:14px!important;padding:8px 12px!important;vertical-align:middle;margin-left:6px}
+.ct-form{display:flex;flex-direction:column;gap:14px;max-width:34em}
+.ct-form label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.ct-form small{font-weight:400;color:var(--muted)}
+.ct-form input,.ct-form select,.ct-form textarea{font:400 17px/1.4 "Atkinson Hyperlegible",sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px;min-height:48px;width:100%;box-sizing:border-box}
+.ct-form textarea{resize:vertical}
+.ct-form :focus-visible{outline:3px solid var(--sig);outline-offset:1px}
+.ct-form .bad{border-color:#C62828}
+.ct-hp{position:absolute;left:-9999px}
+.ct-err{color:#C62828;margin:0!important;font-weight:700}
+.ct-send{position:relative;font:700 17px/1 "Atkinson Hyperlegible",sans-serif;min-height:54px;border:0;border-radius:14px;background:var(--sig);color:#fff;cursor:pointer;overflow:hidden;transition:background .3s}
+.ct-send span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.ct-send .s1{position:static;padding:18px}
+.ct-send .s2,.ct-send .s3{transform:translateY(110%);opacity:0}
+.ct-send.busy .s1{transform:translateY(-110%);opacity:0}.ct-send.busy .s2{transform:none;opacity:1}
+.ct-send.done{background:#127A47}.ct-send.done .s1,.ct-send.done .s2{transform:translateY(-110%);opacity:0}.ct-send.done .s3{transform:none;opacity:1}
+.spin{width:18px;height:18px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ctRot .7s linear infinite}
+@keyframes ctRot{to{transform:rotate(360deg)}}
+.check path{stroke-dasharray:24;stroke-dashoffset:24}.ct-send.done .check path{animation:ctDraw .35s .15s ease-out forwards}
+@keyframes ctDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ct-send span,.ct-send{transition:none}.spin{animation-duration:1.5s}.check path{stroke-dashoffset:0;animation:none!important}}
+</style>
+<script>
+document.getElementById('ct-copy').onclick=function(){var ok=document.getElementById('ct-ok');var done=function(){ok.hidden=false;};try{navigator.clipboard.writeText('contact@codevert.be').then(done,function(){var r=document.createRange();r.selectNodeContents(document.getElementById('ct-mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);});}catch(e){}};
+(function(){var f=document.getElementById('ct-form'),b=document.getElementById('ct-send'),er=document.getElementById('ct-err'),ok=document.getElementById('ct-done');
+f.addEventListener('submit',function(e){e.preventDefault();if(b.classList.contains('busy')||b.classList.contains('done'))return;
+ var em=f.email,ms=f.message,bad=[];[em,ms].forEach(function(x){x.classList.remove('bad')});
+ if(!em.value.trim()||!em.checkValidity())bad.push(em);if(ms.value.trim().length<5)bad.push(ms);
+ if(bad.length){bad.forEach(function(x){x.classList.add('bad')});er.textContent=bad[0]===em?'Indiquez votre adresse e-mail pour recevoir la réponse.':'Écrivez votre message.';er.hidden=false;bad[0].focus();return;}
+ if(f.botcheck.checked)return;er.hidden=true;b.classList.add('busy');b.setAttribute('aria-busy','true');
+ var body={access_key:'ec236e8d-599c-439e-b43d-5e4cc5b1a1d3',subject:'CodeVert · Contact · '+f.sujet.value,from_name:'CodeVert (formulaire de contact)',name:f.name.value.trim()||'(non indiqué)',email:em.value.trim(),replyto:em.value.trim(),sujet:f.sujet.value,message:ms.value.trim(),page:location.href};
+ var t0=Date.now();
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;
+  setTimeout(function(){b.classList.remove('busy');b.classList.add('done');b.removeAttribute('aria-busy');ok.hidden=false;f.querySelectorAll('input,select,textarea').forEach(function(x){x.disabled=true});},Math.max(0,700-(Date.now()-t0)));
+ }).catch(function(){b.classList.remove('busy');b.removeAttribute('aria-busy');er.textContent="L'envoi n'a pas marché. Réessayez dans un moment, ou écrivez directement à contact@codevert.be.";er.hidden=false;});
+});})();
+</script>
 </main>
 <footer><div class="wrap">
  <div class="foot">

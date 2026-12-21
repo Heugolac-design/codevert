@@ -489,6 +489,23 @@ h2.sec{margin-top:26px}
 .v-tabs .tb-pill{background:color-mix(in srgb,var(--sig) 16%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sig) 26%,transparent)!important}
 .v-tabs a.on{color:var(--sig)}
 html.noel .v-tabs .tb-pill{background:color-mix(in srgb,#C8202B 16%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,#C8202B 30%,transparent)!important}
+
+/* animations (déc. 2026) */
+.qcard{position:relative}
+.qcard>.qtrace{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);grid-column:auto;grid-row:auto;pointer-events:none;overflow:visible;z-index:2}
+.qtrace path{fill:none;stroke:var(--sig,#1F5AA6);stroke-width:3;stroke-linecap:round;transition:stroke .4s}
+.qtrace.low path{stroke:var(--bad)}
+.v-timer{width:auto;min-width:44px;height:44px}
+.opt.sel b{background:var(--sig,#1F5AA6);color:#fff;border-color:var(--sig,#1F5AA6);animation:cvHop .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cvHop{0%{transform:none}35%{transform:translateY(-7px) scale(1.12)}65%{transform:translateY(1px) scale(.97)}100%{transform:none}}
+.arr{position:relative;display:inline-block;width:18px;height:18px;overflow:hidden;vertical-align:middle;flex:none}
+.arr svg{position:absolute;inset:0;width:100%!important;height:100%!important}
+.arr .a2{transform:translateX(-140%)}
+.relay-go .arr .a1{animation:cvOutR .3s ease-in forwards}
+.relay-go .arr .a2{animation:cvInL .3s .16s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes cvOutR{to{transform:translateX(140%)}}
+@keyframes cvInL{to{transform:none}}
+@media (prefers-reduced-motion:reduce){.opt.sel b,.relay-go .arr svg{animation:none!important}.relay-go .arr .a2{transform:none}.relay-go .arr .a1{opacity:0}}
 </style>
 <div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -3176,7 +3193,7 @@ function category(c,tab){
  const setTab=t=>{tab=t;app.querySelectorAll('.v-seg [role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));app.querySelectorAll('.v-pane').forEach(p=>p.hidden=p.dataset.pane!==t);
   if(t==='cours'&&cours){cta.textContent=nextI<0?'Revoir le cours':S.read?`Continuer : chapitre ${nextI+1}`:'Commencer le cours';cta.onclick=()=>chapter(c,nextI<0?0:nextI);cta.hidden=false;}
   else if(nextT){cta.textContent=`Faire le ${nextT.name.toLowerCase()}`;cta.onclick=()=>start(nextT);cta.hidden=false;}else cta.hidden=true;
-  skip.hidden=!(t==='tests'&&nxc);if(nxc){skip.innerHTML=`Passer au cours suivant : ${CATS[nxc]}${ICO.fwd}`;skip.onclick=()=>goNextCat(nxc);}};
+  skip.hidden=!(t==='tests'&&nxc);if(nxc){skip.innerHTML=`Passer au cours suivant : ${CATS[nxc]}${ICO.fwd}`;relayGo(skip,()=>goNextCat(nxc));}};
  app.querySelectorAll('.v-seg [role=tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));setTab(tab);
  $('#back').onclick=home;bindTests();
  app.querySelectorAll('.v-chap').forEach(b=>b.onclick=()=>chapter(c,+b.dataset.i));
@@ -3291,7 +3308,7 @@ function chapter(c,i){
  if(settings.voice&&sb)speak();
  $('#back').onclick=()=>{hush();category(c);};
  if(i>0)$('#prev').onclick=()=>chapter(c,i-1);
- if(last)$('#totests').onclick=()=>category(c,'tests');if($('#skipc'))$('#skipc').onclick=()=>goNextCat(nextCat(c));else $('#nextc').onclick=()=>chapter(c,i+1);
+ if(last)$('#totests').onclick=()=>category(c,'tests');if($('#skipc'))relayGo($('#skipc'),()=>goNextCat(nextCat(c)));if($('#nextc'))relayGo($('#nextc'),()=>chapter(c,i+1));
  window.scrollTo(0,0);
 }
 
@@ -3311,8 +3328,8 @@ function question(){
  const {test,i}=run;const q=QB[test.ids[i]];const ord=run.order[i];run.pick=null;run.shown=false;
  setView('question');
  app.innerHTML=`
- <div class="v-qtop"><button class="v-x" id="quit" aria-label="Quitter le test">${ICO.x}</button><div class="v-qprog"><span class="qnum">Question ${i+1} <small>sur ${test.ids.length}</small></span><div class="prog"><i style="width:${i/test.ids.length*100}%"></i></div></div>${timerOn(test)?`<span class="v-timer" role="timer" aria-label="Temps restant"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" class="tr"/><circle cx="26" cy="26" r="21" class="tf" id="tring" transform="rotate(-90 26 26)"/></svg><span class="timer" id="timer">15</span></span>`:'<span class="timer" id="timer" hidden></span>'}</div>
- <article class="qcard">
+ <div class="v-qtop"><button class="v-x" id="quit" aria-label="Quitter le test">${ICO.x}</button><div class="v-qprog"><span class="qnum">Question ${i+1} <small>sur ${test.ids.length}</small></span><div class="prog"><i style="width:${i/test.ids.length*100}%"></i></div></div>${timerOn(test)?`<span class="v-timer" role="timer" aria-label="Temps restant"><span class="timer" id="timer">15</span></span>`:'<span class="timer" id="timer" hidden></span>'}</div>
+ <article class="qcard">${timerOn(test)?'<svg class="qtrace" aria-hidden="true"><path/></svg>':''}
   <div class="qmeta"><span class="tag">${CATS[q.c]}</span>${reportBtn(qCtx(q,null))}${sayBtn('Écouter la question')}</div>
   <div class="qmedia">${q.iso?`<figure class="qscene" data-scene="${q.iso}" data-still></figure>`:''}
   ${q.s?`<div class="sign${q.iso?' sm':''}">${signHTML(q.s)}</div>`:''}
@@ -3327,7 +3344,7 @@ function question(){
  $('#quit').onclick=()=>{if(confirmQuit())(test.cat&&CATS[test.cat]?category(test.cat):home());};
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(run.shown)return;app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');run.pick=+b.dataset.k;$('#next').disabled=false;});
  $('#next').onclick=validate;
- const startTimer=()=>{if(!run||!timerOn(run.test)||run.shown||tick)return;if(run.test.ids[run.i]!==q.id)return;let t=15;tick=setInterval(()=>{t--;const el=$('#timer');if(el){el.textContent=t;el.classList.toggle('low',t<=5);}const rg2=$('#tring');if(rg2){rg2.style.strokeDashoffset=(131.95*(1-t/15)).toFixed(1);rg2.classList.toggle('low',t<=5);rg2.style.stroke=({8:'#5E9A2E',7:'#C9A010',6:'#E8730C'})[t]||'';}if(t<=0){clearInterval(tick);if(!run.shown)validate(true);}},1000);};
+ const startTimer=()=>{if(!run||!timerOn(run.test)||run.shown||tick)return;if(run.test.ids[run.i]!==q.id)return;let t=15;qTraceStart();tick=setInterval(()=>{t--;const el=$('#timer');if(el){el.textContent=t;el.classList.toggle('low',t<=5);}const rg2=$('#tring');if(rg2){rg2.style.strokeDashoffset=(131.95*(1-t/15)).toFixed(1);rg2.classList.toggle('low',t<=5);rg2.style.stroke=({8:'#5E9A2E',7:'#C9A010',6:'#E8730C'})[t]||'';}if(t<=0){clearInterval(tick);if(!run.shown)validate(true);}},1000);};
  tick=null;window.__restartTimer=()=>{tick=null;startTimer();};const qb=app.querySelector('.qmeta .say');
  if(qb)qb.onclick=()=>{if(qb.classList.contains('on'))hush();else if(run.shown)speakFb(q,run.pick,false,qb);else speakQ(q,ord,qb);};
  // Avec la lecture vocale, le chrono démarre quand la voix a fini de lire
@@ -3335,6 +3352,18 @@ function question(){
  window.scrollTo(0,0);
 }
 // Examen blanc (tests généraux, examen aléatoire) : chrono toujours actif. Ailleurs : au choix.
+// ---------- Trait du chrono autour de la question ----------
+let QT=null;
+function qTraceStop(){if(QT){QT.ro&&QT.ro.disconnect();cancelAnimationFrame(QT.raf);QT=null;}}
+function qTraceHide(){qTraceStop();const s=document.querySelector('.qtrace');if(s)s.remove();}
+function qTraceStart(){const c=document.querySelector('.qcard'),s=c&&c.querySelector('.qtrace');if(!s)return;qTraceStop();const p=s.firstChild;let L=0;
+ const shape=()=>{const w=c.offsetWidth+2,h=c.offsetHeight+2,r=15,k=1.5,q=r-k;s.setAttribute('viewBox','0 0 '+w+' '+h);p.setAttribute('d',`M${w/2} ${k}H${w-r}A${q} ${q} 0 0 1 ${w-k} ${r}V${h-r}A${q} ${q} 0 0 1 ${w-r} ${h-k}H${r}A${q} ${q} 0 0 1 ${k} ${h-r}V${r}A${q} ${q} 0 0 1 ${r} ${k}Z`);L=p.getTotalLength();p.style.strokeDasharray=L+' '+L;};
+ shape();const T={raf:0,ro:window.ResizeObserver?new ResizeObserver(shape):null};T.ro&&T.ro.observe(c);const t0=performance.now();
+ const f=now=>{if(!c.isConnected){qTraceStop();return;}const e=Math.min((now-t0)/15000,1);p.style.strokeDashoffset=-(e*L);s.classList.toggle('low',e>=2/3);if(e<1)T.raf=requestAnimationFrame(f);};
+ T.raf=requestAnimationFrame(f);QT=T;}
+// ---------- Flèche relais sur les boutons « suivant » ----------
+function relayGo(b,fn){if(!b)return;const sv=b.querySelector(':scope > svg');if(sv){const w=document.createElement('span');w.className='arr';sv.replaceWith(w);const s2=sv.cloneNode(true);sv.classList.add('a1');s2.classList.add('a2');w.append(sv,s2);}
+ b.classList.remove('relay-go');b.onclick=()=>{if(b.classList.contains('relay-go'))return;if(!b.querySelector('.arr')||matchMedia('(prefers-reduced-motion: reduce)').matches){fn();return;}b.classList.add('relay-go');setTimeout(fn,360);};}
 function isExam(t){return t.cat==='gen'||t.key==='rand';}
 function timerOn(t){return isExam(t)||!!settings.timer;}
 let quitArmed=false;
@@ -3348,7 +3377,7 @@ document.addEventListener('keydown',e=>{
 });
 function validate(timeout){
  if(run.shown){next();return;}
- clearInterval(tick);
+ clearInterval(tick);qTraceHide();
  const q=QB[run.test.ids[run.i]];run.ans[run.i]=run.pick;
  if(run.pick===q.a)wrong.delete(q.id);else wrong.add(q.id);store.set('wrong',[...wrong]);
  // Examen blanc : aucune correction entre les questions, compte rendu à la fin seulement
@@ -3384,7 +3413,7 @@ function reportBtn(ctx){if(!REPORT_KEY)return '';REP.push(ctx);return `<button t
 function qCtx(q,pick){return {type:'Question',ref:'Question n° '+(q.id+1)+' · '+CATS[q.c],titre:q.q,options:q.o.map((o,k)=>'ABC'[k]+'. '+o+(k===q.a?'  ← bonne réponse':'')).join('\n'),reponse:pick==null?'':(pick===-1?'':q.o[pick]||'')};}
 const REASONS={Question:['La bonne réponse me semble fausse','Question mal posée ou ambiguë','Image ou panneau incorrect','Faute de français','Autre chose'],Chapitre:['Une règle me semble fausse ou dépassée','Explication peu claire','Image ou panneau incorrect','Faute de français','Autre chose']};
 function openReport(ctx){
- hush();const inQ=run&&!run.shown;if(inQ&&tick){clearInterval(tick);tick=null;}
+ hush();const inQ=run&&!run.shown;if(inQ&&tick){clearInterval(tick);tick=null;qTraceStop();}
  const d=document.createElement('div');d.className='rp-back';
  d.innerHTML=`<form class="rp" role="dialog" aria-modal="true" aria-labelledby="rp-h">
   <h2 id="rp-h">Signaler une erreur</h2>
@@ -3478,7 +3507,7 @@ function finish(){
  $('#back').onclick=back;
  app.querySelectorAll('.v-themes .v-cat').forEach(b=>b.onclick=()=>category(b.dataset.c));
  const rv=$('#revoir');if(rv)rv.onclick=()=>$('#corr').scrollIntoView({behavior:'smooth',block:'start'});
- if($('#nextcat'))$('#nextcat').onclick=()=>goNextCat(nextCat(t.cat));
+ if($('#nextcat'))relayGo($('#nextcat'),()=>goNextCat(nextCat(t.cat)));
  $('#again').onclick=()=>start(t.key==='rand'?{...t,ids:shuffle(QS.map(q=>q.id)).slice(0,50)}:t);
  window.scrollTo(0,0);
 }
