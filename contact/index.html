@@ -293,7 +293,7 @@ f.addEventListener('submit',function(e){e.preventDefault();if(b.classList.contai
  var body={access_key:'ec236e8d-599c-439e-b43d-5e4cc5b1a1d3',subject:'CodeVert · Contact · '+f.sujet.value,from_name:'CodeVert (formulaire de contact)',name:f.name.value.trim()||'(non indiqué)',email:em.value.trim(),replyto:em.value.trim(),sujet:f.sujet.value,message:ms.value.trim(),page:location.href};
  var t0=Date.now();
  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;
-  setTimeout(function(){b.classList.remove('busy');b.classList.add('done');b.removeAttribute('aria-busy');ok.hidden=false;f.querySelectorAll('input,select,textarea').forEach(function(x){x.disabled=true});},Math.max(0,700-(Date.now()-t0)));
+  setTimeout(function(){b.classList.remove('busy');b.classList.add('done');try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:'contact-envoye',title:'contact-envoye',event:true})}catch(e){}b.removeAttribute('aria-busy');ok.hidden=false;f.querySelectorAll('input,select,textarea').forEach(function(x){x.disabled=true});},Math.max(0,700-(Date.now()-t0)));
  }).catch(function(){b.classList.remove('busy');b.removeAttribute('aria-busy');er.textContent="L'envoi n'a pas marché. Réessayez dans un moment, ou écrivez directement à contact@codevert.be.";er.hidden=false;});
 });})();
 </script>
