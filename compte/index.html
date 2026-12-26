@@ -1,0 +1,427 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Mon compte · CodeVert</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Votre compte CodeVert : progression sauvegardée sur tous vos appareils, code de parrainage.">
+<link rel="stylesheet" href="/fonts/cv.css">
+<style>
+:root{--ink:#1B1F24;--muted:#5E6570;--line:rgba(27,31,36,.12);--green:#127A47;--green2:#3FAF6E;--sig:#1F5AA6;--red:#C62828;--plate:#C8102E;--eu:#1F3F99;
+ --sk1:#BFDDF2;--sk2:#F6E7CF;--hill:#9DBE8E;--hill2:#7FA672;--asph:#4A5058;--rl:#F4F4EE;--glass:rgba(255,255,255,.7);--gl-b:rgba(255,255,255,.75);--field:rgba(255,255,255,.72);--btn:#1B1F24;--btn-ink:#fff;--bg:#BFDDF2;--tint:rgba(18,122,71,.1);
+ --head:"Overpass","Arial Narrow",Arial,sans-serif;--body:"Public Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#EEF2EC;--muted:#A3B1A7;--line:rgba(255,255,255,.14);--sig:#6FA3E6;--red:#EF6B6B;--sk1:#0B1830;--sk2:#2A2F52;--hill:#1C2A2A;--hill2:#152120;--asph:#22262C;--rl:#E9D57A;--glass:rgba(20,26,22,.76);--gl-b:rgba(255,255,255,.12);--field:rgba(0,0,0,.28);--btn:#EEF2EC;--btn-ink:#101512;--bg:#0B1830;--tint:rgba(63,175,110,.16);color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#EEF2EC;--muted:#A3B1A7;--line:rgba(255,255,255,.14);--sig:#6FA3E6;--red:#EF6B6B;--sk1:#0B1830;--sk2:#2A2F52;--hill:#1C2A2A;--hill2:#152120;--asph:#22262C;--rl:#E9D57A;--glass:rgba(20,26,22,.76);--gl-b:rgba(255,255,255,.12);--field:rgba(0,0,0,.28);--btn:#EEF2EC;--btn-ink:#101512;--bg:#0B1830;--tint:rgba(63,175,110,.16);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+a{color:var(--sig)}
+/* décor fixe (route immobile) */
+.scene{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,var(--sk1) 0%,var(--sk2) 46%)}
+.sun{position:absolute;left:50%;top:46%;width:46vmin;height:46vmin;transform:translate(-50%,-80%);border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.9) 0,rgba(255,236,190,.3) 35%,transparent 70%)}
+.grass{position:absolute;left:0;right:0;top:46%;bottom:0;background:linear-gradient(180deg,var(--hill2),var(--hill) 40%)}
+.hills{position:absolute;left:-10%;right:-10%;top:40%;height:6.2%;background:radial-gradient(60% 120% at 22% 100%,var(--hill) 60%,transparent 61%),radial-gradient(55% 110% at 80% 100%,var(--hill2) 60%,transparent 61%)}
+.rw{position:absolute;left:0;right:0;top:46%;bottom:0;perspective:260px;perspective-origin:50% 0;overflow:hidden}
+.road{position:absolute;left:50%;top:0;width:44px;height:3000px;margin-left:-22px;transform-origin:50% 0;transform:rotateX(82deg);background:var(--asph)}
+.road .e{position:absolute;top:0;bottom:0;width:2px;background:var(--rl)}.road .e.l{left:3px}.road .e.r{right:3px}
+.road .d{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:repeating-linear-gradient(180deg,var(--rl) 0 14px,transparent 14px 34px)}
+/* mise en page */
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.card{position:relative;width:100%;max-width:392px;border-radius:30px;padding:24px 18px 18px;background:var(--glass);border:1px solid var(--gl-b);
+ -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+ box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 30px 60px -20px rgba(30,45,70,.45),0 8px 20px -8px rgba(30,45,70,.25);animation:in .7s cubic-bezier(.16,1,.3,1) both;transition:max-width .35s}
+.card.wide{max-width:520px}
+@keyframes in{from{opacity:0;transform:translateY(60px) scale(.94)}to{opacity:1;transform:none}}
+.brand{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:16px;font:800 19px var(--head);letter-spacing:-.01em;color:var(--ink);text-decoration:none;width:max-content;margin-left:auto;margin-right:auto;min-height:36px}
+.brand .lt{width:15px;height:30px;border-radius:5px;background:#1B1F24;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
+.brand .lt i{width:7px;height:7px;border-radius:50%;background:#444}.brand .lt i:last-child{background:#3FDB7E;box-shadow:0 0 8px #3FDB7E}
+.brand b{color:var(--green)}
+h1{font:800 25px/1.15 var(--head);margin:0 0 4px;text-align:center;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);text-align:center;margin:0 0 18px;font-size:15px;text-wrap:pretty}
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:16px}
+.tabs button{position:relative;z-index:1;border:0;background:none;min-height:42px;border-radius:9px;font-weight:700;cursor:pointer;color:var(--muted);transition:color .2s}
+.tabs button[aria-selected="true"]{color:var(--ink)}
+.tabs .pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:9px;background:var(--glass);box-shadow:0 1px 4px rgba(0,0,0,.14);transition:transform .32s cubic-bezier(.3,1.3,.5,1)}
+.tabs.r .pill{transform:translateX(100%)}
+/* coins concentriques : 30 (carte) − 18 (marge) = 12 */
+.g{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--field);font-weight:700;cursor:pointer;transition:transform .15s}
+.g:active,.btn:active,.sbtn:active{transform:scale(.98)}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:14px 0}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.f{display:block;margin-bottom:12px}
+.f>span{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.inp{position:relative}
+.f input{width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.f input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(18,122,71,.16)}
+.f input.bad{border-color:var(--red)}
+.eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);border:0;background:none;width:44px;height:44px;border-radius:9px;cursor:pointer;color:var(--muted);display:grid;place-items:center}
+.row{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:-4px 0 12px;font-size:14px}
+.link{border:0;background:none;color:var(--sig);font-weight:700;cursor:pointer;padding:6px 2px;min-height:44px;font-size:15px}
+.btn{position:relative;overflow:hidden;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--btn);color:var(--btn-ink);font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 6px 14px -6px rgba(0,0,0,.5);transition:transform .15s;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.btn .t,.btn .l{transition:opacity .2s,transform .25s}
+.btn .l{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:9px;opacity:0;transform:translateY(60%)}
+.btn.busy .t{opacity:0;transform:translateY(-60%);display:inline-block}.btn.busy .l{opacity:1;transform:none}
+.btn:disabled{cursor:default}
+.btn.danger{background:var(--red);color:#fff}
+.spin{width:18px;height:18px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .75s linear infinite;opacity:.85}
+@keyframes rot{to{transform:rotate(360deg)}}
+.err{color:var(--red);font-weight:700;font-size:14px;margin:10px 0 0;min-height:1.2em;text-align:center;text-wrap:pretty}
+.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}.meter i{height:4px;border-radius:9px;background:var(--line);transition:background .25s}
+.meter.s1 i:nth-child(-n+1){background:var(--red)}.meter.s2 i:nth-child(-n+2){background:#D98E04}.meter.s3 i:nth-child(-n+3){background:var(--green2)}.meter.s4 i{background:var(--green)}
+.hint{font-size:13px;color:var(--muted);margin-top:5px;min-height:1.2em}
+.code-t{display:flex;align-items:center;gap:8px;text-align:left;width:100%;border:0;background:none;color:var(--ink);font-weight:700;cursor:pointer;padding:6px 0;min-height:44px;font-size:15px}
+.code-t svg{transition:transform .25s;flex:none}.code-t[aria-expanded="true"] svg{transform:rotate(45deg)}
+.code-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}.code-b.open{grid-template-rows:1fr}.code-b>div{overflow:hidden}
+.code-b input{text-transform:uppercase;letter-spacing:.08em}
+.ok{font-size:13px;font-weight:700;margin-top:5px;min-height:1.2em;color:var(--green)}.ok.no{color:var(--muted)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:6px 0 14px;cursor:pointer}
+.chk input{width:22px;height:22px;margin:0;accent-color:var(--green);flex:none}
+.chk a{font-weight:700}
+.note{font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0;text-wrap:pretty}
+.welcome{text-align:center;padding:10px 0 4px}
+.plate{display:inline-flex;border:2.5px solid var(--plate);border-radius:7px;overflow:hidden;background:#fff;margin:6px 0 14px;animation:pop .6s .2s cubic-bezier(.3,1.5,.5,1) both}
+.plate .eu{background:var(--eu);color:#fff;font:700 13px var(--body);width:22px;display:grid;place-items:end center;padding-bottom:4px}
+.plate .p{font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--plate);padding:7px 12px 4px;letter-spacing:.02em}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.steps{text-align:left;margin:4px 0 16px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;gap:10px;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:13px;flex:none}
+.view{animation:fade .35s ease both}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+body.go .card{animation:out .85s .2s cubic-bezier(.6,0,.4,1) both}
+@keyframes out{to{opacity:0;transform:translateY(-14vh) scale(.35);filter:blur(2px)}}
+.big{font-size:42px;line-height:1;margin-top:4px}
+/* Mon compte */
+.who{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 20px var(--head);flex:none}
+.who h1{text-align:left;margin:0;font-size:23px}
+.who p{margin:2px 0 0;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.sec{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.sec h2{font:800 17px/1.2 var(--head);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.sec p{margin:0 0 8px;font-size:15px;color:var(--muted);text-wrap:pretty}
+.sec p:last-child{margin-bottom:0}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+.stat span{flex:1 1 7em;background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.stat b{display:block;font:800 22px/1.1 var(--head);color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green2);flex:none}.dot.off{background:#D98E04}
+.code{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
+.code strong{font:700 26px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;background:var(--glass);border:1.5px dashed var(--green);border-radius:10px;padding:9px 12px 6px}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--glass);font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s;color:var(--ink);text-decoration:none}
+.sbtn.ok2{color:var(--green);border-color:var(--green)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.soon{display:inline-block;font-size:12px;font-weight:700;color:var(--green);background:var(--tint);border-radius:99px;padding:3px 9px;margin-left:auto}
+.edit{display:flex;gap:8px;align-items:flex-end}.edit .f{flex:1;margin:0}
+.danger-z{border-color:rgba(198,40,40,.35)}
+.danger-z h2{color:var(--red)}
+.conf{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.foot{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:center;font-size:14px}
+.foot a{color:var(--ink);font-weight:600;background:var(--glass);border-radius:99px;padding:10px 14px;text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:#1B1F24;color:#fff;padding:11px 16px;border-radius:12px;font-weight:700;font-size:15px;transition:.3s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.loading{display:grid;place-items:center;min-height:180px}
+.loading .spin{width:28px;height:28px;color:var(--green)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+</head><body><div class="scene" aria-hidden="true"><div class="sky"></div><div class="sun"></div><div class="grass"></div><div class="hills"></div><div class="rw"><div class="road"><i class="e l"></i><i class="e r"></i><i class="d"></i></div></div></div>
+<main>
+ <div class="card" id="card"><div class="loading"><i class="spin" aria-label="Chargement"></i></div></div>
+ <nav class="foot" aria-label="Liens"><a href="/">← Retour au site</a><a href="/ma-progression/">Ma progression</a><a href="/mentions-legales/#compte">Confidentialité</a></nav>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="text-align:center">Le compte a besoin de JavaScript. Le reste du site fonctionne sans compte.</p></noscript>
+
+<script>window.CV_ACCOUNT_PAGE=true;</script>
+<script src="cv-sync.js"></script>
+<script src="supabase.min.js"></script>
+<script>
+(function(){
+'use strict';
+const U='https://bbjunaqofthkfzllbhkn.supabase.co',K='sb_publishable_zbsFgPrU93l3niAAurt5dQ_tNkbnZ9w';
+const HOME=location.origin+'/compte/';
+const $=s=>document.querySelector(s),card=$('#card');
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+if(!window.supabase){card.innerHTML='<p class="err">Le compte n\'a pas pu se charger. Vérifiez votre connexion puis rechargez la page.</p>';return;}
+const sb=supabase.createClient(U,K,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+window.CVSync&&CVSync.useSession(()=>sb.auth.getSession().then(r=>r.data.session).catch(()=>null));
+
+const G='<svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const EYE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const PLUS='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const COPY='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+const SHARE='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+const SYNC='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M18 2v4h-4M6 22v-4h4"/></svg>';
+const brand='<a class="brand" href="/" aria-label="CodeVert, accueil"><span class="lt" aria-hidden="true"><i></i><i></i><i></i></span><span>Code<b>Vert</b></span></a>';
+const COLORS=['#127A47','#1F5AA6','#B5462B','#7A4FA0','#0E7C86','#A2631B','#B03A6B','#4A5A1E'];
+
+let mode='in',google=false,user=null,profile=null,refs=0,refCode='',pendingEmail='',delStep=0;
+const qs=new URLSearchParams(location.search);
+if(qs.get('ref')){refCode=qs.get('ref').trim().toUpperCase().slice(0,9);ls.set('cv.ref',refCode);mode='up';history.replaceState(null,'',location.pathname);}
+else refCode=ls.get('cv.ref')||'';
+
+/* messages d'erreur Supabase → français */
+function fr(e){const m=String((e&&(e.message||e.error_description||e.msg))||e||'').toLowerCase(),st=e&&e.status;
+ if(e instanceof TypeError||m.includes('failed to fetch')||m.includes('network'))return 'Pas de connexion internet. Réessayez quand vous êtes connecté.';
+ if(st===429||m.includes('rate limit')||m.includes('too many')||m.includes('security purposes'))return 'Trop de tentatives. Patientez quelques minutes avant de réessayer.';
+ if(m.includes('invalid login'))return 'E-mail ou mot de passe incorrect.';
+ if(m.includes('not confirmed'))return 'Confirmez d\'abord votre adresse : cliquez sur le lien reçu par e-mail.';
+ if(m.includes('already registered')||m.includes('already been registered'))return 'Un compte existe déjà avec cette adresse. Connectez-vous.';
+ if(m.includes('sending')&&m.includes('email'))return 'L\'e-mail n\'a pas pu partir. Réessayez plus tard ou écrivez à contact@codevert.be.';
+ if(m.includes('password')&&(m.includes('at least')||m.includes('weak')||m.includes('short')))return 'Mot de passe trop faible : 8 caractères minimum, avec des chiffres ou des majuscules.';
+ if(m.includes('same')&&m.includes('password'))return 'Choisissez un mot de passe différent de l\'ancien.';
+ if(m.includes('invalid')&&m.includes('email'))return 'Cette adresse e-mail n\'est pas valide.';
+ if(m.includes('provider')&&m.includes('not enabled'))return 'La connexion avec Google n\'est pas encore disponible. Utilisez votre e-mail.';
+ if(m.includes('expired')||m.includes('otp'))return 'Ce lien a expiré. Demandez-en un nouveau.';
+ return 'Une erreur est survenue. Réessayez dans un instant.';}
+
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2400);}
+function busy(b,on){if(!b)return;b.classList.toggle('busy',on);b.disabled=on;}
+function slowBusy(b){const t=setTimeout(()=>busy(b,true),250);return()=>{clearTimeout(t);busy(b,false);};}
+function bad(inp,msg){const er=$('#er');if(er)er.textContent=msg;if(!inp)return;inp.classList.add('bad');inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');try{navigator.vibrate&&navigator.vibrate([40,30,40]);}catch(_){}inp.focus();inp.addEventListener('input',()=>{inp.classList.remove('bad');if(er)er.textContent='';},{once:true});}
+function errMsg(msg){const er=$('#er');if(er)er.textContent=msg;}
+function initials(n){const w=String(n||'').trim().split(/\s+/).filter(x=>!/^(van|de|der|den|du|des|la|le|el|al|di|da)$/i.test(x));return ((w[0]||'?')[0]+(w[1]?w[1][0]:'')).toUpperCase();}
+function color(n){let h=0;for(const c of String(n||''))h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length];}
+const pwField=(id,lab,ac)=>`<label class="f"><span>${lab}</span><div class="inp"><input id="${id}" type="password" autocomplete="${ac}" style="padding-right:52px" required><button type="button" class="eye" data-eye="${id}" aria-label="Afficher le mot de passe">${EYE}</button></div></label>`;
+const btn=(id,t,l,cls='')=>`<button class="btn ${cls}" id="${id}" type="submit"><span class="t">${t}</span><span class="l" aria-hidden="true"><i class="spin"></i>${l}</span></button>`;
+function strength(v){let s=0;if(v.length>=8)s++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v)||v.length>=12)s++;return v?s:0;}
+const HINTS=['8 caractères minimum.','Trop faible : ajoutez des chiffres ou des majuscules.','Moyen : encore un effort.','Bon mot de passe.','Excellent mot de passe.'];
+function bindPw(){const p=$('#pw');if(!p)return;p.oninput=()=>{const s=strength(p.value);$('#mt').className='meter s'+s;$('#ht').textContent=HINTS[s];};}
+function bindEyes(){document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$('#'+b.dataset.eye);const s=i.type==='password';i.type=s?'text':'password';b.setAttribute('aria-label',s?'Masquer le mot de passe':'Afficher le mot de passe');i.focus();});}
+function show(html,wide){card.classList.toggle('wide',!!wide);card.innerHTML=brand+'<div class="view">'+html+'</div>';bindEyes();
+ const first=card.querySelector('input:not([type=checkbox])');if(first&&matchMedia('(hover:hover)').matches)first.focus();}
+
+/* ---------- écrans sans compte ---------- */
+function render(){
+ if(mode==='in'||mode==='up'){
+  const up=mode==='up';
+  show(`<h1>${up?'Créer votre compte':'Content de vous revoir'}</h1><p class="sub">${up?'Gratuit. Votre progression vous suit sur tous vos appareils.':'Retrouvez votre progression sur cet appareil.'}</p>
+  <div class="tabs${up?' r':''}" role="tablist" aria-label="Connexion ou inscription"><span class="pill"></span><button type="button" role="tab" aria-selected="${!up}" data-m="in">Connexion</button><button type="button" role="tab" aria-selected="${up}" data-m="up">Inscription</button></div>
+  ${google?`<button type="button" class="g" id="google">${G}<span>Continuer avec Google</span></button>${up?'<p class="note" style="margin-top:8px">En continuant avec Google, vous acceptez les <a href="/mentions-legales/#compte">règles du compte</a>.</p>':''}<div class="or">ou avec votre e-mail</div>`:''}
+  <form id="f" novalidate>
+   ${up?`<label class="f"><span>Prénom</span><input id="fn" autocomplete="given-name" maxlength="40" required></label>`:''}
+   <label class="f"><span>Adresse e-mail</span><input id="em" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
+   ${pwField('pw','Mot de passe',up?'new-password':'current-password')}
+   ${up?`<div class="meter" id="mt"><i></i><i></i><i></i><i></i></div><div class="hint" id="ht">${HINTS[0]}</div>
+    <button type="button" class="code-t" id="ct" aria-expanded="${refCode?'true':'false'}" aria-controls="cb">${PLUS}J'ai un code de parrainage</button>
+    <div class="code-b${refCode?' open':''}" id="cb"><div><label class="f" style="margin-top:2px"><span style="position:absolute;left:-9999px">Code de parrainage</span><input id="cd" placeholder="Ex. SOFI-2WD8" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" value="${esc(refCode)}"></label><div class="ok" id="ck"></div></div></div>
+    <label class="chk"><input type="checkbox" id="ag"><span>J'accepte les <a href="/mentions-legales/#compte">règles du compte et de confidentialité</a>.</span></label>`
+   :`<div class="row"><button type="button" class="link" id="forgot">Mot de passe oublié ?</button></div>`}
+   ${btn('go',up?'Créer mon compte':'Se connecter',up?'Création…':'Connexion…')}
+   <p class="err" id="er" role="alert"></p>
+  </form>
+  <p class="note">Le compte est facultatif. Tout le site reste gratuit et accessible sans inscription.</p>`);
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(mode!==b.dataset.m){mode=b.dataset.m;render();}});
+  if(google)$('#google').onclick=googleIn;
+  if(!up)$('#forgot').onclick=()=>{mode='forgot';render();};
+  if(up){bindPw();
+   $('#ct').onclick=()=>{const o=$('#cb').classList.toggle('open');$('#ct').setAttribute('aria-expanded',o);if(o)setTimeout(()=>$('#cd').focus(),200);};
+   $('#cd').oninput=checkCode;if(refCode)checkCode();}
+  $('#f').addEventListener('submit',e=>{e.preventDefault();up?signUp():signIn();});
+ }
+ else if(mode==='forgot'){
+  show(`<h1>Mot de passe oublié</h1><p class="sub">Indiquez votre adresse e-mail. Nous vous envoyons un lien pour choisir un nouveau mot de passe.</p>
+  <form id="f" novalidate><label class="f"><span>Adresse e-mail</span><input id="em" type="email" autocomplete="email" inputmode="email" autocapitalize="off" required></label>
+  ${btn('go','Envoyer le lien','Envoi…')}<p class="err" id="er" role="alert"></p></form>
+  <div style="text-align:center"><button type="button" class="link" id="back">← Retour à la connexion</button></div>`);
+  $('#back').onclick=()=>{mode='in';render();};
+  $('#f').addEventListener('submit',async e=>{e.preventDefault();const em=$('#em');
+   if(!em.value.trim()||!em.checkValidity())return bad(em,'Indiquez une adresse e-mail valide.');
+   const stop=slowBusy($('#go'));
+   const {error}=await sb.auth.resetPasswordForEmail(em.value.trim(),{redirectTo:HOME});stop();
+   if(error&&!/not found/i.test(error.message))return errMsg(fr(error));
+   mode='sent';render();});
+ }
+ else if(mode==='sent'){
+  show(`<div class="welcome"><div class="big" aria-hidden="true">✉️</div><h1 style="margin-top:10px">Vérifiez vos e-mails</h1><p class="sub">Si un compte existe avec cette adresse, un lien vient de partir. Pensez à regarder dans les courriers indésirables.</p><button type="button" class="btn" id="back"><span class="t">Retour à la connexion</span></button></div>`);
+  $('#back').onclick=()=>{mode='in';render();};
+ }
+ else if(mode==='confirm'){
+  show(`<div class="welcome"><div class="big" aria-hidden="true">✉️</div><h1 style="margin-top:10px">Confirmez votre adresse</h1><p class="sub">Un lien vient de partir vers <b>${esc(pendingEmail)}</b>. Cliquez dessus pour activer votre compte. Pensez à regarder dans les courriers indésirables.</p>
+  <button type="button" class="btn" id="resend"><span class="t">Renvoyer l'e-mail</span><span class="l" aria-hidden="true"><i class="spin"></i>Envoi…</span></button><p class="err" id="er" role="alert"></p>
+  <button type="button" class="link" id="back">← Retour à la connexion</button></div>`);
+  $('#back').onclick=()=>{mode='in';render();};
+  $('#resend').onclick=async()=>{const b=$('#resend'),stop=slowBusy(b);const {error}=await sb.auth.resend({type:'signup',email:pendingEmail,options:{emailRedirectTo:HOME}});stop();
+   if(error)return errMsg(fr(error));toast('E-mail renvoyé');b.disabled=true;setTimeout(()=>b.disabled=false,30000);};
+ }
+ else if(mode==='newpw'){
+  show(`<h1>Nouveau mot de passe</h1><p class="sub">Choisissez le mot de passe que vous utiliserez désormais.</p>
+  <form id="f" novalidate>${pwField('pw','Nouveau mot de passe','new-password')}<div class="meter" id="mt"><i></i><i></i><i></i><i></i></div><div class="hint" id="ht">${HINTS[0]}</div>
+  ${btn('go','Enregistrer','Enregistrement…')}<p class="err" id="er" role="alert"></p></form>`);
+  bindPw();
+  $('#f').addEventListener('submit',async e=>{e.preventDefault();const pw=$('#pw');
+   if(pw.value.length<8)return bad(pw,'8 caractères minimum.');
+   const stop=slowBusy($('#go'));const {error}=await sb.auth.updateUser({password:pw.value});stop();
+   if(error)return bad(pw,fr(error));
+   toast('Mot de passe modifié');loadAccount();});
+ }
+ else if(mode==='hello'){
+  const n=(profile&&profile.prenom)||'';
+  show(`<div class="welcome"><h1>Bienvenue${n?', '+esc(n):''} !</h1><div class="plate"><span class="eu">B</span><span class="p">PERMIS-B</span></div>
+  <p class="sub" style="margin-bottom:12px">Votre compte est prêt. Votre progression est maintenant sauvegardée.</p>
+  <ul class="steps"><li><b>1</b>Lisez le premier cours : Les bases</li><li><b>2</b>Faites le test de la catégorie</li><li><b>3</b>Passez un examen blanc pour voir où vous en êtes</li></ul>
+  <a class="btn" href="/permis-b/cours/"><span class="t">Commencer le premier cours →</span></a>
+  <button type="button" class="link" id="acc" style="display:block;margin:8px auto 0">Voir mon compte</button></div>`);
+  $('#acc').onclick=()=>{mode='account';account();};
+ }
+}
+
+async function checkCode(){const el=$('#ck'),v=$('#cd').value.trim().toUpperCase();el.className='ok';
+ if(!v){el.textContent='';return;}
+ if(!/^[A-Z]{4}-[A-Z0-9]{4}$/.test(v)){el.className='ok no';el.textContent=v.length>=9?'Ce code n\'a pas le bon format (4 lettres, un tiret, 4 caractères).':'';return;}
+ const {data,error}=await sb.rpc('ref_code_exists',{code:v});
+ if($('#cd').value.trim().toUpperCase()!==v)return;
+ if(error){el.textContent='';return;}
+ if(data){el.textContent='Code reconnu. Votre parrain sera compté.';}else{el.className='ok no';el.textContent='Ce code n\'existe pas. Vérifiez-le, ou laissez la case vide.';}}
+
+async function googleIn(){errMsg('');busy($('#google'),true);
+ const c=$('#cd');if(c&&c.value.trim())ls.set('cv.ref',c.value.trim().toUpperCase());
+ const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:HOME}});
+ if(error){busy($('#google'),false);errMsg(fr(error));}}
+
+async function signIn(){const em=$('#em'),pw=$('#pw');
+ if(!em.value.trim()||!em.checkValidity())return bad(em,'Indiquez une adresse e-mail valide.');
+ if(!pw.value)return bad(pw,'Indiquez votre mot de passe.');
+ const stop=slowBusy($('#go'));const {error}=await sb.auth.signInWithPassword({email:em.value.trim(),password:pw.value});stop();
+ if(error){if(/not confirmed/i.test(error.message)){pendingEmail=em.value.trim();mode='confirm';return render();}
+  bad(pw,fr(error));pw.select();return;}
+ win();}
+
+async function signUp(){const fn=$('#fn'),em=$('#em'),pw=$('#pw'),cd=$('#cd');
+ if(!fn.value.trim())return bad(fn,'Indiquez votre prénom.');
+ if(!em.value.trim()||!em.checkValidity())return bad(em,'Indiquez une adresse e-mail valide.');
+ if(pw.value.length<8)return bad(pw,'Le mot de passe doit faire au moins 8 caractères.');
+ if(strength(pw.value)<2)return bad(pw,'Mot de passe trop faible : ajoutez des chiffres ou des majuscules.');
+ if(!$('#ag').checked){errMsg('Acceptez les règles du compte pour continuer.');const c=$('.chk');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');return;}
+ const ref=(cd&&cd.value.trim().toUpperCase())||'';
+ const stop=slowBusy($('#go'));
+ const {data,error}=await sb.auth.signUp({email:em.value.trim(),password:pw.value,options:{emailRedirectTo:HOME,data:{prenom:fn.value.trim().slice(0,40),ref}}});stop();
+ if(error)return bad(/password/i.test(error.message)?pw:em,fr(error));
+ if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)return bad(em,'Un compte existe déjà avec cette adresse. Connectez-vous.');
+ ls.del('cv.ref');
+ if(!data.session){pendingEmail=em.value.trim();mode='confirm';return render();}
+ win();}
+
+function win(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return loadAccount();
+ document.body.classList.add('go');setTimeout(()=>{document.body.classList.remove('go');loadAccount().then(()=>{card.style.animation='none';void card.offsetWidth;card.style.animation='';});},1050);}
+
+/* ---------- Mon compte ---------- */
+async function loadAccount(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){user=null;mode='in';return render();}
+ user=session.user;
+ const [p,r]=await Promise.all([
+  sb.from('profiles').select('prenom,ref_code,created_at,referred_by').eq('id',user.id).maybeSingle(),
+  sb.rpc('my_referrals')]);
+ profile=p.data||null;refs=(r&&typeof r.data==='number')?r.data:0;
+ // parrain choisi avant une inscription avec Google
+ const pend=ls.get('cv.ref');
+ if(profile&&pend&&!profile.referred_by&&pend!==profile.ref_code){const {data}=await sb.rpc('set_my_referrer',{code:pend});if(data)profile.referred_by='ok';}
+ ls.del('cv.ref');
+ const fresh=profile&&Date.now()-new Date(profile.created_at).getTime()<15*60*1000;
+ const k='cv.hello.'+user.id;
+ if(fresh&&!ls.get(k)){ls.set(k,'1');mode='hello';render();}
+ else{mode='account';account();}
+ if(window.CVSync)CVSync.sync().then(r=>{if(mode==='account')syncLine(r);});
+}
+
+function ago(t){if(!t)return 'jamais';const s=Math.round((Date.now()-t)/1000);
+ if(s<45)return 'à l\'instant';if(s<3600)return 'il y a '+Math.round(s/60)+' min';if(s<86400)return 'il y a '+Math.round(s/3600)+' h';
+ return 'le '+new Date(t).toLocaleDateString('fr-BE',{day:'numeric',month:'long'});}
+function counts(){const g=k=>{try{return JSON.parse(localStorage.getItem('cdr.'+k)||'null');}catch(e){return null;}};
+ const read=g('read')||{},res=g('results')||{},ex=g('exams')||[];
+ return {ch:Object.keys(read).length,ts:Object.values(res).filter(v=>v&&v.pass).length,ex:ex.length};}
+function syncLine(r){const el=$('#sy');if(!el)return;const d=$('#sd');
+ if(r&&r.ok===false&&!r.out){el.textContent='Pas de connexion : la sauvegarde se fera plus tard.';d.className='dot off';return;}
+ el.textContent='Sauvegardée '+ago(window.CVSync?CVSync.lastSync():0)+'.';d.className='dot';
+ const c=counts();$('#n-ch').textContent=c.ch;$('#n-ts').textContent=c.ts;$('#n-ex').textContent=c.ex;}
+
+function account(){
+ const n=(profile&&profile.prenom)||user.user_metadata&&(user.user_metadata.given_name||user.user_metadata.prenom)||'';
+ const prov=(user.app_metadata&&user.app_metadata.provider)==='google'?'Connecté avec Google':'Connecté avec votre e-mail';
+ const code=profile&&profile.ref_code||'';
+ const link='https://codevert.be/compte/?ref='+encodeURIComponent(code);
+ const c=counts();
+ show(`<div class="who"><span class="av" style="background:${color(n||user.email)}" aria-hidden="true">${esc(initials(n||user.email))}</span><div><h1>Bonjour${n?', '+esc(n):''}</h1><p>${esc(user.email)} · ${prov}</p></div></div>
+
+ <section class="sec" aria-labelledby="h-pg"><h2 id="h-pg"><span class="dot" id="sd"></span>Ma progression</h2>
+  <p id="sy">Sauvegarde en cours…</p>
+  <div class="stat"><span><b id="n-ch">${c.ch}</b>chapitres lus</span><span><b id="n-ts">${c.ts}</b>tests réussis</span><span><b id="n-ex">${c.ex}</b>examens blancs</span></div>
+  <div class="acts"><a class="sbtn" href="/ma-progression/">Voir le détail</a><button type="button" class="sbtn" id="sync">${SYNC}Synchroniser</button></div>
+  <p style="margin-top:10px;font-size:14px">Connectez-vous avec la même adresse sur un autre téléphone ou ordinateur : vous y retrouverez vos chapitres lus et vos résultats.</p>
+ </section>
+
+ ${code?`<section class="sec" aria-labelledby="h-rf"><h2 id="h-rf">Parrainage <span class="soon">Récompenses avec Premium</span></h2>
+  <p>Partagez votre code. Chaque personne qui crée son compte avec lui est comptée ici.</p>
+  <div class="code"><strong id="rc">${esc(code)}</strong><button type="button" class="sbtn" id="cp-code">${COPY}Copier</button></div>
+  <div class="acts"><button type="button" class="sbtn" id="cp-link">${COPY}Copier le lien</button>${navigator.share?`<button type="button" class="sbtn" id="share">${SHARE}Partager</button>`:''}</div>
+  <p style="margin-top:10px"><b style="color:var(--ink)">${refs}</b> ${refs>1?'personnes inscrites':'personne inscrite'} grâce à vous.</p>
+ </section>`:''}
+
+ <section class="sec" aria-labelledby="h-me"><h2 id="h-me">Mon prénom</h2>
+  <form class="edit" id="fe" novalidate><label class="f"><span style="position:absolute;left:-9999px">Prénom</span><input id="fn" value="${esc(n)}" maxlength="40" autocomplete="given-name"></label><button class="sbtn" id="sv" type="submit">Enregistrer</button></form>
+  <p class="err" id="er" role="alert" style="text-align:left;margin-top:6px;min-height:0"></p>
+ </section>
+
+ <section class="sec" aria-labelledby="h-cf"><h2 id="h-cf">Vos données</h2>
+  <p>Votre compte garde votre prénom, votre adresse e-mail et votre progression, et rien d'autre. Sans connexion pendant 12 mois, il est supprimé. Nous vous prévenons par e-mail 30 jours avant.</p>
+  <div class="acts"><a class="sbtn" href="/mentions-legales/#compte">Règles de confidentialité</a><button type="button" class="sbtn" id="out">Se déconnecter</button></div>
+ </section>
+
+ <section class="sec danger-z" aria-labelledby="h-dl"><h2 id="h-dl">Supprimer mon compte</h2>
+  <p>Le compte et sa sauvegarde sont effacés tout de suite, sans retour possible. La progression enregistrée sur cet appareil reste disponible.</p>
+  <div id="dz"><button type="button" class="sbtn" id="del1" style="color:var(--red);border-color:rgba(198,40,40,.45)">Supprimer mon compte…</button></div>
+ </section>`,true);
+
+ $('#sync').onclick=async()=>{const b=$('#sync');b.disabled=true;$('#sy').textContent='Synchronisation…';const r=await CVSync.sync();b.disabled=false;syncLine(r);if(r&&r.ok)toast('Progression à jour');};
+ if(code){
+  $('#cp-code').onclick=e=>copy(code,e.currentTarget);
+  $('#cp-link').onclick=e=>copy(link,e.currentTarget);
+  if($('#share'))$('#share').onclick=()=>navigator.share({title:'CodeVert',text:'J\'apprends le code de la route belge avec CodeVert, c\'est gratuit. Mon code : '+code,url:link}).catch(()=>{});
+ }
+ $('#fe').addEventListener('submit',async e=>{e.preventDefault();const f=$('#fn'),v=f.value.trim().slice(0,40);
+  if(!v)return bad(f,'Le prénom ne peut pas être vide.');
+  const b=$('#sv');b.disabled=true;const {error}=await sb.from('profiles').update({prenom:v}).eq('id',user.id);b.disabled=false;
+  if(error)return bad(f,fr(error));profile.prenom=v;toast('Prénom enregistré');
+  const h=card.querySelector('.who h1');h.textContent='Bonjour, '+v;const av=card.querySelector('.av');av.textContent=initials(v);av.style.background=color(v);});
+ $('#out').onclick=async()=>{await sb.auth.signOut().catch(()=>{});CVSync&&CVSync.forget();user=null;profile=null;mode='in';render();toast('Vous êtes déconnecté');};
+ $('#del1').onclick=delStart;
+}
+
+function delStart(){
+ const dz=$('#dz');
+ dz.innerHTML=`<div class="conf"><p style="color:var(--ink);font-weight:700">Pour confirmer, tapez SUPPRIMER ci-dessous.</p>
+  <label class="f"><span style="position:absolute;left:-9999px">Confirmation</span><input id="dc" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SUPPRIMER"></label>
+  <div class="acts"><button type="button" class="sbtn" id="dno">Annuler</button><button type="button" class="btn danger" id="dyes" disabled style="width:auto;flex:1;min-height:44px;font-size:15px"><span class="t">Supprimer définitivement</span><span class="l" aria-hidden="true"><i class="spin"></i>Suppression…</span></button></div>
+  <p class="err" id="der" role="alert" style="text-align:left"></p></div>`;
+ const i=$('#dc'),y=$('#dyes');i.focus();
+ i.oninput=()=>{y.disabled=i.value.trim().toUpperCase()!=='SUPPRIMER';};
+ $('#dno').onclick=()=>{dz.innerHTML='<button type="button" class="sbtn" id="del1" style="color:var(--red);border-color:rgba(198,40,40,.45)">Supprimer mon compte…</button>';$('#del1').onclick=delStart;};
+ y.onclick=async()=>{if(i.value.trim().toUpperCase()!=='SUPPRIMER')return;const stop=slowBusy(y);
+  const {error}=await sb.rpc('delete_my_account');stop();
+  if(error){$('#der').textContent=fr(error);return;}
+  await sb.auth.signOut({scope:'local'}).catch(()=>{});CVSync&&CVSync.forget();
+  user=null;profile=null;
+  show(`<div class="welcome"><div class="big" aria-hidden="true">👋</div><h1 style="margin-top:10px">Compte supprimé</h1><p class="sub">Votre compte et sa sauvegarde ont été effacés. Vous pouvez continuer à utiliser CodeVert sans compte.</p><a class="btn" href="/"><span class="t">Retour au site</span></a></div>`);};
+}
+
+async function copy(t,b){let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch(e){
+  const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy');}catch(_){}ta.remove();}
+ if(!b)return;const old=b.innerHTML;b.classList.add('ok2');b.textContent=ok?'Copié ✓':'Sélectionnez et copiez';setTimeout(()=>{b.classList.remove('ok2');b.innerHTML=old;},1800);}
+
+/* ---------- démarrage ---------- */
+sb.auth.onAuthStateChange((ev)=>{
+ if(ev==='PASSWORD_RECOVERY'){mode='newpw';render();}
+ else if(ev==='SIGNED_OUT'&&mode==='account'){mode='in';render();}
+});
+const hashErr=new URLSearchParams(location.hash.slice(1)).get('error_description')||qs.get('error_description');
+fetch(U+'/auth/v1/settings',{headers:{apikey:K}}).then(r=>r.json()).then(s=>{google=!!(s.external&&s.external.google);const typed=[...card.querySelectorAll('input')].some(i=>i.value&&i.id!=='cd');if(google&&!typed&&(mode==='in'||mode==='up'))render();}).catch(()=>{});
+sb.auth.getSession().then(({data})=>{
+ if(mode==='newpw')return;
+ if(data.session)return loadAccount();
+ render();
+ if(hashErr){errMsg(fr({message:hashErr}));history.replaceState(null,'',location.pathname);}
+}).catch(()=>render());
+})();
+</script>
+</body></html>
