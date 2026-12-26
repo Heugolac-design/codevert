@@ -181,7 +181,7 @@ async function loadAccount(){
  const [p,r]=await Promise.all([
   sb.from('profiles').select('prenom,ref_code,created_at,referred_by').eq('id',user.id).maybeSingle(),
   sb.rpc('my_referrals')]);
- profile=p.data||null;refs=(r&&typeof r.data==='number')?r.data:0;
+ profile=p.data||null;if(profile&&profile.prenom)ls.set('cv.prenom',profile.prenom);refs=(r&&typeof r.data==='number')?r.data:0;
  // parrain choisi avant une inscription avec Google
  const pend=ls.get('cv.ref');
  if(profile&&pend&&!profile.referred_by&&pend!==profile.ref_code){const {data}=await sb.rpc('set_my_referrer',{code:pend});if(data)profile.referred_by='ok';}
@@ -251,7 +251,7 @@ function account(){
  $('#fe').addEventListener('submit',async e=>{e.preventDefault();const f=$('#fn'),v=f.value.trim().slice(0,40);
   if(!v)return bad(f,'Le prénom ne peut pas être vide.');
   const b=$('#sv');b.disabled=true;const {error}=await sb.from('profiles').update({prenom:v}).eq('id',user.id);b.disabled=false;
-  if(error)return bad(f,fr(error));profile.prenom=v;toast('Prénom enregistré');
+  if(error)return bad(f,fr(error));profile.prenom=v;ls.set('cv.prenom',v);toast('Prénom enregistré');
   const h=card.querySelector('.who h1');h.textContent='Bonjour, '+v;const av=card.querySelector('.av');av.textContent=initials(v);av.style.background=color(v);});
  document.querySelectorAll('[data-out]').forEach(b=>b.onclick=async()=>{await sb.auth.signOut().catch(()=>{});CVSync&&CVSync.forget();user=null;profile=null;mode='in';render();toast('Vous êtes déconnecté');});
  $('#del1').onclick=delStart;

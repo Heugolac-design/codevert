@@ -119,7 +119,7 @@ window.CVSync={
  sync:sync,
  useSession:function(fn){external=fn;},
  lastSync:function(){return +rget('cv.syncAt')||0;},
- forget:function(){['cv.syncUid','cv.syncAt','cv.syncT','cv.pushT','cv.seenD','cv.resetT'].forEach(rdel);},
+ forget:function(){['cv.syncUid','cv.syncAt','cv.syncT','cv.pushT','cv.seenD','cv.resetT','cv.prenom'].forEach(rdel);},
  _merge:merge
 };
 
@@ -136,7 +136,19 @@ function relabel(){
   var sv=a.querySelector('svg');if(sv){sv.setAttribute('fill','none');sv.setAttribute('stroke','currentColor');sv.setAttribute('stroke-width','2');sv.setAttribute('stroke-linecap','round');sv.innerHTML=ICON;}
   if(here){a.classList.add('on');a.setAttribute('aria-current','page');}else if(a.classList.contains('on')&&!/ma-progression/.test(location.pathname)){}}
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',relabel);else relabel();
+function accState(){
+ var s=stored();if(!s||!s.refresh_token)return;
+ var u=s.user||{},m=u.user_metadata||{},nm=(rget('cv.prenom')||m.prenom||m.given_name||String(m.full_name||'').split(' ')[0]||'').trim();
+ var base=nm||u.email||'?',ini=base.charAt(0).toUpperCase(),C=['#127A47','#1F5AA6','#B5462B','#7A4FA0','#0E7C86','#A2631B','#B03A6B','#4A5A1E'],h=0;
+ for(var i=0;i<base.length;i++)h=(h*31+base.charCodeAt(i))>>>0;var col=C[h%C.length];
+ var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+ var t=document.querySelector('.acc-top');if(t){t.textContent=ini;t.classList.add('in');t.setAttribute('href','/compte/');t.setAttribute('aria-label','Mon compte');t.style.background=col;}
+ var sa=document.querySelectorAll('.s-acc');for(var j=0;j<sa.length;j++)sa[j].innerHTML='<a class="me" href="/compte/"><i style="background:'+col+'">'+esc(ini)+'</i><span><b>'+esc(nm||'Mon compte')+'</b><small>Mon compte</small></span></a>';
+ var ha=document.getElementById('home-acc');if(ha)ha.hidden=true;
+}
+function relabelAll(){relabel();accState();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',relabelAll);else relabelAll();
+
 window.CVSync&&(window.CVSync.relabel=relabel);
 
 /* Pages du site : synchronisation au chargement si l'apprenant est connecté.
