@@ -123,6 +123,22 @@ window.CVSync={
  _merge:merge
 };
 
+/* Connecté : « Ma progression » devient « Mon compte » dans les menus (la progression fait partie de l'espace personnel). */
+function relabel(){
+ var s=stored();if(!s||!s.refresh_token)return;
+ var ICON='<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',here=/^\/compte\//.test(location.pathname);
+ var links=document.querySelectorAll('.s-side a[href$="ma-progression/"],.s-tabs a[href$="ma-progression/"],.v-side a[href$="ma-progression/"],.v-tabs a[href$="ma-progression/"],a.client[href$="ma-progression/"]');
+ for(var i=0;i<links.length;i++){var a=links[i];a.setAttribute('href','/compte/');
+  var lb=a.querySelector('.lb,.cl-t');
+  if(lb)lb.textContent='Mon compte';
+  else{var t=a.lastChild;if(t&&t.nodeType===3)t.textContent=a.closest('.s-tabs,.v-tabs')?'Compte':'Mon compte';}
+  if(a.title)a.title='Mon compte';if(a.getAttribute('aria-label'))a.setAttribute('aria-label','Mon compte');
+  var sv=a.querySelector('svg');if(sv){sv.setAttribute('fill','none');sv.setAttribute('stroke','currentColor');sv.setAttribute('stroke-width','2');sv.setAttribute('stroke-linecap','round');sv.innerHTML=ICON;}
+  if(here){a.classList.add('on');a.setAttribute('aria-current','page');}else if(a.classList.contains('on')&&!/ma-progression/.test(location.pathname)){}}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',relabel);else relabel();
+window.CVSync&&(window.CVSync.relabel=relabel);
+
 /* Pages du site : synchronisation au chargement si l'apprenant est connecté.
    Si la progression a changé (autre appareil), on recharge une fois les pages qui l'affichent. */
 if(!window.CV_ACCOUNT_PAGE&&stored()){
