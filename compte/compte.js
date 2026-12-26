@@ -209,7 +209,7 @@ function account(){
  const prov=(user.app_metadata&&user.app_metadata.provider)==='google'?'Connecté avec Google':'Connecté avec votre e-mail';
  const code=profile&&profile.ref_code||'';
  const link='https://codevert.be/compte/?ref='+encodeURIComponent(code);
- show(`<div class="who"><span class="av" style="background:${color(n||user.email)}" aria-hidden="true">${esc(initials(n||user.email))}</span><div><h1>Bonjour${n?', '+esc(n):''}</h1><p>${esc(user.email)} · ${prov}</p></div><button type="button" class="sbtn out-d" data-out>Se déconnecter</button></div>
+ show(`<div class="who"><span class="av" style="background:${color(n||user.email)}" aria-hidden="true">${esc(initials(n||user.email))}</span><div><h1>Bonjour${n?', '+esc(n):''}</h1><p>${esc(user.email)}<span class="prov"> · ${prov}</span></p></div><button type="button" class="sbtn out-d" data-out>Se déconnecter</button></div>
  <div class="cols"><div>
  <section class="sec" aria-labelledby="h-pg"><h2 id="h-pg"><span class="dot" id="sd"></span>Ma progression</h2>
   <div class="sync-row"><p id="sy">Sauvegarde en cours…</p><button type="button" class="sbtn" id="sync">${SYNC}Synchroniser</button></div>
@@ -232,12 +232,12 @@ function account(){
 
  <section class="sec" aria-labelledby="h-cf"><h2 id="h-cf">Vos données</h2>
   <p>Votre compte garde votre prénom, votre adresse e-mail et votre progression, et rien d'autre. Sans connexion pendant 12 mois, il est supprimé. Nous vous prévenons par e-mail 30 jours avant.</p>
-  <div class="acts"><a class="sbtn" href="/mentions-legales/#compte">Règles de confidentialité</a><button type="button" class="sbtn out-m" data-out>Se déconnecter</button></div>
+  <div class="acts"><a class="sbtn" href="/mentions-legales/#compte">Règles de confidentialité</a></div>
  </section>
 
  <section class="sec danger-z" aria-labelledby="h-dl"><h2 id="h-dl">Supprimer mon compte</h2>
   <p>Le compte et sa sauvegarde sont effacés tout de suite, sans retour possible. La progression enregistrée sur cet appareil reste disponible.</p>
-  <div id="dz"><button type="button" class="sbtn" id="del1" style="color:var(--red);border-color:rgba(198,40,40,.45)">Supprimer mon compte…</button></div>
+  <div id="dz"><button type="button" class="dl-link" id="del1">Supprimer définitivement mon compte…</button></div>
  </section>
  </div></div>`,true);
 
@@ -265,7 +265,7 @@ function delStart(){
   <p class="err" id="der" role="alert" style="text-align:left"></p></div>`;
  const i=$('#dc'),y=$('#dyes');i.focus();
  i.oninput=()=>{y.disabled=i.value.trim().toUpperCase()!=='SUPPRIMER';};
- $('#dno').onclick=()=>{dz.innerHTML='<button type="button" class="sbtn" id="del1" style="color:var(--red);border-color:rgba(198,40,40,.45)">Supprimer mon compte…</button>';$('#del1').onclick=delStart;};
+ $('#dno').onclick=()=>{dz.innerHTML='<button type="button" class="dl-link" id="del1">Supprimer définitivement mon compte…</button>';$('#del1').onclick=delStart;};
  y.onclick=async()=>{if(i.value.trim().toUpperCase()!=='SUPPRIMER')return;const stop=slowBusy(y);
   const {error}=await sb.rpc('delete_my_account');stop();
   if(error){$('#der').textContent=fr(error);return;}
