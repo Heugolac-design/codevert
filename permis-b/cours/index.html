@@ -3353,7 +3353,7 @@ function start(test){gc('test-commence/'+((test).key==='rand'?'examen-aleatoire'
  question();
 }
 function question(){
- clearInterval(tick);
+ hush();clearInterval(tick);
  const {test,i}=run;const q=QB[test.ids[i]];const ord=run.order[i];run.pick=null;run.shown=false;
  setView('question');
  app.innerHTML=`
@@ -3507,7 +3507,7 @@ function celebrate(big,r){
  requestAnimationFrame(step);}
 // Mesure d'audience (GoatCounter, sans cookie) : tests commencés, réussis, échoués
 function gc(name){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:name,title:name,event:true});}catch(e){}}
-function finish(){
+function finish(){hush();
  clearInterval(tick);hush();setView('tests');
  const t=run.test;const r=scoreOf(t,run.ans);
  if(t.key==='rand'){const ex=store.get('exams',[]);ex.push({d:new Date().toISOString().slice(0,10),p:r.pts,m:r.max,ok:r.pass?1:0});store.set('exams',ex.slice(-60));}
