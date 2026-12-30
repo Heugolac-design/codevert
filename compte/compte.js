@@ -179,7 +179,7 @@ async function loadAccount(){
  if(!session){user=null;mode='in';return render();}
  user=session.user;
  const [p,r]=await Promise.all([
-  sb.from('profiles').select('prenom,ref_code,created_at,referred_by').eq('id',user.id).maybeSingle(),
+  sb.from('profiles').select('*').eq('id',user.id).maybeSingle(),
   sb.rpc('my_referrals')]);
  profile=p.data||null;if(profile&&profile.prenom)ls.set('cv.prenom',profile.prenom);refs=(r&&typeof r.data==='number')?r.data:0;
  // parrain choisi avant une inscription avec Google
@@ -204,27 +204,65 @@ function syncLine(r){const el=$('#sy');if(!el)return;const d=$('#sd');
  if(r&&r.ok===false&&!r.out){el.textContent='Pas de connexion : la sauvegarde se fera plus tard.';d.className='dot off';return;}
  el.textContent='Sauvegardée dans votre compte '+ago(window.CVSync?CVSync.lastSync():0)+'.';d.className='dot';}
 
+const TABS=[
+ {id:'progression',t:'Ma progression',d:'Chapitres lus, résultats, erreurs',ico:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'},
+ {id:'abonnement',t:'Abonnement et parrainage',d:'Dates, jours restants, code de parrainage',ico:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'},
+ {id:'profil',t:'Mon profil',d:'Prénom, données, suppression du compte',ico:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'}];
+const fmtD=d=>new Date(d).toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'});
+function subBox(){
+ const pr=profile||{},prem=pr.plan&&pr.plan!=='gratuit';
+ const st=pr.plan_start||pr.premium_start||null,en=pr.plan_end||pr.premium_until||null;
+ if(prem&&en){
+  const left=Math.max(0,Math.ceil((new Date(en)-Date.now())/864e5)),tot=st?Math.max(1,Math.round((new Date(en)-new Date(st))/864e5)):30,pc=Math.min(100,Math.max(0,100-left/tot*100));
+  return `<section class="sec sub-box" aria-labelledby="h-ab"><h2 id="h-ab">Mon abonnement <span class="badge prem">Premium</span></h2>
+  <div class="days"><b>${left}</b><span>${left>1?'jours restants':'jour restant'}</span></div>
+  <div class="sbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pc)}" aria-label="Période écoulée"><span class="fill" style="width:${pc}%"></span></div>
+  <dl class="dates"><div><dt>Début</dt><dd>${st?fmtD(st):'—'}</dd></div><div><dt>Fin</dt><dd>${fmtD(en)}</dd></div></dl>
+  <button type="button" class="btn go" disabled>Renouveler mon abonnement</button><p class="hint">Le paiement en ligne arrive bientôt.</p></section>`;}
+ return `<section class="sec sub-box" aria-labelledby="h-ab"><h2 id="h-ab">Mon abonnement <span class="badge">Gratuit</span></h2>
+  <dl class="dates"><div><dt>Compte créé le</dt><dd>${pr.created_at?fmtD(pr.created_at):'—'}</dd></div><div><dt>Fin</dt><dd>Pas de date de fin</dd></div></dl>
+  <p>Votre compte gratuit reste actif tant que vous vous connectez au moins une fois par an.</p>
+  <p class="hint">Une formule Premium, au mois ou à l'année, arrive bientôt. Ses dates de début et de fin et les jours restants s'afficheront ici.</p></section>`;}
+function tabs(){
+ const menu=$('#tmenu'),bg=$('#burger');
+ const open=o=>{menu.hidden=!o;bg.setAttribute('aria-expanded',o);bg.classList.toggle('on',o);};
+ const go=(id,push)=>{if(!TABS.some(t=>t.id===id))id='progression';
+  document.querySelectorAll('.tpane').forEach(p=>p.hidden=p.dataset.pane!==id);
+  menu.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===id?'page':'false'));
+  $('#tcur').textContent=TABS.find(t=>t.id===id).t;
+  if(push&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);};
+ bg.onclick=()=>open(menu.hidden);
+ menu.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.tab,true);open(false);window.scrollTo({top:0,behavior:'smooth'});});
+ document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('.ttab'))open(false);});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){open(false);bg.focus();}});
+ window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+ go(location.hash.slice(1));}
+
 function account(){
  const n=(profile&&profile.prenom)||user.user_metadata&&(user.user_metadata.given_name||user.user_metadata.prenom)||'';
  const prov=(user.app_metadata&&user.app_metadata.provider)==='google'?'Connecté avec Google':'Connecté avec votre e-mail';
  const code=profile&&profile.ref_code||'';
  const link='https://codevert.be/compte/?ref='+encodeURIComponent(code);
  show(`<div class="who"><span class="av" style="background:${color(n||user.email)}" aria-hidden="true">${esc(initials(n||user.email))}</span><div><h1>Bonjour${n?', '+esc(n):''}</h1><p>${esc(user.email)}<span class="prov"> · ${prov}</span></p></div><button type="button" class="sbtn out-d" data-out>Se déconnecter</button></div>
- <div class="cols"><div>
+<nav class="ttab" aria-label="Rubriques du compte"><button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="tmenu" aria-label="Ouvrir le menu du compte"><i></i><i></i><i></i></button><span class="tcur" id="tcur"></span>
+ <div class="tmenu" id="tmenu" hidden>${TABS.map(t=>`<a href="#${t.id}" data-tab="${t.id}">${t.ico}<span><b>${t.t}</b><small>${t.d}</small></span></a>`).join('')}</div></nav>
+<div class="tpane" data-pane="progression">
  <section class="sec" aria-labelledby="h-pg"><h2 id="h-pg"><span class="dot" id="sd"></span>Ma progression</h2>
   <div class="sync-row"><p id="sy">Sauvegarde en cours…</p><button type="button" class="sbtn" id="sync">${SYNC}Synchroniser</button></div>
   <p style="margin-top:8px;font-size:14px">Connectez-vous avec la même adresse sur un autre téléphone ou ordinateur : vous y retrouverez vos chapitres lus et vos résultats.</p>
  </section>
  <div id="pg-slot"></div>
-
- </div><div>
+</div>
+<div class="tpane" data-pane="abonnement" hidden>
+ ${subBox()}
  ${code?`<section class="sec" aria-labelledby="h-rf"><h2 id="h-rf">Parrainage <span class="soon">Récompenses avec Premium</span></h2>
   <p>Partagez votre code. Chaque personne qui crée son compte avec lui est comptée ici.</p>
   <div class="code"><strong id="rc">${esc(code)}</strong><button type="button" class="sbtn" id="cp-code">${COPY}Copier</button></div>
   <div class="acts"><button type="button" class="sbtn" id="cp-link">${COPY}Copier le lien</button>${navigator.share?`<button type="button" class="sbtn" id="share">${SHARE}Partager</button>`:''}</div>
   <p style="margin-top:10px"><b style="color:var(--ink)">${refs}</b> ${refs>1?'personnes inscrites':'personne inscrite'} grâce à vous.</p>
  </section>`:''}
-
+</div>
+<div class="tpane" data-pane="profil" hidden>
  <section class="sec" aria-labelledby="h-me"><h2 id="h-me">Mon prénom</h2>
   <form class="edit" id="fe" novalidate><label class="f"><span style="position:absolute;left:-9999px">Prénom</span><input id="fn" value="${esc(n)}" maxlength="40" autocomplete="given-name"></label><button class="sbtn" id="sv" type="submit">Enregistrer</button></form>
   <p class="err" id="er" role="alert" style="text-align:left;margin-top:6px;min-height:0"></p>
@@ -239,7 +277,8 @@ function account(){
   <p>Le compte et sa sauvegarde sont effacés tout de suite, sans retour possible. La progression enregistrée sur cet appareil reste disponible.</p>
   <div id="dz"><button type="button" class="dl-link" id="del1">Supprimer définitivement mon compte…</button></div>
  </section>
- </div></div>`,true);
+</div>`,true);
+ tabs();
 
  {const hold=document.getElementById('pg-holder'),slot=document.getElementById('pg-slot');if(hold&&slot){slot.appendChild(hold);hold.hidden=false;}}
  $('#sync').onclick=async()=>{const b=$('#sync');b.disabled=true;$('#sy').textContent='Synchronisation…';const r=await CVSync.sync();b.disabled=false;syncLine(r);if(r&&r.ok)toast('Progression à jour');};
