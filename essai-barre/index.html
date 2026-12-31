@@ -1,0 +1,151 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Essai barre – CodeVert</title>
+<link rel="stylesheet" href="/fonts/cv.css">
+<style>
+:root{--bg:#F4F5F3;--card:#fff;--ink:#1F2226;--muted:#6B7078;--line:#E3E5E8;--green:#127A47;--sel:rgba(118,118,128,.16);--bar:rgba(255,255,255,.72);--bar-b:rgba(255,255,255,.9);--lens:#F6F7F6}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1210;--card:#171E19;--ink:#EEF2EC;--muted:#A3B1A7;--line:#2A332D;--green:#3DBB74;--sel:rgba(120,120,128,.32);--bar:rgba(30,36,32,.72);--bar-b:rgba(255,255,255,.12);--lens:#252B27}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;align-items:center;gap:8px;font:800 20px "Overpass",sans-serif}
+header b{color:var(--green)}header small{margin-left:auto;font:600 11px "Public Sans";color:#fff;background:#D3261E;padding:4px 8px;border-radius:99px;letter-spacing:.04em}
+main{padding:6px 16px 140px;max-width:640px;margin:0 auto}
+.pane{display:none;animation:in .22s ease-out}.pane.on{display:block}
+@keyframes in{from{opacity:.0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h1{font:800 30px/1.1 "Overpass",sans-serif;margin:10px 0 14px;letter-spacing:-.02em}
+.row{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;margin:0 0 10px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.row i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 17px "Overpass"}
+.row b{display:block;font-size:16px}.row span{color:var(--muted);font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.grid div{background:var(--card);border-radius:14px;padding:12px;text-align:center;font-size:12px;color:var(--muted)}
+.grid img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 6px}
+.big{background:var(--green);color:#fff;border-radius:20px;padding:18px;margin-bottom:14px}.big b{font:800 22px "Overpass"}
+/* ===== barre ===== */
+.tb{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 24px),440px);height:64px;border-radius:32px;background:var(--bar);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);border:1px solid var(--bar-b);box-shadow:0 8px 30px -10px rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.06);z-index:10;touch-action:none;user-select:none;-webkit-user-select:none}
+.items,.mag .items{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);padding:0 4px}
+.items a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);text-decoration:none;font-size:10.5px;font-weight:500;-webkit-tap-highlight-color:transparent;position:relative;z-index:2}
+.items a svg{width:25px;height:25px;stroke-width:1.9}
+.items a.on{font-weight:700;color:var(--green)}.items a.on svg{stroke-width:2.4}
+.cap{position:absolute;top:5px;bottom:5px;left:0;border-radius:27px;background:var(--sel);z-index:1;will-change:transform,opacity}
+.lens{position:absolute;left:0;top:0;border-radius:999px;overflow:hidden;z-index:3;pointer-events:none;opacity:0;will-change:transform,width,height,opacity;
+ background:var(--lens);box-shadow:0 12px 28px -10px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.08)}
+.mag{position:absolute;left:0;top:0;will-change:transform}
+.lens .rim{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 2px 2px rgba(255,255,255,.9),inset 0 -3px 6px rgba(0,0,0,.10),inset 0 0 14px rgba(255,255,255,.35)}
+.lens .rim::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;background:conic-gradient(from 200deg,#ff5fd2,#ffcf5c,#62ffb0,#5cc8ff,#a46bff,#ff5fd2);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:blur(1.2px);opacity:.75}
+.lens .shine{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%)}
+@media (prefers-color-scheme:dark){.lens .shine{opacity:.4}}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+</style></head><body>
+<header>Code<b>Vert</b><small>ESSAI</small></header>
+<main>
+ <section class="pane on" data-p="0"><h1>Cours</h1>
+  <div class="big"><b>Les mots du code</b><br>Notions de base et documents · chapitre 1 sur 6</div>
+  <div class="row"><i style="background:#1D5FB3">1</i><div><b>Notions de base et documents</b><span>6 chapitres</span></div></div>
+  <div class="row"><i style="background:#1D5FB3">2</i><div><b>La voie publique</b><span>5 chapitres</span></div></div>
+  <div class="row"><i style="background:#D3261E">3</i><div><b>Signalisation</b><span>9 chapitres</span></div></div>
+  <div class="row"><i style="background:#F2B705">4</i><div><b>Marquages au sol</b><span>5 chapitres</span></div></div>
+  <div class="row"><i style="background:#127A47">5</i><div><b>Priorités</b><span>7 chapitres</span></div></div>
+  <div class="row"><i style="background:#3B3F45">6</i><div><b>Vitesse et distances</b><span>6 chapitres</span></div></div>
+  <div class="row"><i style="background:#1D5FB3">7</i><div><b>Dépassement et croisement</b><span>5 chapitres</span></div></div>
+ </section>
+ <section class="pane" data-p="1"><h1>Tests</h1>
+  <div class="big"><b>Examen blanc</b><br>50 questions · 15 secondes par question</div>
+  <div class="row"><i style="background:#D3261E">!</i><div><b>Mes erreurs</b><span>Revoir les questions ratées</span></div></div>
+  <div class="row"><i style="background:#127A47">✓</i><div><b>Priorités</b><span>11 questions</span></div></div>
+  <div class="row"><i style="background:#1D5FB3">✓</i><div><b>Signalisation</b><span>38 questions</span></div></div>
+  <div class="row"><i style="background:#F2B705">✓</i><div><b>Vitesse</b><span>14 questions</span></div></div>
+  <div class="row"><i style="background:#3B3F45">✓</i><div><b>Autoroute</b><span>12 questions</span></div></div>
+ </section>
+ <section class="pane" data-p="2"><h1>Panneaux</h1>
+  <div class="grid">
+   <div><img src="/permis-b/cours/signs/B1.png" alt="">B1</div><div><img src="/permis-b/cours/signs/B5.png" alt="">B5</div><div><img src="/permis-b/cours/signs/B9.png" alt="">B9</div>
+   <div><img src="/permis-b/cours/signs/B15a.png" alt="">B15a</div><div><img src="/permis-b/cours/signs/B17.png" alt="">B17</div><div><img src="/permis-b/cours/signs/A33.png" alt="">A33</div>
+   <div><img src="/permis-b/cours/signs/C1.png" alt="">C1</div><div><img src="/permis-b/cours/signs/C3.png" alt="">C3</div><div><img src="/permis-b/cours/signs/D1a.png" alt="">D1a</div>
+   <div><img src="/permis-b/cours/signs/E1.png" alt="">E1</div><div><img src="/permis-b/cours/signs/F1a.png" alt="">F1a</div><div><img src="/permis-b/cours/signs/A23.png" alt="">A23</div>
+  </div>
+ </section>
+ <section class="pane" data-p="3"><h1>Écouter</h1>
+  <div class="big"><b>Écouter le cours</b><br>Toutes les leçons lues à voix haute</div>
+  <div class="row"><i style="background:#1D5FB3">▶</i><div><b>Notions de base</b><span>12 min</span></div></div>
+  <div class="row"><i style="background:#127A47">▶</i><div><b>Priorités</b><span>18 min</span></div></div>
+  <div class="row"><i style="background:#D3261E">▶</i><div><b>Signalisation</b><span>25 min</span></div></div>
+ </section>
+ <section class="pane" data-p="4"><h1>Progression</h1>
+  <div class="row"><i style="background:#127A47">12</i><div><b>Chapitres lus</b><span>sur 107</span></div></div>
+  <div class="row"><i style="background:#1D5FB3">84%</i><div><b>Dernier examen blanc</b><span>42 sur 50</span></div></div>
+  <div class="row"><i style="background:#D3261E">7</i><div><b>Erreurs à revoir</b><span>Priorités, vitesse</span></div></div>
+  <p class="note">Page d'essai de la barre du bas. Elle n'est reliée à aucune autre page du site.</p>
+ </section>
+</main>
+<nav class="tb" id="tb" aria-label="Navigation">
+ <div class="cap" id="cap"></div>
+ <div class="items" id="items">
+  <a href="#" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Cours</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Tests</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 22 20H2Z"/></svg>Panneaux</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="2"/><rect x="16.5" y="14" width="4.5" height="7" rx="2"/></svg>Écouter</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></svg>Progression</a>
+ </div>
+ <div class="lens" id="lens"><div class="mag" id="mag"></div><div class="rim"></div><div class="shine"></div></div>
+</nav>
+<script>
+(function(){
+var bar=document.getElementById('tb'),items=document.getElementById('items'),cap=document.getElementById('cap'),lens=document.getElementById('lens'),mag=document.getElementById('mag');
+var links=[].slice.call(items.querySelectorAll('a')),panes=[].slice.call(document.querySelectorAll('.pane'));
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var M=1.2;           // grossissement au centre de la loupe
+var cur=0;
+// copie des onglets à l'intérieur de la loupe (agrandie)
+var clone;function reclone(){mag.innerHTML='';clone=items.cloneNode(true);clone.removeAttribute('id');mag.appendChild(clone);}
+reclone();
+function geo(){var W=bar.clientWidth,H=bar.clientHeight,pad=4,tw=(W-2*pad)/links.length;return{W:W,H:H,tw:tw,cx:function(i){return pad+tw*i+tw/2;}};}
+// état animé (ressort)
+var S={x:0,vx:0,w:0,vw:0,h:0,vh:0,o:0,vo:0},T={x:0,w:0,h:0,o:0},raf=0,last=0,phase='rest',dragging=false,settleAt=0;
+function capSize(g){return{w:g.tw-6,h:g.H-10};}
+function lensSize(g){return{w:g.tw*1.42,h:g.H*1.2};}
+function spring(k,c,dt,key,vkey){var a=k*(T[key]-S[key])-c*S[vkey];S[vkey]+=a*dt;S[key]+=S[vkey]*dt;}
+function render(){var g=geo();
+ // pastille grise au repos
+ var cs=capSize(g);cap.style.width=cs.w+'px';cap.style.transform='translateX('+(S.x-cs.w/2)+'px)';cap.style.opacity=String(Math.max(0,1-S.o*1.6));
+ // loupe : étirée selon la vitesse, toujours centrée sur sa position
+ var stretch=Math.min(0.22,Math.abs(S.vx)/2600),w=S.w*(1+stretch),h=S.h*(1-stretch*0.35);
+ var L=S.x-w/2,Tp=g.H/2-h/2;
+ lens.style.width=w+'px';lens.style.height=h+'px';lens.style.transform='translate3d('+L+'px,'+Tp+'px,0)';lens.style.opacity=String(Math.min(1,Math.max(0,S.o)));
+ // contenu agrandi autour du centre de la loupe
+ mag.style.width=g.W+'px';mag.style.height=g.H+'px';
+ mag.style.transformOrigin=S.x+'px '+(g.H/2)+'px';
+ mag.style.transform='translate3d('+(-L)+'px,'+(-Tp)+'px,0) scale('+(1+(M-1)*Math.min(1,Math.max(0,S.o)))+')';
+}
+function tick(t){var dt=Math.min(0.032,(t-(last||t))/1000)||0.016;last=t;
+ spring(520,34,dt,'x','vx');      // glissement (léger rebond)
+ spring(700,30,dt,'w','vw');spring(700,30,dt,'h','vh');spring(650,42,dt,'o','vo');
+ render();
+ if(phase==='move'&&!dragging&&Math.abs(T.x-S.x)<1.5&&Math.abs(S.vx)<60&&t>settleAt){setRest();}
+ var moving=Math.abs(S.vx)+Math.abs(S.vw)+Math.abs(S.vh)+Math.abs(S.vo)>2||Math.abs(T.x-S.x)>.3||Math.abs(T.w-S.w)>.3||Math.abs(T.o-S.o)>.01;
+ if(moving||phase!=='rest')raf=requestAnimationFrame(tick);else{raf=0;last=0;}}
+function kick(){if(!raf){last=0;raf=requestAnimationFrame(tick);}}
+function setRest(){var g=geo(),cs=capSize(g);phase='rest';T.w=cs.w;T.h=cs.h;T.o=0;}
+function grow(){var g=geo(),ls=lensSize(g);phase='move';T.w=ls.w;T.h=ls.h;T.o=1;}
+function select(i,instant){var g=geo();
+ links.forEach(function(a,k){a.classList.toggle('on',k===i);});reclone();
+ panes.forEach(function(p,k){p.classList.toggle('on',k===i);});
+ if(i!==cur)window.scrollTo(0,0);cur=i;T.x=g.cx(i);
+ if(instant||reduce){var cs=capSize(g);S.x=T.x;S.vx=0;S.w=T.w=cs.w;S.h=T.h=cs.h;S.o=T.o=0;render();return;}
+ settleAt=performance.now()+260;grow();kick();buzz();}
+function buzz(){try{if(navigator.vibrate&&navigator.vibrate(8))return;}catch(e){}var l=document.getElementById('hap');if(!l){l=document.createElement('label');l.id='hap';l.style.cssText='position:fixed;left:-99px;width:1px;height:1px;overflow:hidden;opacity:0';l.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(l);}try{l.click();}catch(e){}}
+function idx(x){var r=bar.getBoundingClientRect(),g=geo(),i=Math.floor((x-r.left-4)/g.tw);return Math.max(0,Math.min(links.length-1,i));}
+// toucher / glisser le doigt
+var down=null;
+bar.addEventListener('pointerdown',function(e){down={x:e.clientX,m:false,id:e.pointerId};try{bar.setPointerCapture(e.pointerId);}catch(_){}if(reduce)return;grow();kick();});
+bar.addEventListener('pointermove',function(e){if(!down)return;if(!down.m&&Math.abs(e.clientX-down.x)>6){down.m=true;dragging=true;}
+ if(down.m){var r=bar.getBoundingClientRect(),g=geo();T.x=Math.max(g.cx(0),Math.min(g.cx(links.length-1),e.clientX-r.left));kick();}});
+function up(e){if(!down)return;var d=down;down=null;dragging=false;var i=idx(e.clientX);
+ if(e.type==='pointercancel'){T.x=geo().cx(cur);setRest();kick();return;}
+ if(i===cur&&!d.m){settleAt=performance.now()+120;T.x=geo().cx(cur);phase='move';kick();return;}
+ select(i);}
+bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up);
+links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
+addEventListener('resize',function(){select(cur,true);});
+select(0,true);
+})();
+</script>
+</body></html>
