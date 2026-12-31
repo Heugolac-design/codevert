@@ -207,6 +207,7 @@ function syncLine(r){const el=$('#sy');if(!el)return;const d=$('#sd');
 const TABS=[
  {id:'progression',t:'Ma progression',d:'Chapitres lus, résultats, erreurs',ico:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'},
  {id:'abonnement',t:'Abonnement et parrainage',d:'Dates, jours restants, code de parrainage',ico:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'},
+ {id:'horsligne',t:'Hors ligne',d:'Utiliser CodeVert sans connexion',ico:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>'},
  {id:'profil',t:'Mon profil',d:'Prénom, données, suppression du compte',ico:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'}];
 const fmtD=d=>new Date(d).toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'});
 function subBox(){
@@ -223,6 +224,18 @@ function subBox(){
   <dl class="dates"><div><dt>Compte créé le</dt><dd>${pr.created_at?fmtD(pr.created_at):'—'}</dd></div><div><dt>Fin</dt><dd>Pas de date de fin</dd></div></dl>
   <p>Votre compte gratuit reste actif tant que vous vous connectez au moins une fois par an.</p>
   <p class="hint">Une formule Premium, au mois ou à l'année, arrive bientôt. Ses dates de début et de fin et les jours restants s'afficheront ici.</p></section>`;}
+function offline(){const O=window.CVSync&&CVSync.offline;if(!O)return;O.on();
+ const b=$('#off-b'),t=$('#off-t'),bar=$('#off-bar');let n=0;
+ const tick=()=>O.status().then(st=>{if(!$('#off-t'))return;
+  if(!st.supported){b.textContent='Indisponible';t.textContent="Ce navigateur ne permet pas le mode hors ligne. Essayez Safari (iPhone) ou Chrome (Android).";bar.hidden=true;return;}
+  const pc=st.total?Math.round(st.have/st.total*100):0;
+  if(st.total&&st.have>=st.total*0.98){b.textContent='Prêt';b.classList.add('prem');t.textContent='Prêt : CodeVert fonctionne sur cet appareil même sans connexion ('+st.total+' fichiers enregistrés).';bar.hidden=true;return;}
+  b.textContent='En cours';b.classList.remove('prem');t.textContent=st.total?'Téléchargement en cours : '+st.have+' fichiers sur '+st.total+'. Gardez cette page ouverte quelques instants.':'Préparation du téléchargement…';
+  bar.hidden=!st.total;bar.setAttribute('aria-valuenow',pc);bar.querySelector('.fill').style.width=pc+'%';
+  if(n++<400)setTimeout(tick,1200);});
+ tick();
+ const up=$('#off-up');if(up)up.onclick=()=>{up.disabled=true;O.update().then(()=>{toast('Le mode hors ligne est à jour');n=0;setTimeout(tick,800);}).catch(()=>toast('Vérification impossible pour l\u2019instant')).finally(()=>up.disabled=false);};}
+
 function tabs(){
  const menu=$('#tmenu'),bg=$('#burger');
  const open=o=>{menu.hidden=!o;bg.setAttribute('aria-expanded',o);bg.classList.toggle('on',o);};
@@ -236,7 +249,7 @@ function tabs(){
  document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('.ttab'))open(false);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){open(false);bg.focus();}});
  window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
- go(location.hash.slice(1));}
+ go(location.hash.slice(1));offline();}
 
 function account(){
  const n=(profile&&profile.prenom)||user.user_metadata&&(user.user_metadata.given_name||user.user_metadata.prenom)||'';
@@ -261,6 +274,16 @@ function account(){
   <div class="acts"><button type="button" class="sbtn" id="cp-link">${COPY}Copier le lien</button>${navigator.share?`<button type="button" class="sbtn" id="share">${SHARE}Partager</button>`:''}</div>
   <p style="margin-top:10px"><b style="color:var(--ink)">${refs}</b> ${refs>1?'personnes inscrites':'personne inscrite'} grâce à vous.</p>
  </section>`:''}
+</div>
+<div class="tpane" data-pane="horsligne" hidden>
+ <section class="sec off-box" aria-labelledby="h-off"><h2 id="h-off">Mode hors ligne <span class="badge" id="off-b">…</span></h2>
+  <p id="off-t">Vérification…</p>
+  <div class="sbar" id="off-bar" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Téléchargement"><span class="fill" style="width:0%"></span></div>
+  <p class="hint">Le cours, les tests, les examens blancs et les panneaux sont enregistrés sur cet appareil. Votre progression est envoyée à votre compte dès que la connexion revient. L'écoute du cours demande une connexion.</p>
+  <h3>Sur iPhone, comme une application</h3><ol class="steps"><li>Ouvrez codevert.be dans Safari.</li><li>Touchez le bouton Partager (le carré avec une flèche), puis « Sur l'écran d'accueil ».</li><li>Ouvrez CodeVert depuis la nouvelle icône et connectez-vous une fois : le mode hors ligne s'y installe aussi.</li></ol>
+  <h3>Sur Android</h3><ol class="steps"><li>Ouvrez codevert.be dans Chrome.</li><li>Touchez les trois points en haut à droite, puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».</li></ol>
+  <button type="button" class="btn ghost" id="off-up">Vérifier les mises à jour</button>
+ </section>
 </div>
 <div class="tpane" data-pane="profil" hidden>
  <section class="sec" aria-labelledby="h-me"><h2 id="h-me">Mon prénom</h2>

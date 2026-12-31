@@ -115,11 +115,22 @@ function flush(){
 addEventListener('pagehide',flush);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush();});
 
+/* Mode hors ligne : réservé aux apprenants connectés. Installé à la connexion, retiré à la déconnexion. */
+var SWOK=('serviceWorker' in navigator)&&location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='cv.test';
+function offOn(){if(!SWOK||!('serviceWorker' in navigator))return;try{navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});}catch(e){}}
+function offOff(){if(!('serviceWorker' in navigator))return Promise.resolve();
+ return navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));})
+  .then(function(){return window.caches?caches.keys():[];}).then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('cv-')===0;}).map(function(k){return caches.delete(k);}));}).catch(function(){});}
+function offReg(){if(!('serviceWorker' in navigator))return Promise.resolve(null);return navigator.serviceWorker.getRegistration('/').catch(function(){return null;});}
+function offStatus(){return offReg().then(function(r){var w=r&&(r.installing||r.waiting||r.active);if(!w)return {supported:SWOK&&('serviceWorker' in navigator),have:0,total:0};
+ return new Promise(function(ok){var ch=new MessageChannel(),done=false;ch.port1.onmessage=function(e){done=true;var d=e.data||{};d.supported=true;d.active=!!r.active;ok(d);};w.postMessage({t:'status'},[ch.port2]);setTimeout(function(){if(!done)ok({supported:true,have:0,total:0,active:!!r.active});},2500);});});}
+function offUpdate(){return offReg().then(function(r){if(r)return r.update();offOn();});}
 window.CVSync={
  sync:sync,
  useSession:function(fn){external=fn;},
  lastSync:function(){return +rget('cv.syncAt')||0;},
- forget:function(){['cv.syncUid','cv.syncAt','cv.syncT','cv.pushT','cv.seenD','cv.resetT','cv.prenom'].forEach(rdel);},
+ forget:function(){['cv.syncUid','cv.syncAt','cv.syncT','cv.pushT','cv.seenD','cv.resetT','cv.prenom'].forEach(rdel);offOff();},
+ offline:{on:function(){offOn();},off:function(){return offOff();},status:function(){return offStatus();},update:function(){return offUpdate();}},
  _merge:merge
 };
 
@@ -153,6 +164,7 @@ window.CVSync&&(window.CVSync.relabel=relabel);
 
 /* Pages du site : synchronisation au chargement si l'apprenant est connecté.
    Si la progression a changé (autre appareil), on recharge une fois les pages qui l'affichent. */
+if(stored())offOn();else offReg().then(function(r){if(r)offOff();});
 if(!window.CV_ACCOUNT_PAGE&&stored()){
  var t0=Date.now();
  sync().then(function(r){

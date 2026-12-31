@@ -21,7 +21,7 @@ h1{font:800 30px/1.1 "Overpass",sans-serif;margin:10px 0 14px;letter-spacing:-.0
 .big{background:var(--green);color:#fff;border-radius:20px;padding:18px;margin-bottom:14px}.big b{font:800 22px "Overpass"}
 /* ===== barre ===== */
 .tb{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 24px),440px);height:64px;border-radius:32px;background:var(--bar);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);border:1px solid var(--bar-b);box-shadow:0 8px 30px -10px rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.06);z-index:10;touch-action:none;user-select:none;-webkit-user-select:none}
-.items,.mag .items{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);padding:0 4px}
+.items,.mag .items{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 4px}
 .items a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);text-decoration:none;font-size:10.5px;font-weight:500;-webkit-tap-highlight-color:transparent;position:relative;z-index:2}
 .items a svg{width:25px;height:25px;stroke-width:1.9}
 .items a.on{font-weight:700;color:var(--green)}.items a.on svg{stroke-width:2.4}
